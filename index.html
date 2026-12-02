@@ -283,12 +283,45 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 860px) { .offers { grid-template-columns: minmax(0, 1fr); } }
 .offers.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 960px) { .offers.three { grid-template-columns: minmax(0, 1fr); } }
-.offer.plain { background: var(--surface); border: 1px solid var(--line-strong); }
-.band-white .offer.plain { background: var(--page); }
+.offers.three .offer { border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.offer.plain { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--line); box-shadow: 0 1px 3px rgba(31, 77, 63, .06); }
+.band-white .offer.plain { background: var(--surface); }
+.offers.three .offer.now { border-top: 4px solid var(--gold); box-shadow: 0 10px 28px rgba(31, 77, 63, .18); }
+.offers.three .offer:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(31, 77, 63, .16); }
+.offers.three .offer.plain:hover { border-color: var(--gold); }
+.offers.three .offer.now:hover { box-shadow: 0 18px 40px rgba(31, 77, 63, .28); }
+.offers.three .offer h3 { font-size: clamp(22px, 2.2vw, 26px); }
+.srv li { transition: background-color .2s ease, box-shadow .2s ease; }
+.srv li:hover { background: var(--surface); box-shadow: 0 0 0 1px var(--gold) inset; }
+@media (prefers-reduced-motion: reduce) { .offers.three .offer, .srv li { transition: none; } .offers.three .offer:hover { transform: none; } }
 .olist { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: grid; gap: 6px; font-size: 17px; }
 .olist li { padding-left: 22px; position: relative; }
 .olist li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 6px; height: 12px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .offer.now .olist { color: var(--on-deep); }
+.pbar { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: end; margin: 0 0 var(--s-4); }
+.pbar fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+.pbar legend { font: 600 14px/18px var(--font-sans); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--s-1); padding: 0; }
+.gift { font: 600 12px/16px var(--font-sans); color: var(--chip-fg); background: var(--chip-bg); border: 1px solid var(--gold); border-radius: 4px; padding: 2px 6px; }
+.ocost { margin: var(--s-2) 0 0; padding-top: var(--s-2); border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 16px; }
+.ocost div { display: flex; justify-content: space-between; gap: var(--s-2); }
+.ocost dt, .ocost dd { margin: 0; }
+.ocost dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.offer.now .ocost { border-top-color: rgba(255, 255, 255, .22); color: var(--on-deep); }
+.optnote { margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-left: 4px solid var(--gold); background: var(--tint); border-radius: 12px; font-size: 16px; display: grid; gap: 6px; }
+.optnote p { margin: 0; }
+.optnote[hidden] { display: none; }
+.optnote ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.compare.wide td:not(:first-child) { text-align: left; width: auto; font-size: 16px; color: var(--muted); }
+.compare.wide th:not(:first-child) { text-align: left; }
+.compare.wide td:first-child { width: 34%; font-weight: 600; }
+.compare.wide .chip { margin-right: 6px; }
+@media (max-width: 600px) { .compare.wide, .compare.wide tbody, .compare.wide tr, .compare.wide td { display: block; width: auto !important; } .compare.wide thead { display: none; } .compare.wide td:first-child { border-bottom: 0; padding-bottom: 2px; } }
+.srv { margin-top: var(--s-5); }
+.srv-t { font: 700 19px/1.3 var(--font-display); color: var(--title); margin: 0 0 var(--s-2); }
+.srv ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.srv li { background: var(--tint); border-radius: 12px; padding: var(--s-3); display: grid; gap: 6px; font-size: 16px; align-content: start; }
+.srv li strong { font: 700 21px/1.2 var(--font-display); color: var(--title); }
+@media (max-width: 860px) { .srv ul { grid-template-columns: minmax(0, 1fr); } }
 
 .compare { margin-top: var(--s-5); width: 100%; border-collapse: collapse; font-size: 17px; }
 .compare th, .compare td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
@@ -816,115 +849,105 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <p class="lead">Les offres se distinguent par le nombre d'apprenants, de comptes et le stockage des vidéos. Hébergement en France, sauvegardes, mises à jour et assistance sont compris.</p>
       </div>
 
-      <div class="keep reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3"/><path d="M15 7h3a3 3 0 0 1 0 6h-3"/><path d="M8 10h8"/></svg>
-        <div><p class="keep-t">Un seul outil pour tout votre organisme.</p><p class="keep-d">Tralon est conçu pour remplacer votre logiciel de gestion. Les conventions, les factures et le BPF sont en cours de développement : le détail est dans le tableau ci-dessous.</p></div>
-      </div>
+      <form class="pbar reveal" id="pbar" aria-label="Affichage des prix" onsubmit="return false">
+        <fieldset><legend>Paiement</legend><div class="seg">
+          <label><input type="radio" name="rythme" value="an" checked> À l'année <span class="gift">2 mois offerts</span></label>
+          <label><input type="radio" name="rythme" value="mois"> Au mois</label>
+        </div></fieldset>
+        <fieldset><legend>Option</legend><div class="seg">
+          <label><input type="checkbox" name="opt" id="opt-pay"> Paiement en ligne des apprenants</label>
+        </div></fieldset>
+      </form>
 
       <div class="offers three">
-        <div class="offer plain reveal">
-          <p class="for">Pour démarrer</p>
+        <div class="offer plain reveal" data-mois="99" data-an="990" data-mep="1190">
           <div class="name"><h3>Essentiel</h3></div>
-          <p class="price">990 €<small> HT / an</small></p>
-          <p class="price-alt">ou 99 € HT par mois, sans engagement</p>
+          <p class="price"><span class="js-p">990 €</span><small class="js-u"> HT / an</small></p>
+          <p class="price-alt js-a">soit 82,50 € HT par mois</p>
           <ul class="olist">
             <li>50 apprenants par an</li>
             <li>2 comptes</li>
             <li>200 Go de vidéos</li>
             <li>Formateurs illimités</li>
           </ul>
+          <dl class="ocost">
+            <div><dt>Mise en place, une fois</dt><dd class="js-m">1 190 € HT</dd></div>
+            <div><dt>Première année</dt><dd class="js-y">2 180 € HT</dd></div>
+          </dl>
         </div>
-        <div class="offer now reveal">
-          <p class="for">Pour une équipe établie</p>
+        <div class="offer now reveal" data-mois="239" data-an="2390" data-mep="1190">
           <div class="name"><h3>Équipe</h3></div>
-          <p class="price">2 390 €<small> HT / an</small></p>
-          <p class="price-alt">ou 239 € HT par mois, sans engagement</p>
+          <p class="price"><span class="js-p">2 390 €</span><small class="js-u"> HT / an</small></p>
+          <p class="price-alt js-a">soit 199,17 € HT par mois</p>
           <ul class="olist">
             <li>400 apprenants par an</li>
             <li>15 comptes</li>
             <li>1 To de vidéos</li>
             <li>Formateurs illimités</li>
           </ul>
+          <dl class="ocost">
+            <div><dt>Mise en place, une fois</dt><dd class="js-m">1 190 € HT</dd></div>
+            <div><dt>Première année</dt><dd class="js-y">3 580 € HT</dd></div>
+          </dl>
         </div>
-        <div class="offer plain reveal">
-          <p class="for">Pour plusieurs centres</p>
+        <div class="offer plain reveal" data-mois="499" data-an="4990" data-mep="1690">
           <div class="name"><h3>Structure</h3></div>
-          <p class="price">4 990 €<small> HT / an</small></p>
-          <p class="price-alt">ou 499 € HT par mois, sans engagement</p>
+          <p class="price"><span class="js-p">4 990 €</span><small class="js-u"> HT / an</small></p>
+          <p class="price-alt js-a">soit 415,83 € HT par mois</p>
           <ul class="olist">
             <li>1 200 apprenants par an</li>
             <li>40 comptes</li>
             <li>3 To de vidéos</li>
             <li>Formateurs illimités</li>
           </ul>
+          <dl class="ocost">
+            <div><dt>Mise en place, une fois</dt><dd class="js-m">1 690 € HT</dd></div>
+            <div><dt>Première année</dt><dd class="js-y">6 680 € HT</dd></div>
+          </dl>
         </div>
       </div>
-      <p class="note">Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
+
+      <p class="note">La mise en place comprend le paramétrage, la reprise de vos données, vos modèles de documents et deux sessions de formation de 2 h en visio (trois pour Structure). Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
+
+      <div class="optnote" id="opt-note" hidden>
+        <p><strong>Paiement en ligne des apprenants</strong> <span class="chip">En option, 29 € HT par mois</span></p>
+        <ul>
+          <li>Paiement par carte bancaire ou par prélèvement SEPA, sur le compte Stripe de votre organisme : l'argent arrive directement sur votre compte bancaire.</li>
+          <li>Lien de paiement joint à la facture, envoyé par e-mail ou affiché dans l'espace de l'apprenant.</li>
+          <li>Échéancier conforme au code du travail : rien n'est encaissé pendant le délai de rétractation (10 jours, 14 à distance), puis 30 % au plus, le solde au fil de la formation (articles L6353-5 et L6353-6).</li>
+          <li>Paiements partiels, échéances prélevées automatiquement, remboursements.</li>
+          <li>Facture marquée payée dès l'encaissement, relance des échéances impayées, export pour votre comptabilité.</li>
+          <li>Frais de paiement facturés par Stripe directement à votre organisme, selon ses tarifs (en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA). Tralon ne prend aucune commission.</li>
+        </ul>
+      </div>
+
+      <div class="srv reveal">
+        <p class="srv-t">Services à la demande</p>
+        <ul>
+          <li><span>Session de formation de 2 h en visio</span><strong>150 € HT</strong></li>
+          <li><span>Ajustement : un champ, une étape, un modèle</span><strong>70 € HT / h</strong></li>
+          <li><span>Développement propre à votre organisme</span><strong>Sur devis</strong></li>
+        </ul>
+      </div>
 
       <div class="detail-toggle">
         <button type="button" class="btn btn-secondary" id="detail-btn" aria-expanded="false" aria-controls="detail">Voir ce qui est inclus<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="detail" id="detail" hidden>
-        <table class="compare">
-        <thead><tr><th scope="col">Inclus dans les trois offres</th><th scope="col">État</th></tr></thead>
+        <table class="compare wide">
+        <thead><tr><th scope="col">Inclus dans les trois offres</th><th scope="col">Ce que vous pouvez faire</th></tr></thead>
         <tbody>
-          <tr><td>Suivi des prospects et relances</td><td><span class="badge ok">Disponible</span></td></tr>
-          <tr><td>Planning, présences, feuilles d'émargement déposées</td><td><span class="badge ok">Disponible</span></td></tr>
-          <tr><td>Suivi de l'engagement et justificatifs du parcours</td><td><span class="badge ok">Disponible</span></td></tr>
-          <tr><td>Référentiels, livret et appréciations</td><td><span class="badge ok">Disponible</span></td></tr>
-          <tr><td>Applications apprenant et formateur</td><td><span class="badge ok">Disponible</span></td></tr>
-          <tr><td>Conventions, convocations, attestations</td><td><span class="badge dev">En cours de développement</span></td></tr>
-          <tr><td>Factures, facturation électronique et bilan pédagogique et financier</td><td><span class="badge dev">En cours de développement</span></td></tr>
-          <tr><td>Leçons à distance et suivi de la progression</td><td><span class="badge dev">En cours de développement</span></td></tr>
+          <tr><td>Suivi des prospects et relances</td><td>Pipeline par étape, relances programmées, formulaires de votre site reliés à Tralon, historique des échanges avec chaque contact.</td></tr>
+          <tr><td>Planning, présences, émargements</td><td>Planning par centre et par formateur, absences visibles au planning, feuilles d'émargement déposées ou scannées depuis le téléphone.</td></tr>
+          <tr><td>Suivi de l'engagement et justificatifs du parcours</td><td>Alertes en cas d'absences répétées, justificatifs datés et rattachés à chaque apprenant.</td></tr>
+          <tr><td>Référentiels, livret et appréciations</td><td>Livret de l'apprenant, auto-évaluation des compétences, avis du formateur, appréciation de fin de formation.</td></tr>
+          <tr><td>Applications apprenant et formateur</td><td>Installées depuis le navigateur du téléphone, sans magasin d'applications : programme, documents, livret, planning et journées.</td></tr>
+          <tr><td>Conventions, convocations, attestations</td><td>Générées depuis le dossier de l'apprenant avec vos modèles, envoyées et signées en ligne ; attestations de fin de formation et certificats de réalisation.</td></tr>
+          <tr><td>Factures, facturation électronique et bilan pédagogique et financier</td><td>Devis et factures pour les entreprises, les OPCO et les particuliers, plusieurs financeurs sur une même formation, envoi au format électronique, bilan pédagogique et financier préparé à partir de vos données.</td></tr>
+          <tr><td>Leçons à distance et suivi de la progression</td><td>Modules avec vidéos, documents et questions ; progression et temps passé par apprenant ; relance en cas d'inactivité.</td></tr>
+          <tr><td>Paiement en ligne des apprenants</td><td><span class="chip">En option, 29 € HT par mois</span> Carte ou prélèvement sur votre compte Stripe, échéancier conforme au code du travail.</td></tr>
         </tbody>
       </table>
-      </div>
-
-      <div class="price-grid">
-        <section class="pcard reveal" aria-labelledby="srv-t">
-          <h3 id="srv-t">Mise en place et services</h3>
-          <p class="muted pcard-sub">Une seule fois au démarrage, puis à la demande.</p>
-          <ul class="plist">
-            <li><div><p class="pl-n">Mise en place</p><p class="pl-d">Paramétrage, reprise de vos données, modèles de documents, 2 sessions de formation de 2 h en visio (3 pour l'offre Structure).</p></div><p class="pl-p">1 190 €<span> HT</span></p></li>
-            <li><div><p class="pl-n">Session de formation</p><p class="pl-d">2 h en visio, pour une nouvelle personne ou un rappel.</p></div><p class="pl-p">150 €<span> HT</span></p></li>
-            <li><div><p class="pl-n">Ajustement</p><p class="pl-d">Un champ, une étape, un modèle de document, sur devis préalable.</p></div><p class="pl-p">70 €<span> HT / h</span></p></li>
-            <li><div><p class="pl-n">Développement spécifique</p><p class="pl-d">Une fonction propre à votre organisme.</p></div><p class="pl-p">Sur devis</p></li>
-          </ul>
-          <p class="muted pcard-sub">Mise en place de l'offre Structure : 1 690 € HT.</p>
-        </section>
-        <section class="pcard reveal" aria-labelledby="opt-t">
-          <h3 id="opt-t">Option</h3>
-          <p class="muted pcard-sub">À ajouter à l'une des trois offres. En cours de développement.</p>
-          <ul class="plist">
-            <li><div><p class="pl-n">Paiement en ligne des apprenants</p><p class="pl-d">Acompte par carte et échéances par prélèvement, sur votre propre compte Stripe. Aucun encaissement pendant le délai de rétractation, 30 % au plus ensuite, le solde au fil de la formation (articles L6353-5 et L6353-6 du code du travail). Les frais de paiement sont facturés par Stripe directement à votre organisme ; Tralon ne prend aucune commission.</p></div><p class="pl-p">29 €<span> HT / mois</span></p></li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="sim-card reveal">
-        <form class="sim" id="sim" aria-label="Estimer votre abonnement" onsubmit="return false">
-        <div>
-          <h3 style="margin-bottom:var(--s-3)">Estimez votre abonnement</h3>
-          <fieldset><legend>Offre</legend><div class="seg">
-            <label><input type="radio" name="offre" value="e"> Essentiel</label>
-            <label><input type="radio" name="offre" value="q" checked> Équipe</label>
-            <label><input type="radio" name="offre" value="s"> Structure</label>
-          </div></fieldset>
-          <fieldset><legend>Paiement</legend><div class="seg">
-            <label><input type="radio" name="rythme" value="an" checked> À l'année</label>
-            <label><input type="radio" name="rythme" value="mois"> Au mois</label>
-          </div></fieldset>
-        </div>
-        <div class="total" aria-live="polite">
-          <p class="eyebrow" id="sim-unit">Par an</p>
-          <p class="price" id="sim-price">2 390 €<small> HT</small></p>
-          <div class="lines">
-            <div><span>Mise en place, une seule fois</span><span id="sim-mep">1 190 € HT</span></div>
-            <div><span>Première année</span><span id="sim-year">3 580 € HT</span></div>
-          </div>
-          <p class="muted" id="sim-note" style="font-size:16px">Estimation indicative, hors taxes.</p>
-        </div>
-      </form>
       </div>
       <p class="note">Tarifs indicatifs, hors taxes.</p>
     </div>
@@ -934,7 +957,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Fonctionnement et vos données</p>
-        <h2>Un logiciel en ligne, <em>hébergé en France</em></h2>
+        <h2>Un logiciel <em>hébergé en France</em></h2>
         <p class="lead">Rien à installer : Tralon s'ouvre dans le navigateur, les applications s'ajoutent au téléphone.</p>
       </div>
       <div class="cols3 data">
@@ -1343,20 +1366,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   mBtn.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); mBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu'); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 
-  /* Estimation */
-  var form = document.getElementById('sim');
-  var TARIFS = { e: { mois: 99, an: 990, mep: 1190 }, q: { mois: 239, an: 2390, mep: 1190 }, s: { mois: 499, an: 4990, mep: 1690 } };
-  function fmt(n) { return n.toLocaleString('fr-FR') + ' €'; }
-  function calc() {
-    var t = TARIFS[form.querySelector('input[name="offre"]:checked').value];
-    var annuel = form.querySelector('input[name="rythme"]:checked').value === 'an';
-    document.getElementById('sim-unit').textContent = annuel ? 'Par an' : 'Par mois';
-    document.getElementById('sim-price').innerHTML = fmt(annuel ? t.an : t.mois) + '<small> HT</small>';
-    document.getElementById('sim-mep').textContent = fmt(t.mep) + ' HT';
-    document.getElementById('sim-year').textContent = fmt(t.mep + (annuel ? t.an : 12 * t.mois)) + ' HT';
+  /* Prix : rythme de paiement et option */
+  var pbar = document.getElementById('pbar'), optNote = document.getElementById('opt-note');
+  function eur(n) { return n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; }
+  function prix() {
+    var an = pbar.querySelector('input[name="rythme"]:checked').value === 'an';
+    var opt = document.getElementById('opt-pay').checked;
+    document.querySelectorAll('#prix .offer[data-mois]').forEach(function (o) {
+      var abo = an ? Number(o.dataset.an) + (opt ? 290 : 0) : Number(o.dataset.mois) + (opt ? 29 : 0);
+      o.querySelector('.js-p').textContent = eur(abo);
+      o.querySelector('.js-u').textContent = an ? ' HT / an' : ' HT / mois';
+      o.querySelector('.js-a').textContent = an ? 'soit ' + eur(Math.round(abo / 12 * 100) / 100) + ' HT par mois' : 'sans engagement, un mois de préavis';
+      o.querySelector('.js-y').textContent = eur(Number(o.dataset.mep) + (an ? abo : 12 * abo)) + ' HT';
+    });
+    optNote.hidden = !opt;
   }
-  form.addEventListener('change', calc);
-  calc();
+  pbar.addEventListener('change', prix);
+  prix();
 
   /* Informations légales dans une fenêtre */
   var lgModal = document.getElementById('lg-modal'), lgBody = document.getElementById('lg-body'), lgTitle = document.getElementById('lg-title'), lgLast = null;
