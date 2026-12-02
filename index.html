@@ -1293,7 +1293,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     if (focus) tabs[i].focus();
     syncVideos();
   }
-  function stopAuto() { auto = false; tabs.forEach(function (t, k) { tabBar(k).style.width = k <= current ? '100%' : '0'; }); }
+  /* Après un clic, la lecture n'enchaîne plus les étapes, mais la jauge suit toujours la vidéo */
+  function stopAuto() { auto = false; if (reduce) tabBar(current).style.width = '100%'; }
   panels.forEach(function (p, k) {
     var v = p.querySelector('video'); if (!v) return;
     var last = 0;
@@ -1307,9 +1308,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     });
   });
   (function smooth() {
-    if (!auto) return;
+    if (reduce) return;
     var v = panels[current] && panels[current].querySelector('video');
-    if (v && v.duration) { var limit = (v.duration - 0.3); tabBar(current).style.width = Math.min(100, v.currentTime / limit * 100) + '%'; }
+    var end = v && v.duration ? (auto ? v.duration - 0.3 : v.duration) : 0;
+    tabBar(current).style.width = end ? Math.min(100, v.currentTime / end * 100) + '%' : '0';
     requestAnimationFrame(smooth);
   })();
   tabs.forEach(function (t, i) {
