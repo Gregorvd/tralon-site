@@ -124,6 +124,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .head .eyebrow { grid-column: 1 / -1; }
 .head.solo { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-5); } }
+/* Standard des en-têtes ancrées : même gabarit compact que le parcours */
+.band[id] .head { gap: 6px var(--s-6); margin-bottom: var(--s-4); }
+.band[id] .head h2 { font-size: clamp(26px, 2.6vw, 38px); }
+.band[id] .head .lead { font-size: 17px; }
+@media (max-width: 860px) { .band[id] .head { margin-bottom: var(--s-3); } }
 
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -402,7 +407,6 @@ a.chip:hover { background: var(--gold); color: #2B2208; }
 .tally span::before { }
 
 /* Questions fréquentes */
-.faq-wrap { max-width: 980px; }
 .faq { border-top: 1px solid var(--line); }
 .faq-i { border-bottom: 1px solid var(--line); }
 .faq-i summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: 20px 0; font: 700 clamp(17px, 1.3vw + 10px, 20px)/1.35 var(--font-display); color: var(--title); }
@@ -436,8 +440,10 @@ a.chip:hover { background: var(--gold); color: #2B2208; }
 .band-white .seg label { background: var(--surface); }
 .band-white .stepper button:hover, .band-white .stepper button[aria-selected="true"] { background: var(--tint); }
 
+/* Standard des sections du menu : 28px au-dessus de l'en-tête de section, comme le parcours */
+.band[id] { padding-top: 28px; scroll-margin-top: 0; }
+
 /* Parcours : tout tient dans l'écran */
-#parcours { padding-top: 28px; scroll-margin-top: 0; }
 .phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px var(--s-4); margin-bottom: 16px; }
 .phead h2 { font-size: clamp(26px, 2.6vw, 38px); margin-top: 6px; }
 .phead .step-hint { margin: 0 0 6px; }
@@ -445,7 +451,7 @@ a.chip:hover { background: var(--gold); color: #2B2208; }
 #parcours .panel { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
 #parcours .panel .video { width: min(62vw, calc((100svh - 372px) * 1.6)); min-width: 520px; }
 #parcours .panel .text { gap: var(--s-2); }
-@media (max-width: 860px) { #parcours .panel { grid-template-columns: minmax(0, 1fr); } #parcours .panel .video { width: 100%; min-width: 0; } #parcours { padding-top: var(--section); } }
+@media (max-width: 860px) { #parcours .panel { grid-template-columns: minmax(0, 1fr); } #parcours .panel .video { width: 100%; min-width: 0; } }
 
 /* Qualiopi allégé : un critère par ligne, déplié à la demande */
 #criteria { border-top: 2px solid var(--line-strong); }
@@ -671,7 +677,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 <button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="f-t">Planning et présences</span><span class="f-d">Séances, heures et présences tenues au fil des journées de formation.</span><span class="f-l">Voir en vidéo</span></button>
 <button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="f-t">Suivi de l'engagement</span><span class="f-d">Qui ne produit rien, qui approche de la fin sans dossier : vous savez qui relancer.</span><span class="f-l">Voir en vidéo</span></button>
 <button type="button" class="feat reveal" data-step="2"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><span class="f-t">Espace apprenant</span><span class="f-d">Programme, documents et livret, sur le téléphone de l'apprenant.</span><span class="f-l">Voir en vidéo</span></button>
-<button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="f-t">Espace formateur</span><span class="f-d">Planning, journées et apprenants, sur téléphone et sans mot de passe à retenir.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="f-t">Espace formateur</span><span class="f-d">Planning, journées, apprenants et émargements, depuis le téléphone.</span><span class="f-l">Voir en vidéo</span></button>
 <button type="button" class="feat reveal" data-step="4"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg></span><span class="f-t">Livret et compétences</span><span class="f-d">Réalisations, dossier professionnel et auto-évaluation, rattachés au référentiel.</span><span class="f-l">Voir en vidéo</span></button>
 <button type="button" class="feat reveal" data-step="5"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="f-t">Prêt pour l'audit</span><span class="f-d">Chaque document, présence et avis est daté et rattaché à son apprenant.</span><span class="f-l">Voir en vidéo</span></button>
       </div>
@@ -968,11 +974,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       </div>
       <div class="cols3 data">
         <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Serveurs en France</h3><p class="muted justify">Tralon est hébergé par OVHcloud, entreprise française, dans son centre de données de Gravelines. Vos données ne quittent pas la France.</p></div>
-        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Déjà en service</h3><p class="muted justify">L'application sert tous les jours dans un organisme de formation certifié Qualiopi. Vous n'essuyez pas les plâtres.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Déjà en service</h3><p class="muted justify">L'application sert tous les jours dans plusieurs organismes de formation certifiés Qualiopi.</p></div>
         <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg></span><h3>Un espace par organisme</h3><p class="muted justify">Vos données sont séparées de celles des autres organismes. Seuls votre équipe et le support Tralon y ont accès.</p></div>
         <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Vos données à vous</h3><p class="muted justify">Vous exportez vos contacts à tout moment. En fin de contrat, vos données vous sont remises, puis effacées.</p></div>
         <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></span><h3>Conforme au RGPD</h3><p class="muted justify">Vous restez responsable du traitement, Tralon est votre sous-traitant (article 28). Un accord est signé avec vous.</p></div>
-        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><h3>Une sauvegarde par jour</h3><p class="muted justify">Chaque sauvegarde est conservée 30 jours. Les connexions sont chiffrées et les actions sensibles sont journalisées.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><h3>Une sauvegarde par jour</h3><p class="muted justify">Chaque sauvegarde est conservée 30 jours. Les connexions sont chiffrées et les actions sensibles sont enregistrées : qui, quoi et quand.</p></div>
       </div>
     </div>
   </section>
@@ -983,7 +989,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <div class="reveal" style="display:grid;gap:var(--s-3)">
           <p class="eyebrow">L'origine de Tralon</p>
           <h2>Fait par un formateur, <em>pour des formateurs</em></h2>
-          <p class="lead">Tralon sert tous les jours dans un organisme certifié Qualiopi. Chaque écran répond à un besoin réel : un émargement à faire signer, un apprenant à relancer, un justificatif à retrouver.</p>
+          <p class="lead">Tralon sert tous les jours dans plusieurs organismes de formation certifiés Qualiopi. Chaque écran répond à un besoin réel : un émargement à faire signer, un apprenant à relancer, un justificatif à retrouver.</p>
         </div>
         <blockquote class="quote reveal"><p>Je suis formateur avant d'être développeur. Tralon est l'outil dont j'avais besoin.</p><cite>Grégor Van Dijk, fondateur de Tralon</cite></blockquote>
       </div>
@@ -1003,11 +1009,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <h2>Ce qu'on nous demande <em>le plus souvent</em></h2>
       </div>
       <div class="faq prose">
-<details class="faq-i"><summary><span>Faut-il quitter Digiforma ou Dendreo ?</span><span class="plus" aria-hidden="true"></span></summary><p>Tralon est conçu pour remplacer votre logiciel de gestion. Le suivi des prospects, des apprenants et des justificatifs est disponible ; les conventions, les factures et le BPF sont en cours de développement. Nous faisons le point ensemble sur ce dont vous avez besoin avant de démarrer.</p></details>
+<details class="faq-i"><summary><span>Tralon remplace-t-il notre logiciel de gestion de la formation ?</span><span class="plus" aria-hidden="true"></span></summary><p>Tralon est conçu pour remplacer votre logiciel de gestion de la formation. Nous faisons le point ensemble sur ce dont vous avez besoin, afin de nous assurer que Tralon vous correspond.</p></details>
 <details class="faq-i"><summary><span>Tralon garantit-il la certification Qualiopi ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non, et aucun outil ne le peut. Tralon organise le suivi et range les justificatifs, datés et rattachés à chaque apprenant. La décision revient à l'auditeur.</p></details>
 <details class="faq-i"><summary><span>Comment se passe le démarrage ?</span><span class="plus" aria-hidden="true"></span></summary><p>La mise en place comprend le paramétrage selon vos formations et vos financements, la reprise de vos données et deux sessions de formation de 2 h en visio. Le calendrier se fixe ensemble lors du premier échange, selon le volume de données.</p></details>
 <details class="faq-i"><summary><span>Que deviennent mes fichiers actuels ?</span><span class="plus" aria-hidden="true"></span></summary><p>Vos contacts et apprenants sont repris à partir de vos tableurs ou de l'export de votre logiciel actuel, dans le cadre de la mise en place.</p></details>
-<details class="faq-i"><summary><span>Apprenants et formateurs doivent-ils installer quelque chose ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non. Leur espace s'ouvre dans le navigateur du téléphone et s'ajoute à l'écran d'accueil comme une application. Le formateur reçoit un lien de connexion, sans mot de passe à retenir.</p></details>
+<details class="faq-i"><summary><span>Apprenants et formateurs doivent-ils installer quelque chose ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non. Leur espace s'ouvre dans le navigateur du téléphone et s'ajoute à l'écran d'accueil comme une application.</p></details>
 <details class="faq-i"><summary><span>Puis-je arrêter quand je veux ?</span><span class="plus" aria-hidden="true"></span></summary><p>Oui. Au mois, l'abonnement est sans engagement, avec un mois de préavis. À l'année, il court jusqu'à la fin de l'année payée. En fin de contrat, vos données vous sont remises, puis effacées de nos serveurs.</p></details>
 <details class="faq-i"><summary><span>Où sont stockées mes données ?</span><span class="plus" aria-hidden="true"></span></summary><p>En France, chez OVHcloud, à Gravelines. Elles sont séparées de celles des autres organismes et sauvegardées chaque jour.</p></details>
 <details class="faq-i"><summary><span>Et si j'ai besoin d'une fonction particulière ?</span><span class="plus" aria-hidden="true"></span></summary><p>Les petits ajustements (un champ, une étape, un modèle de document) sont faits sur devis préalable, à 70 € HT de l'heure. Les développements plus importants font l'objet d'un devis.</p></details>
