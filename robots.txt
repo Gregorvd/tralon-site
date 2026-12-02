@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tralon.fr/sitemap.xml

@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Tralon, le CRM des organismes de formation : suivi des apprenants, émargement, preuves Qualiopi rangées au fil de l'eau. Hébergé en France.">
+<link rel="canonical" href="https://tralon.fr/">
+<meta name="theme-color" content="#1F4D3F">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Tralon">
+<meta property="og:title" content="Tralon, le CRM des organismes de formation">
+<meta property="og:description" content="Vos preuves Qualiopi se constituent au fil de l'eau.">
+<meta property="og:url" content="https://tralon.fr/">
+<meta property="og:image" content="https://tralon.fr/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<title>Tralon, le CRM des organismes de formation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/sourcesans3.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+/* Tralon, site vitrine. Une seule échelle d'espacement, des textes de longueur égale d'une colonne à l'autre, le texte occupe toute la largeur de sa colonne. */
+:root {
+  --page: #F6F8F7; --surface: #FFFFFF; --tint: #EEF3F0;
+  --ink: #1C2421; --muted: #5B6862; --line: #D9E1DD; --line-strong: #8A9A93;
+  --main: #2B5F4E; --main-hover: #1F4D3F; --on-main: #FFFFFF; --title: #1F4D3F;
+  --deep: #1F4D3F; --on-deep: #EEF3F0; --on-deep-muted: #B9CCC4;
+  --gold: #C9A227; --chip-bg: #F6EDCB; --chip-fg: #5C4A0E;
+  --ok-bg: #EAF3DE; --ok-fg: #27500A; --part-bg: #F6EDCB; --part-fg: #5C4A0E;
+  --dev-bg: #F1EFE8; --dev-fg: #444441; --no-bg: transparent; --no-fg: #5B6862;
+  --video: #DDE7E2; --video-fg: #2B5F4E;
+  --font-display: Manrope, system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 48px; --s-6: 64px;
+  --section: clamp(64px, 9vw, 112px);
+  --gutter: clamp(20px, 5vw, 48px);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #111816; --surface: #161F1C; --tint: #1C2924;
+  --ink: #E6ECE9; --muted: #A3B1AA; --line: #2C3934; --line-strong: #5E6E67;
+  --main: #8CC3AD; --main-hover: #A6D3C0; --on-main: #0E1F19; --title: #CFE5DB;
+  --deep: #0B1411; --on-deep: #E6ECE9; --on-deep-muted: #A3B1AA;
+  --chip-bg: #3A3118; --chip-fg: #EBD58A; --part-bg: #3A3118; --part-fg: #EBD58A;
+  --ok-bg: #1F3313; --ok-fg: #B5D98A; --dev-bg: #2C2B27; --dev-fg: #D3D1C7; --no-fg: #A3B1AA;
+  --video: #22322C; --video-fg: #8CC3AD; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --page: #111816; --surface: #161F1C; --tint: #1C2924;
+  --ink: #E6ECE9; --muted: #A3B1AA; --line: #2C3934; --line-strong: #5E6E67;
+  --main: #8CC3AD; --main-hover: #A6D3C0; --on-main: #0E1F19; --title: #CFE5DB;
+  --deep: #0B1411; --on-deep: #E6ECE9; --on-deep-muted: #A3B1AA;
+  --chip-bg: #3A3118; --chip-fg: #EBD58A; --part-bg: #3A3118; --part-fg: #EBD58A;
+  --ok-bg: #1F3313; --ok-fg: #B5D98A; --dev-bg: #2C2B27; --dev-fg: #D3D1C7; --no-fg: #A3B1AA;
+  --video: #22322C; --video-fg: #8CC3AD; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: clamp(17px, 1.1vw + 12px, 18px); line-height: 1.6; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); color: var(--title); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(36px, 6vw, 66px); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
+h2 { font-size: clamp(28px, 4.2vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; }
+h3 { font-size: clamp(20px, 1.6vw + 12px, 23px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+p { margin: 0; text-wrap: pretty; }
+.muted { color: var(--muted); }
+a { color: var(--main); text-underline-offset: 3px; }
+h1 em, h2 em { font-style: normal; background: linear-gradient(transparent 72%, color-mix(in srgb, var(--gold) 55%, transparent) 72%); }
+
+/* Justifié avec césure là où la colonne est assez large, aligné à gauche ailleurs */
+.prose p, .prose li, .lead, .justify { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+@media (min-width: 760px) { .prose p, .prose li, .lead, .justify { text-align: justify; } }
+@media (max-width: 1099px) { .cols3 p { text-align: left; } }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 14px/18px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--gold); }
+.lead { font-size: clamp(19px, 1.2vw + 14px, 21px); line-height: 1.5; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 16px/20px var(--font-sans); border-radius: 8px; padding: 14px 20px; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.btn-primary { background: var(--main); color: var(--on-main); }
+.btn-primary:hover { background: var(--main-hover); }
+.btn-secondary { background: transparent; color: var(--title); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--tint); }
+.btn-gold { background: var(--gold); color: #2B2208; }
+.btn-gold:hover { background: #D9B43A; }
+.btn-small { padding: 10px 16px; font-size: 15px; }
+
+.chip { display: inline-flex; font: 600 13px/16px var(--font-sans); padding: 4px 9px; border-radius: 4px; background: var(--chip-bg); color: var(--chip-fg); border: 1px solid var(--gold); white-space: nowrap; }
+.badge { display: inline-flex; font: 600 13px/16px var(--font-sans); padding: 4px 9px; border-radius: 4px; white-space: nowrap; }
+.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.part { background: var(--part-bg); color: var(--part-fg); }
+.dev, .soon { background: var(--dev-bg); color: var(--dev-fg); }
+.no { background: var(--no-bg); color: var(--no-fg); border: 1px dashed var(--line-strong); padding: 3px 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -.03em; color: var(--title); line-height: 1; text-decoration: none; display: inline-block; }
+.wordmark::after { content: ""; display: block; width: .9em; height: .1em; background: var(--gold); border-radius: 2px; margin-top: .1em; transition: width .3s ease; }
+.wordmark:hover::after { width: 100%; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding-block: 14px; }
+.top nav { display: flex; gap: var(--s-3); align-items: center; }
+.top nav a.link { color: var(--ink); text-decoration: none; font-size: 16px; position: relative; }
+.top nav a.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.top nav a.link:hover::after, .top nav a.link.active::after { transform: scaleX(1); }
+@media (max-width: 960px) { .top nav a.link { display: none; } }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+
+.band { padding-block: var(--section); }
+.band-white { background: var(--surface); }
+.band-tint { background: var(--tint); }
+.band-deep { background: var(--deep); color: var(--on-deep); }
+.band-deep h2, .band-deep h3 { color: var(--on-deep); }
+.band-deep .muted, .band-deep .lead { color: var(--on-deep-muted); }
+.band-deep .eyebrow { color: var(--on-deep-muted); }
+/* En-tête de section : titre à gauche, introduction à droite, sur toute la largeur */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2) var(--s-6); align-items: end; margin-bottom: var(--s-6); }
+.head .eyebrow { grid-column: 1 / -1; }
+.head.solo { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-5); } }
+
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; animation: none !important; }
+}
+
+.video { position: relative; margin: 0; aspect-ratio: 16 / 10; width: 100%; border-radius: 12px; background: var(--video); display: grid; place-items: center; overflow: hidden; }
+.video .play { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; animation: pulse 2.6s ease-out infinite; }
+.video .play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--video-fg); }
+.video figcaption { position: absolute; left: var(--s-2); bottom: 14px; right: var(--s-2); font-size: 15px; color: var(--video-fg); font-weight: 600; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 22px transparent; } }
+
+/* Accroche */
+.hero { padding-block: clamp(48px, 7vw, 88px) var(--section); }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: center; }
+.hero .text { display: grid; gap: var(--s-4); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-1); }
+.milestones { display: flex; align-items: center; margin-top: var(--s-2); max-width: 420px; }
+.milestones span { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 3px; background: var(--gold); opacity: .25; animation: lit 4s ease-in-out infinite; }
+.milestones i { flex: 1 1 auto; height: 2px; background: var(--gold); opacity: .35; }
+.milestones span:nth-of-type(2) { animation-delay: .5s; } .milestones span:nth-of-type(3) { animation-delay: 1s; } .milestones span:nth-of-type(4) { animation-delay: 1.5s; } .milestones span:nth-of-type(5) { animation-delay: 2s; }
+@keyframes lit { 0%, 100% { opacity: .25; } 20%, 60% { opacity: 1; } }
+@media (max-width: 900px) { .hero .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+
+/* Grilles à trois colonnes : titres d'une ligne, textes de même longueur */
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.cols3 > * { display: grid; grid-template-rows: auto auto 1fr; gap: 12px; align-content: start; }
+@media (max-width: 860px) { .cols3 { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+.pillar { padding-top: var(--s-3); border-top: 3px solid var(--gold); }
+.pillar .big { font: 800 clamp(22px, 2.1vw, 26px)/1.15 var(--font-display); letter-spacing: -.02em; color: var(--on-deep); white-space: nowrap; }
+@media (max-width: 400px) { .pillar .big { white-space: normal; } .compare { font-size: 14px; table-layout: fixed; } .compare th small { display: none; } .compare thead th { font-size: 12px; } .compare th:first-child, .compare td:first-child { width: 46%; } .compare td:not(:first-child), .compare th:not(:first-child) { width: 27%; } }
+.pains { counter-reset: pain; }
+.pain::before { counter-increment: pain; content: "0" counter(pain); font: 800 48px/1 var(--font-display); color: var(--gold); letter-spacing: -.03em; }
+
+/* Parcours : étapes cliquables */
+.stepper { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.stepper::before { content: ""; position: absolute; left: 16px; right: 16px; top: 15px; height: 2px; background: var(--gold); opacity: .3; }
+.stepper button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: 32px 22px 3px; gap: 10px; justify-items: start; padding-right: var(--s-2); position: relative; width: 100%; }
+.stepper .num { width: 32px; height: 32px; border-radius: 6px; background: var(--tint); border: 2px solid var(--gold); color: var(--chip-fg); font: 800 15px/28px var(--font-display); text-align: center; transition: background-color .3s ease, color .3s ease, transform .3s ease; }
+.stepper .lbl { font: 700 17px/1.3 var(--font-display); color: var(--muted); transition: color .2s ease; white-space: nowrap; }
+.stepper .bar { height: 3px; width: 100%; background: var(--line); border-radius: 2px; overflow: hidden; }
+.stepper .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.stepper button:hover .lbl { color: var(--title); }
+.stepper button[aria-selected="true"] .num { background: var(--gold); color: #2B2208; transform: scale(1.1); }
+.stepper button[aria-selected="true"] .lbl { color: var(--title); }
+.stepper button.done .num { background: var(--gold); color: #2B2208; }
+.stepper button:focus-visible { outline: 2px solid var(--main); outline-offset: 4px; border-radius: 6px; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-5); align-items: start; }
+.panel[hidden] { display: none; }
+.panel .text { display: grid; gap: var(--s-3); }
+.panel .m-head { display: none; }
+.panel h4 { margin: 0 0 var(--s-1); font: 600 13px/18px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.panel ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.panel li::marker { color: var(--gold); }
+.panel.show { animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.aside-note { border-left: 3px solid var(--gold); padding: 4px 0 4px var(--s-2); font-size: 16px; }
+@media (max-width: 860px) {
+  .stepper { display: none; }
+  .panel, .panel[hidden] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding-bottom: var(--s-5); margin-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+  .panel:last-of-type { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .panel .m-head { display: flex; align-items: center; gap: 12px; }
+  .panel .m-head .num { width: 32px; height: 32px; border-radius: 6px; background: var(--gold); color: #2B2208; font: 800 15px/32px var(--font-display); text-align: center; }
+  .panel .m-head h3 { font-size: 22px; }
+}
+
+/* Qualiopi : 7 critères, 33 indicateurs */
+.qtools { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; justify-content: space-between; margin-bottom: var(--s-4); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.filters button { font: 600 15px/20px var(--font-sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--main); border-color: var(--main); color: var(--on-main); }
+.tally { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: 16px; color: var(--muted); }
+.tally b { font: 800 22px/1 var(--font-display); color: var(--title); margin-right: 6px; }
+.tally span + span::before { content: "·"; margin-right: var(--s-3); color: var(--line-strong); }
+.crit { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding-block: var(--s-4); border-top: 2px solid var(--line-strong); }
+.crit[hidden] { display: none; }
+.crit > header { display: grid; gap: 6px; align-content: start; position: sticky; top: 90px; }
+.crit .cn { font: 800 14px/18px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--chip-fg); }
+.crit h3 { font-size: 20px; }
+@media (max-width: 860px) { .crit { grid-template-columns: minmax(0, 1fr); } .crit > header { position: static; } }
+.qlist details { border-bottom: 1px solid var(--line); }
+.qlist details:first-child summary { padding-top: 0; }
+.qlist details[hidden] { display: none; }
+.qlist summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 24px; gap: var(--s-2); align-items: center; padding: 14px 0; }
+.qlist summary::-webkit-details-marker { display: none; }
+.qlist .n { font: 800 18px/1 var(--font-display); color: var(--title); font-variant-numeric: tabular-nums; }
+.qlist .fn { font-weight: 600; transition: color .15s ease; }
+.qlist summary:hover .fn { color: var(--main); }
+.qlist .plus { width: 24px; height: 24px; position: relative; }
+.qlist .plus::before, .qlist .plus::after { content: ""; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: var(--gold); transition: transform .25s ease; }
+.qlist .plus::after { transform: rotate(90deg); }
+.qlist details[open] .plus::after { transform: rotate(0); }
+.qlist .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4); padding: 0 40px var(--s-3) 52px; font-size: 17px; }
+.qlist .body h4 { margin: 0 0 6px; font: 600 13px/18px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.qlist details[open] .body { animation: fade .3s ease; }
+@media (max-width: 760px) {
+  .qlist summary { grid-template-columns: 30px minmax(0, 1fr) 24px; gap: 4px 12px; }
+  .qlist .badge { grid-column: 2; grid-row: 2; justify-self: start; }
+  .qlist .plus { grid-column: 3; grid-row: 1; align-self: start; margin-top: 2px; }
+  .qlist .n { grid-row: 1; align-self: start; padding-top: 3px; }
+  .qlist .body { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); padding: 0 0 var(--s-3) 42px; }
+}
+.note { margin-top: var(--s-3); font-size: 16px; color: var(--muted); }
+
+/* Prix */
+.offers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); align-items: stretch; }
+.offer { border-radius: 12px; padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+.offer.now { background: var(--deep); color: var(--on-deep); }
+.offer.now h3, .offer.now .price { color: var(--on-deep); }
+.offer.now .muted, .offer.now .price small, .offer.now .price-alt { color: var(--on-deep-muted); }
+.offer.later { background: var(--surface); border: 2px dashed var(--line-strong); }
+.offer .for { font: 600 15px/20px var(--font-sans); color: var(--gold); letter-spacing: .02em; }
+.offer.later .for { color: var(--chip-fg); }
+.offer .name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.price { font: 800 clamp(40px, 4vw, 52px)/1 var(--font-display); color: var(--title); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.price small { font: 600 16px/1 var(--font-sans); color: var(--muted); letter-spacing: 0; }
+.price-alt { font-size: 16px; color: var(--muted); }
+@media (max-width: 860px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+
+.compare { margin-top: var(--s-5); width: 100%; border-collapse: collapse; font-size: 17px; }
+.compare th, .compare td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.compare th:first-child, .compare td:first-child { text-align: left; padding-left: 0; }
+.compare thead th { font: 700 16px/1.3 var(--font-display); color: var(--title); border-bottom: 2px solid var(--line-strong); }
+.compare thead th small { display: block; font: 600 13px/1.3 var(--font-sans); color: var(--muted); }
+.compare td:not(:first-child) { width: 22%; }
+@media (max-width: 600px) { .compare { font-size: 15px; } .compare th, .compare td { padding: 10px 4px; } .compare td:not(:first-child) { width: 26%; } }
+.yes::before { content: ""; display: inline-block; width: 10px; height: 18px; border: solid var(--gold); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.nope { color: var(--line-strong); }
+.opt { font-size: 15px; font-weight: 600; color: var(--chip-fg); }
+
+.addons { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.addon { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; padding-top: var(--s-3); border-top: 1px solid var(--line-strong); }
+.addon .sign { width: 44px; height: 44px; border-radius: 10px; background: color-mix(in srgb, var(--gold) 18%, transparent); display: grid; place-items: center; }
+.addon .sign svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.addon .eyebrow { margin-bottom: 4px; }
+.addon .row { display: flex; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; align-items: baseline; }
+.addon .amount { font: 800 22px/1.2 var(--font-display); color: var(--title); white-space: nowrap; }
+@media (max-width: 760px) { .addons { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } }
+
+.sim { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.sim fieldset { border: 0; margin: 0 0 var(--s-3); padding: 0; display: grid; gap: var(--s-1); }
+.sim fieldset:last-of-type { margin-bottom: 0; }
+.sim legend { font: 600 14px/18px var(--font-sans); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--s-1); padding: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.seg label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 16px; background: var(--surface); }
+.seg input { accent-color: var(--main); width: 18px; height: 18px; margin: 0; }
+.seg label:has(input:checked) { border-color: var(--main); box-shadow: inset 0 0 0 1px var(--main); }
+.total { border-top: 4px solid var(--gold); padding-top: var(--s-3); display: grid; gap: var(--s-2); }
+.total .price { font-size: clamp(48px, 6vw, 72px); }
+.total .lines div { display: flex; justify-content: space-between; gap: var(--s-2); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.total .lines div span:last-child { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .sim { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); } }
+
+.extras { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); }
+@media (max-width: 820px) { .extras { grid-template-columns: minmax(0, 1fr); } }
+.lines-list { display: grid; align-content: start; }
+.lines-list h3 { margin-bottom: var(--s-1); }
+.lines-list div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.lines-list div span:last-child { font-weight: 600; color: var(--title); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Comparatif dépliable */
+.incl { margin-top: var(--s-5); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.incl summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); padding: var(--s-3) 0; font: 700 clamp(19px, 1.4vw + 12px, 22px)/1.3 var(--font-display); color: var(--title); }
+.incl summary::-webkit-details-marker { display: none; }
+.incl .plus { width: 24px; height: 24px; position: relative; flex: none; }
+.incl .plus::before, .incl .plus::after { content: ""; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: var(--gold); transition: transform .25s ease; }
+.incl .plus::after { transform: rotate(90deg); }
+.incl[open] .plus::after { transform: rotate(0); }
+.incl .compare { margin: 0 0 var(--s-3); }
+.incl[open] .compare { animation: fade .3s ease; }
+
+
+/* Fenêtre de prise de rendez-vous */
+.rdv-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: color-mix(in srgb, #0B1411 60%, transparent); }
+.rdv-modal[hidden] { display: none; }
+.rdv-box { width: min(1000px, 100%); height: min(760px, 100%); background: #FFFFFF; border-radius: 12px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; animation: fade .25s ease; }
+.rdv-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid #D9E1DD; }
+.rdv-head p { font: 700 18px/1.2 var(--font-display); color: #1F4D3F; }
+.rdv-close { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-size: 24px; line-height: 1; color: #1F4D3F; }
+.rdv-close:hover { background: #EEF3F0; } .rdv-close:focus-visible { outline: 2px solid #2B5F4E; }
+.rdv-box iframe { width: 100%; height: 100%; border: 0; }
+.rdv-foot { padding: 10px 20px; font-size: 14px; color: #5B6862; border-top: 1px solid #D9E1DD; }
+.rdv-foot a { color: #2B5F4E; }
+
+/* Pied de page et informations légales : discrets */
+footer { padding-block: var(--s-4); font-size: 14px; }
+.legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; color: var(--muted); }
+.legal-links button { all: unset; cursor: pointer; color: var(--muted); font-size: 14px; }
+.legal-links button:hover { color: var(--title); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links button:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.lg-box { width: min(720px, 100%); height: min(780px, 100%); grid-template-rows: auto 1fr !important; }
+.lg-body { overflow-y: auto; padding: 4px clamp(20px, 5vw, 44px) 36px; color: #2E3833; font-size: 16px; line-height: 1.7; }
+.lg-body h3 { display: flex; gap: 10px; align-items: baseline; font: 700 17px/1.35 var(--font-display); color: #1F4D3F; margin: 28px 0 6px; }
+.lg-body h3 span { flex: none; min-width: 22px; color: #9A7A10; font-variant-numeric: tabular-nums; }
+.lg-body p, .lg-body ul, .lg-body ol { margin: 0 0 10px; }
+.lg-body ul, .lg-body ol { padding-left: 20px; }
+.lg-body li { margin-bottom: 4px; }
+.lg-body li::marker { color: #C9A227; }
+.lg-body a { color: #2B5F4E; }
+.lg-key { margin: 20px 0 8px; padding: 16px 20px; border-left: 3px solid #C9A227; background: #F6F8F7; border-radius: 0 8px 8px 0; }
+.lg-key-t { font: 700 15px/1.3 var(--font-display); color: #1F4D3F; margin-bottom: 6px !important; }
+.lg-key ul { margin: 0; }
+.lg-table { overflow-x: auto; margin: 4px 0 12px; }
+.lg-body table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+.lg-body th, .lg-body td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid #E3E9E6; }
+.lg-body th { color: #5B6862; font-weight: 600; }
+.lg-date { margin-top: 24px !important; font-size: 13px; color: #8A9A93; }
+.rdv-head { border-bottom-color: #E3E9E6; }
+
+/* Vos données */
+.data .ico { width: 44px; height: 44px; border-radius: 10px; background: color-mix(in srgb, var(--gold) 18%, transparent); display: grid; place-items: center; }
+.data .ico svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.data { row-gap: var(--s-5); }
+.data > * { grid-template-rows: auto auto 1fr; }
+
+/* Origine de Tralon */
+.origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.quote { margin: 0; position: relative; padding-top: 76px; display: grid; gap: var(--s-2); }
+.quote::before { content: "«"; position: absolute; top: -42px; left: -4px; font: 800 110px/1 var(--font-display); color: var(--gold); }
+.quote p { font: 800 clamp(24px, 2.8vw, 32px)/1.25 var(--font-display); color: var(--title); letter-spacing: -.02em; text-wrap: balance; }
+.quote cite { font-style: normal; font-weight: 600; color: var(--muted); font-size: 16px; }
+@media (max-width: 860px) { .origin { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+.path { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); position: relative; counter-reset: p; }
+.path::before { content: ""; position: absolute; left: 16px; right: 16px; top: 15px; height: 2px; background: var(--gold); opacity: .4; }
+.path li { position: relative; display: grid; gap: var(--s-1); align-content: start; padding-top: 52px; }
+.path li::before { counter-increment: p; content: counter(p); position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 6px; background: var(--gold); color: #2B2208; font: 800 15px/32px var(--font-display); text-align: center; }
+.path li:last-child::before { content: ""; background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAwIDI0MDAiIHdpZHRoPSIyNDAwIiBoZWlnaHQ9IjI0MDAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVHJhbG9uIj48dGl0bGU+VHJhbG9uPC90aXRsZT48cmVjdCB3aWR0aD0iMjQwMCIgaGVpZ2h0PSIyNDAwIiByeD0iNTI4IiBmaWxsPSIjMUY0RDNGIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTEwOTguMCAxNTQ1LjBWNjU1LjVINzU3LjVWNDY1LjBIMTY0Mi41VjY1NS41SDEzMDIuMFYxNTQ1LjBaIi8+PHJlY3QgeD0iNzU3LjUiIHk9IjE3OTIuNSIgd2lkdGg9Ijg4NS4wIiBoZWlnaHQ9IjE1Ni44IiByeD0iNzguNCIgZmlsbD0iI0M5QTIyNyIvPjwvc3ZnPgo=") center / cover no-repeat; border-radius: 7px; }
+.path h3 { font-size: 19px; }
+.path p { font-size: 16px; color: var(--muted); }
+.js .path li { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.js .path.in li { opacity: 1; transform: none; }
+.path li:nth-child(2) { transition-delay: .15s; } .path li:nth-child(3) { transition-delay: .3s; } .path li:nth-child(4) { transition-delay: .45s; }
+@media (max-width: 860px) {
+  .path { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .path::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
+  .path li { padding: 4px 0 0 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .path li { opacity: 1; transform: none; } }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3) var(--s-6); align-items: end; }
+.contact .eyebrow { grid-column: 1 / -1; }
+.contact .act { display: grid; gap: var(--s-3); justify-items: start; }
+@media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mail-link { font: 600 17px/1 var(--font-sans); text-decoration: none; color: var(--on-deep); background: color-mix(in srgb, var(--on-deep) 10%, transparent); border: 1px solid color-mix(in srgb, var(--on-deep) 30%, transparent); padding: 12px 14px; border-radius: 8px; }
+.mail-link:hover { background: color-mix(in srgb, var(--on-deep) 18%, transparent); }
+.band-deep .btn-secondary { color: var(--on-deep); border-color: color-mix(in srgb, var(--on-deep) 45%, transparent); }
+.band-deep .btn-secondary:hover { background: color-mix(in srgb, var(--on-deep) 10%, transparent); }
+#copy-msg { font-size: 15px; color: var(--on-deep-muted); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header class="top" lang="fr">
+  <div class="wrap">
+    <a class="wordmark" href="#haut" aria-label="Tralon, retour en haut">Tralon</a>
+    <nav aria-label="Navigation principale">
+      <a class="link" href="#parcours">Comment ça marche</a>
+      <a class="link" href="#qualiopi">Qualiopi</a>
+      <a class="link" href="#prix">Prix</a>
+      <a class="link" href="#donnees">Vos données</a>
+      <a class="link" href="#origine">Origine</a>
+      <button type="button" class="btn btn-primary btn-small" data-rdv>Prendre rendez-vous</button>
+    </nav>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<main id="haut" lang="fr">
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="text">
+        <h1>Vos preuves Qualiopi se constituent <em>au fil de l'eau.</em></h1>
+        <p class="lead">Le CRM des organismes de formation. Vous suivez vos apprenants, Tralon garde la trace de tout.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-rdv>Prendre rendez-vous</button>
+          <a class="btn btn-secondary" href="#parcours">Voir comment ça marche</a>
+        </div>
+      </div>
+      <figure class="video reveal" aria-label="Emplacement de la vidéo de présentation">
+        <span class="play" aria-hidden="true"></span>
+        <figcaption>Présentation de Tralon · vidéo à venir</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band band-deep">
+    <div class="wrap">
+      <div class="cols3 pillars">
+        <div class="pillar reveal"><p class="big">Hébergé en France</p><p class="muted justify">Serveurs OVHcloud à Gravelines, dans le Nord. Vos données restent en France.</p></div>
+        <div class="pillar reveal"><p class="big">Vos données à vous</p><p class="muted justify">Vous les exportez quand vous voulez. Personne d'autre ne s'en sert.</p></div>
+        <div class="pillar reveal"><p class="big">Un interlocuteur dédié</p><p class="muted justify">Quelqu'un qui connaît vos formations et vous répond directement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Le constat</p>
+        <h2>Vous formez bien. <em>Le prouver prend du temps.</em></h2>
+        <p class="lead">Le travail est fait. Ce qui manque, c'est le temps de tout ranger au fur et à mesure.</p>
+      </div>
+      <div class="cols3 pains">
+        <div class="pain reveal"><h3>Des preuves éparpillées</h3><p class="muted justify">Émargements dans un classeur, échanges dans les mails, appréciations dans un tableur. Avant l'audit, il faut tout rassembler.</p></div>
+        <div class="pain reveal"><h3>Un logiciel trop lourd</h3><p class="muted justify">Les gros logiciels font tout, y compris ce dont une petite équipe ne se sert jamais. Le prix, lui, ne baisse pas.</p></div>
+        <div class="pain reveal"><h3>Des prospects perdus</h3><p class="muted justify">Une demande arrive par téléphone, une autre par le site. Sans relance au bon moment, l'inscription ne se fait pas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="parcours">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2>Le parcours de l'apprenant, <em>étape par étape</em></h2>
+        <p class="lead">Ce qui est fait est enregistré, daté et rattaché à l'apprenant. Les pastilles dorées renvoient aux indicateurs Qualiopi.</p>
+      </div>
+
+      <ol class="stepper" role="tablist" aria-label="Étapes du parcours">
+        <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="num">1</span><span class="lbl">Avant</span><span class="bar"><i></i></span></button></li>
+        <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="num">2</span><span class="lbl">Au début</span><span class="bar"><i></i></span></button></li>
+        <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="num">3</span><span class="lbl">Pendant</span><span class="bar"><i></i></span></button></li>
+        <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="num">4</span><span class="lbl">À la fin</span><span class="bar"><i></i></span></button></li>
+        <li><button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><span class="num">5</span><span class="lbl">L'audit</span><span class="bar"><i></i></span></button></li>
+      </ol>
+
+      <div class="panels prose">
+        <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+          <div class="text">
+            <div class="m-head"><span class="num">1</span><h3>Avant l'inscription</h3></div>
+            <div><h4>Dans Tralon</h4><ul>
+              <li>Chaque demande arrive dans un tableau, de la prise de contact à l'inscription.</li>
+              <li>Tralon vous rappelle qui relancer, et quand.</li>
+              <li>Vous voyez d'où viennent vos inscrits et en combien de temps vous répondez.</li>
+            </ul></div>
+            <div><h4>La preuve</h4><ul><li>L'historique des échanges avec chaque prospect, daté.</li></ul></div>
+            <div class="chips"><span class="chip">Suivi commercial</span></div>
+          </div>
+          <figure class="video" aria-label="Emplacement de vidéo : suivi des prospects"><span class="play" aria-hidden="true"></span><figcaption>Le suivi des prospects · vidéo à venir</figcaption></figure>
+        </section>
+
+        <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+          <div class="text">
+            <div class="m-head"><span class="num">2</span><h3>Le début du parcours</h3></div>
+            <div><h4>Dans Tralon</h4><ul>
+              <li>La fiche de positionnement : projet, situation, financement, besoins d'adaptation.</li>
+              <li>L'apprenant retrouve son programme, le règlement intérieur et ses documents dans son espace.</li>
+              <li>Les consignes de sécurité y sont aussi.</li>
+            </ul></div>
+            <div><h4>La preuve</h4><ul><li>La fiche de positionnement et la liste des documents remis, avec leur date.</li></ul></div>
+            <div class="chips"><span class="chip">Indicateur 4</span><span class="chip">Indicateur 9</span><span class="chip">8, 17 et 26 en partie</span></div>
+          </div>
+          <figure class="video" aria-label="Emplacement de vidéo : début du parcours"><span class="play" aria-hidden="true"></span><figcaption>La fiche apprenant · vidéo à venir</figcaption></figure>
+        </section>
+
+        <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+          <div class="text">
+            <div class="m-head"><span class="num">3</span><h3>Pendant la formation</h3></div>
+            <div><h4>Dans Tralon</h4><ul>
+              <li>Planning, heures et présences se remplissent séance après séance.</li>
+              <li>Absences répétées, leçons à distance délaissées : vous êtes prévenu à temps pour relancer et éviter l'abandon.</li>
+              <li>Pour les leçons à distance, le temps passé, les vidéos vues et les réponses sont enregistrés.</li>
+              <li>Le formateur suit ses journées et ses apprenants sur son téléphone.</li>
+            </ul></div>
+            <div><h4>La preuve</h4><ul><li>Les feuilles d'émargement, le relevé du suivi à distance, les relances faites.</li></ul></div>
+            <div class="chips"><span class="chip">Indicateur 12</span><span class="chip">Indicateur 18</span><span class="chip">Indicateur 19</span></div>
+          </div>
+          <figure class="video" aria-label="Emplacement de vidéo : pendant la formation"><span class="play" aria-hidden="true"></span><figcaption>Émargement et engagement · vidéo à venir</figcaption></figure>
+        </section>
+
+        <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+          <div class="text">
+            <div class="m-head"><span class="num">4</span><h3>La fin du parcours</h3></div>
+            <div><h4>Dans Tralon</h4><ul>
+              <li>Réalisations et dossier professionnel sont rattachés au référentiel de la certification.</li>
+              <li>L'apprenant évalue ses compétences, le formateur donne son niveau à côté.</li>
+              <li>En fin de formation, l'apprenant note le formateur, le contenu, le matériel et l'organisation.</li>
+            </ul></div>
+            <div><h4>La preuve</h4><ul><li>Le livret de compétences et les appréciations.</li></ul></div>
+            <div class="chips"><span class="chip">Indicateur 7</span><span class="chip">Indicateur 11</span><span class="chip">Indicateur 16</span><span class="chip">30 et 33 en partie</span></div>
+          </div>
+          <figure class="video" aria-label="Emplacement de vidéo : fin du parcours"><span class="play" aria-hidden="true"></span><figcaption>Livret et appréciations · vidéo à venir</figcaption></figure>
+        </section>
+
+        <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+          <div class="text">
+            <div class="m-head"><span class="num">5</span><h3>L'audit</h3></div>
+            <div><h4>Dans Tralon</h4><ul>
+              <li>Toute l'histoire d'un apprenant tient sur sa fiche.</li>
+              <li>Chaque document, présence et avis porte sa date.</li>
+              <li>Export des preuves classées par indicateur. <span class="badge soon">Début 2027</span></li>
+            </ul></div>
+            <p class="aside-note muted">Vous démarrez ? Pour les indicateurs 2, 3, 11, 13, 14, 19, 24, 25 et 26, l'audit initial vérifie le processus écrit, l'audit de surveillance son application. Entre les deux, Tralon garde la trace.</p>
+          </div>
+          <figure class="video" aria-label="Emplacement de vidéo : préparer l'audit"><span class="play" aria-hidden="true"></span><figcaption>Préparer l'audit · vidéo à venir</figcaption></figure>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" id="qualiopi">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Qualiopi V10</p>
+        <h2>Les 33 indicateurs, <em>un par un</em></h2>
+        <p class="lead">Ce que Tralon couvre déjà, ce qui arrive début 2027 et ce qui dépend de votre activité. Selon le guide de lecture V10.</p>
+      </div>
+
+      <div class="qtools">
+        <div class="filters" role="group" aria-label="Filtrer les indicateurs">
+          <button type="button" data-f="all" aria-pressed="true">Tous</button>
+          <button type="button" data-f="ok" aria-pressed="false">Disponible</button>
+          <button type="button" data-f="part" aria-pressed="false">En partie</button>
+          <button type="button" data-f="dev" aria-pressed="false">Début 2027</button>
+          <button type="button" data-f="no" aria-pressed="false">Selon votre activité</button>
+        </div>
+        <p class="tally" id="tally" aria-live="polite"></p>
+      </div>
+
+      <div id="criteria" class="prose">
+        <section class="crit"><header><p class="cn">Critère 1</p><h3>Informer le public</h3></header><div class="qlist">
+          <details data-s="dev"><summary><span class="n">1</span><span class="fn">Information détaillée et vérifiable sur les prestations</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser une information accessible : prérequis, objectifs, durée, modalités, délais d'accès, tarifs, contacts, méthodes, évaluation, accessibilité.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par formation avec tous ces éléments. Tralon en tire un PDF toujours à jour, que vous mettez sur votre site ou envoyez à vos prospects.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">2</span><span class="fn">Indicateurs de résultats et leur mode de calcul</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser des indicateurs de résultats adaptés aux prestations, en précisant leur mode de calcul.</p></div><div><h4>Dans Tralon</h4><p>Le résultat de chaque apprenant se saisit sur sa fiche. Le tableau de bord calcule les taux par formation et par année, avec leur mode de calcul.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">3</span><span class="fn">Taux d'obtention des certifications</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer sur les taux d'obtention, les blocs de compétences, les équivalences, passerelles, suites de parcours et débouchés.</p></div><div><h4>Dans Tralon</h4><p>Les taux d'obtention, totaux ou par bloc, sont calculés à partir des résultats et repris dans la fiche formation.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 2</p><h3>Concevoir la prestation</h3></header><div class="qlist">
+          <details data-s="ok"><summary><span class="n">4</span><span class="fn">Analyse du besoin du bénéficiaire</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Analyser le besoin du bénéficiaire en lien avec l'entreprise ou le financeur.</p></div><div><h4>Dans Tralon</h4><p>La fiche de chaque apprenant réunit son projet, sa situation, son financement et les notes d'entretien, datées.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">5</span><span class="fn">Objectifs opérationnels et évaluables</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Définir les objectifs opérationnels et évaluables de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Les compétences du référentiel sont paramétrées et évaluées. Les objectifs propres à chaque formation rejoindront la fiche formation.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">6</span><span class="fn">Contenus et modalités adaptés</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Établir les contenus et les modalités de mise en œuvre, adaptés aux objectifs et aux publics.</p></div><div><h4>Dans Tralon</h4><p>Le programme est remis à chaque apprenant dans son espace. La conception pédagogique reste le travail de vos équipes.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">7</span><span class="fn">Adéquation aux exigences de la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que les contenus correspondent aux exigences de la certification visée.</p></div><div><h4>Dans Tralon</h4><p>Les blocs et compétences du référentiel de certification sont paramétrés, et chaque réalisation y est rattachée.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">8</span><span class="fn">Positionnement et évaluation des acquis à l'entrée</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer les procédures de positionnement et d'évaluation des acquis à l'entrée.</p></div><div><h4>Dans Tralon</h4><p>Les notes de positionnement sont saisies sur la fiche et l'apprenant s'auto-évalue sur les compétences. La procédure elle-même vous appartient.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 3</p><h3>Accompagner et suivre</h3></header><div class="qlist">
+          <details data-s="ok"><summary><span class="n">9</span><span class="fn">Information sur le déroulement de la prestation</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les bénéficiaires des conditions de déroulement de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Programme, règlement intérieur, planning et documents sont consultables par l'apprenant dans son espace.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">11</span><span class="fn">Évaluation de l'atteinte des objectifs</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Évaluer l'atteinte par les bénéficiaires des objectifs de la prestation.</p></div><div><h4>Dans Tralon</h4><p>L'apprenant évalue ses compétences, le formateur positionne son niveau à côté et donne son avis sur chaque module.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Alertes sur les absences répétées et les leçons délaissées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
+          <details data-s="no"><summary><span class="n">13</span><span class="fn">Alternance : coordination centre et entreprise</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Pour l'alternance, anticiper avec l'apprenant les missions confiées et coordonner les apprentissages en centre et en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Concerne les formations en alternance. Si c'est votre cas, un livret de liaison avec le tuteur peut être mis en place.</p></div></div></details>
+          <details data-s="no"><summary><span class="n">14</span><span class="fn">Accompagnement socio-professionnel</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Accompagnement socio-professionnel, éducatif et citoyen, et traitement sans délai des ruptures liées à des difficultés ou des violences.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
+          <details data-s="no"><summary><span class="n">15</span><span class="fn">Information des apprentis sur leurs droits</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les apprentis de leurs droits et devoirs, des règles de santé et de sécurité et des dispositifs de signalement.</p></div><div><h4>Dans Tralon</h4><p>Concerne les apprentis. Les documents d'information peuvent être remis dans l'espace apprenant.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">16</span><span class="fn">Présentation à la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que la présentation des bénéficiaires à la certification respecte les exigences de l'autorité de certification.</p></div><div><h4>Dans Tralon</h4><p>Le dossier professionnel et les réalisations sont constitués au fil du parcours, prêts pour la présentation.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 4</p><h3>Moyens et encadrement</h3></header><div class="qlist">
+          <details data-s="part"><summary><span class="n">17</span><span class="fn">Moyens humains, techniques et environnement</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre à disposition des moyens humains et techniques adaptés et un environnement approprié.</p></div><div><h4>Dans Tralon</h4><p>Les consignes de sécurité sont remises dans l'espace apprenant. Les locaux et équipements restent hors de l'outil.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">18</span><span class="fn">Coordination des intervenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser et coordonner les intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Le planning affecte chaque séance à un formateur, qui suit ses journées et ses apprenants depuis son téléphone.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">19</span><span class="fn">Ressources pédagogiques et suivi à distance</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre des ressources à disposition et, pour les modules à distance, vérifier l'effectivité de leur suivi.</p></div><div><h4>Dans Tralon</h4><p>Leçons en ligne avec temps passé, vidéos vues et réponses aux questions enregistrés pour chaque apprenant.</p></div></div></details>
+          <details data-s="no"><summary><span class="n">20</span><span class="fn">Référents et conseil de perfectionnement</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Personnel dédié à la mobilité, référent handicap, conseil de perfectionnement et participation à la gouvernance.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 5</p><h3>Compétences des équipes</h3></header><div class="qlist">
+          <details data-s="dev"><summary><span class="n">21</span><span class="fn">Compétences des intervenants</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer, mobiliser et évaluer les compétences des intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par intervenant : CV, diplômes, habilitations avec échéance, compétences requises et évaluation annuelle.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">22</span><span class="fn">Développement des compétences des salariés</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Entretenir et développer les compétences des salariés.</p></div><div><h4>Dans Tralon</h4><p>Formations suivies et entretiens consignés sur la fiche de chaque salarié, avec une alerte avant chaque échéance.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 6</p><h3>Environnement professionnel</h3></header><div class="qlist">
+          <details data-s="dev"><summary><span class="n">23</span><span class="fn">Veille légale et réglementaire</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur le champ de la formation professionnelle et en exploiter les enseignements.</p></div><div><h4>Dans Tralon</h4><p>Un journal de veille : la source, la date, ce que vous en retenez et l'action décidée.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">24</span><span class="fn">Veille sur les compétences, métiers et emplois</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur l'évolution des compétences, des métiers et des emplois de ses secteurs.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les métiers de vos formations.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">25</span><span class="fn">Veille pédagogique et technologique</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur les innovations pédagogiques et technologiques.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les méthodes et les outils pédagogiques.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">26</span><span class="fn">Accueil des personnes en situation de handicap</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser les expertises, outils et réseaux pour accueillir, accompagner ou orienter les publics en situation de handicap.</p></div><div><h4>Dans Tralon</h4><p>La RQTH et les besoins d'adaptation sont notés sur la fiche. Le réseau de partenaires reste à votre charge.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">27</span><span class="fn">Sous-traitance et portage salarial</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer du respect du référentiel par les sous-traitants et en assurer la traçabilité dans les contrats.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par sous-traitant, avec le contrat, les missions confiées et les justificatifs.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">28</span><span class="fn">Partenaires et formation en situation de travail</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser son réseau de partenaires pour coconstruire l'ingénierie et favoriser l'accueil en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Un répertoire des entreprises partenaires, avec les échanges et les accueils réalisés.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">29</span><span class="fn">Insertion professionnelle et poursuite d'études</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Développer des actions qui concourent à l'insertion professionnelle ou à la poursuite d'études.</p></div><div><h4>Dans Tralon</h4><p>L'évaluation à froid indique ce que deviennent les apprenants après la formation : emploi, poursuite d'études.</p></div></div></details>
+        </div></section>
+
+        <section class="crit"><header><p class="cn">Critère 7</p><h3>Appréciations et amélioration</h3></header><div class="qlist">
+          <details data-s="part"><summary><span class="n">30</span><span class="fn">Appréciations des parties prenantes</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Recueillir les appréciations des bénéficiaires, des financeurs, des équipes pédagogiques et des entreprises.</p></div><div><h4>Dans Tralon</h4><p>L'appréciation de fin de formation des apprenants est disponible. L'évaluation à froid et les questionnaires aux autres parties prenantes arrivent début 2027.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">31</span><span class="fn">Réclamations, difficultés et aléas</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Traiter les difficultés, les réclamations des parties prenantes et les aléas survenus en cours de prestation.</p></div><div><h4>Dans Tralon</h4><p>Un registre unique : qui, quand, quoi, la réponse apportée et la clôture. Les signalements de violence y sont tracés avec un accès restreint.</p></div></div></details>
+          <details data-s="dev"><summary><span class="n">32</span><span class="fn">Amélioration continue et analyse des risques</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre des mesures d'amélioration à partir des appréciations et des réclamations, et analyser les risques sur la qualité.</p></div><div><h4>Dans Tralon</h4><p>Chaque appréciation ou réclamation peut donner une action datée, avec responsable et résultat. Une liste des risques précise la parade prévue.</p></div></div></details>
+          <details data-s="part"><summary><span class="n">33</span><span class="fn">Évaluation des contenus par les apprenants</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Un dispositif d'évaluation des contenus, distinct de la satisfaction, partagé avec les équipes et suivi d'une démarche d'amélioration.</p></div><div><h4>Dans Tralon</h4><p>Le contenu est noté dans l'appréciation de fin. Un questionnaire par module, séparé de la satisfaction et visible des formateurs, arrive début 2027.</p></div></div></details>
+        </div></section>
+      </div>
+      <p class="note">Tralon aide à produire les preuves. La conformité relève de l'auditeur, comme le rappelle le préambule du guide.</p>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="prix">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Prix</p>
+        <h2>Deux façons d'utiliser Tralon</h2>
+        <p class="lead">Le suivi Qualiopi est dans les deux. Hébergement, sauvegardes, mises à jour et assistance sont compris.</p>
+      </div>
+
+      <div class="offers">
+        <div class="offer now reveal">
+          <p class="for">Vous avez déjà Digiforma ou Dendreo</p>
+          <div class="name"><h3>Complément</h3><span class="badge ok">Disponible</span></div>
+          <p class="price">99 €<small> HT / mois</small></p>
+          <p class="price-alt">Jusqu'à 5 utilisateurs. 149 € HT de 6 à 20.</p>
+          <p class="muted justify">Vous gardez votre logiciel pour les conventions, la facturation et le BPF. Tralon s'occupe du suivi des apprenants, des preuves et des prospects.</p>
+        </div>
+        <div class="offer later reveal">
+          <p class="for">Vous voulez un seul outil</p>
+          <div class="name"><h3>Tout-en-un</h3><span class="badge dev">En développement</span></div>
+          <p class="price"><small>à partir de </small>199 €<small> HT / mois</small></p>
+          <p class="price-alt">Prix indicatif, confirmé au lancement.</p>
+          <p class="muted justify">Un seul outil pour tout : le suivi, mais aussi les conventions, les convocations, les attestations, les factures et le BPF.</p>
+        </div>
+      </div>
+
+      <details class="incl reveal"><summary><span>Ce qui est inclus dans chaque offre</span><span class="plus" aria-hidden="true"></span></summary>
+      <table class="compare">
+        <thead><tr><th scope="col">Ce qui est inclus</th><th scope="col">Complément</th><th scope="col">Tout-en-un<small>en développement</small></th></tr></thead>
+        <tbody>
+          <tr><td>Suivi des prospects et relances</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Planning, présences, émargement</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Suivi de l'engagement et preuves du parcours</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Référentiels, livret et appréciations</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Conventions, convocations, attestations</td><td><span class="nope" aria-label="Non inclus">–</span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Factures et bilan pédagogique et financier</td><td><span class="nope" aria-label="Non inclus">–</span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Applications apprenant et formateur</td><td><span class="opt">En option</span></td><td><span class="opt">En option</span></td></tr>
+        </tbody>
+      </table>
+      </details>
+
+      <div class="addons">
+        <div class="addon reveal"><span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><p class="eyebrow">Option</p><div class="row"><h3>Application apprenant</h3><span class="amount">29 € HT / mois</span></div><p class="muted">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant. <span class="badge ok">Disponible</span></p></div></div>
+        <div class="addon reveal"><span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><p class="eyebrow">Option</p><div class="row"><h3>Application formateur</h3><span class="amount">19 € HT / mois</span></div><p class="muted">Planning, journées et apprenants, sur le téléphone du formateur, sans mot de passe. <span class="badge ok">Disponible</span></p></div></div>
+      </div>
+
+      <form class="sim reveal" id="sim" aria-label="Estimer votre abonnement" onsubmit="return false">
+        <div>
+          <h3 style="margin-bottom:var(--s-3)">Estimez votre abonnement</h3>
+          <fieldset><legend>Offre</legend><div class="seg">
+            <label><input type="radio" name="offre" value="c" checked> Complément</label>
+            <label><input type="radio" name="offre" value="t"> Tout-en-un</label>
+          </div></fieldset>
+          <fieldset id="users-set"><legend>Utilisateurs</legend><div class="seg">
+            <label><input type="radio" name="users" value="5" checked> Jusqu'à 5</label>
+            <label><input type="radio" name="users" value="20"> De 6 à 20</label>
+          </div></fieldset>
+          <fieldset><legend>Applications</legend><div class="seg">
+            <label><input type="checkbox" name="app" value="29"> Apprenant</label>
+            <label><input type="checkbox" name="app" value="19"> Formateur</label>
+          </div></fieldset>
+        </div>
+        <div class="total" aria-live="polite">
+          <p class="eyebrow">Par mois</p>
+          <p class="price" id="sim-month">99 €<small> HT</small></p>
+          <div class="lines">
+            <div><span>Mise en place, une seule fois</span><span>890 € HT</span></div>
+            <div><span>Première année</span><span id="sim-year">2 078 € HT</span></div>
+          </div>
+          <p class="muted" id="sim-note" style="font-size:16px">Estimation indicative, hors taxes.</p>
+        </div>
+      </form>
+
+      <div class="extras">
+        <div class="lines-list reveal">
+          <h3>Mise en place</h3>
+          <div><span>Paramétrage selon vos formations et vos financements, reprise de vos données, 2 sessions de formation de 2 h en visio</span><span>890 € HT</span></div>
+        </div>
+        <div class="lines-list reveal">
+          <h3>À la demande</h3>
+          <div><span>Session de formation supplémentaire, 2 h en visio</span><span>150 € HT</span></div>
+          <div><span>Ajustement : un champ, une étape, un modèle de document, sur devis préalable</span><span>70 € HT / h</span></div>
+          <div><span>Développement spécifique</span><span>Sur devis</span></div>
+        </div>
+      </div>
+      <p class="note">Tarifs indicatifs, hors taxes.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" id="donnees">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Fonctionnement et vos données</p>
+        <h2>Un logiciel en ligne, <em>hébergé en France</em></h2>
+        <p class="lead">Rien à installer : Tralon s'ouvre dans le navigateur, les applications s'ajoutent au téléphone.</p>
+      </div>
+      <div class="cols3 data">
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Serveurs en France</h3><p class="muted justify">Tralon est hébergé par OVHcloud, entreprise française, dans son centre de données de Gravelines. Vos données ne quittent pas la France.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Déjà en service</h3><p class="muted justify">L'application sert tous les jours dans un organisme de formation certifié Qualiopi. Vous n'essuyez pas les plâtres.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg></span><h3>Un espace par organisme</h3><p class="muted justify">Vos données sont séparées de celles des autres organismes. Seuls votre équipe et le support Tralon y ont accès.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Vos données à vous</h3><p class="muted justify">Vous exportez vos contacts à tout moment. En fin de contrat, vos données vous sont remises, puis effacées.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></span><h3>Conforme au RGPD</h3><p class="muted justify">Vous restez responsable du traitement, Tralon est votre sous-traitant (article 28). Un accord est signé avec vous.</p></div>
+        <div class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><h3>Une sauvegarde par jour</h3><p class="muted justify">Chaque sauvegarde est conservée 30 jours. Les connexions sont chiffrées et les actions sensibles sont journalisées.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-tint" id="origine">
+    <div class="wrap">
+      <div class="origin">
+        <div class="reveal" style="display:grid;gap:var(--s-3)">
+          <p class="eyebrow">L'origine de Tralon</p>
+          <h2>Fait par un formateur, <em>pour des formateurs</em></h2>
+          <p class="lead">Tralon sert tous les jours dans un organisme certifié Qualiopi. Chaque écran répond à un besoin réel : un émargement à faire signer, un apprenant à relancer, une preuve à montrer.</p>
+        </div>
+        <blockquote class="quote reveal"><p>Je suis formateur avant d'être développeur. Tralon est l'outil dont j'avais besoin.</p><cite>Grégor Van Dijk, fondateur de Tralon</cite></blockquote>
+      </div>
+      <ol class="path reveal" aria-label="Le parcours du fondateur">
+        <li><h3>Enseignant de tennis</h3><p>Le goût de transmettre ma passion.</p></li>
+        <li><h3>Ingénieur chez Toyota</h3><p>Génie industriel et optimisation des processus.</p></li>
+        <li><h3>Formateur</h3><p>Réparation de vélos, de vélos à assistance électrique et de trottinettes.</p></li>
+        <li><h3>Tralon</h3><p>L'outil né de mes formations, ouvert aux autres organismes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-deep" id="contact">
+    <div class="wrap contact reveal">
+      <p class="eyebrow">Contact</p>
+      <div style="display:grid;gap:var(--s-3)">
+        <h2>Échangeons en visio</h2>
+        <p class="lead">Parlez-nous de vos formations. On regarde ensemble si Tralon vous convient.</p>
+      </div>
+      <div class="act">
+        <button type="button" class="btn btn-gold" id="rdv" data-rdv>Choisir un créneau</button>
+        <div class="mail">
+          <a class="mail-link" id="email" href="mailto:vdijk.gregor@gmail.com?subject=Tralon" target="_blank" rel="noopener">vdijk.gregor@gmail.com</a>
+          <button class="btn btn-secondary btn-small" id="copy" type="button">Copier</button>
+          <span id="copy-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer lang="fr">
+  <div class="wrap">
+    <span class="wordmark" style="font-size:18px">Tralon</span>
+    <nav class="legal-links" aria-label="Informations légales">
+      <span>© 2026 Tralon</span>
+      <button type="button" data-legal="mentions">Mentions légales</button>
+      <button type="button" data-legal="confidentialite">Confidentialité</button>
+      <button type="button" data-legal="conditions">Conditions générales</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="rdv-modal" id="lg-modal" role="dialog" aria-modal="true" aria-labelledby="lg-title" hidden>
+  <div class="rdv-box lg-box" style="grid-template-rows:auto 1fr">
+    <div class="rdv-head"><p id="lg-title"></p><button class="rdv-close" type="button" id="lg-close" aria-label="Fermer">×</button></div>
+    <div class="lg-body" id="lg-body" tabindex="0"></div>
+  </div>
+</div>
+<template id="lg-mentions" data-title="Mentions légales"><h3>Éditeur du site</h3>
+<p>Le site Tralon est édité par <strong>Grégor Van Dijk</strong>, entrepreneur individuel, sous le nom commercial <strong>Tralon</strong>.</p>
+<ul><li>SIREN : 991 231 432</li><li>E-mail : vdijk.gregor@gmail.com</li><li>TVA non applicable, article 293 B du code général des impôts</li><li>Organisme de formation enregistré sous le numéro 11941374994. Cet enregistrement ne vaut pas agrément de l'État.</li></ul>
+<p>Directeur de la publication : Grégor Van Dijk.</p>
+<h3>Hébergement</h3>
+<p>Le site est hébergé par <strong>GitHub, Inc.</strong> (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Le nom de domaine est géré par Infomaniak Network SA, Genève, Suisse.</p>
+<p>L'application Tralon et les données des clients sont hébergées par <strong>OVH SAS</strong>, 2 rue Kellermann, 59100 Roubaix, France, sur des serveurs situés à Gravelines (Nord).</p>
+<h3>Propriété intellectuelle</h3>
+<p>Les textes, le nom Tralon, le logo et le logiciel sont la propriété de Grégor Van Dijk. Les polices Manrope et Source Sans 3 sont utilisées sous licence SIL Open Font License.</p>
+<p>Toute reproduction sans autorisation est interdite.</p>
+<h3>Données personnelles</h3>
+<p>Voir la <a href="#confidentialite" data-legal-link>politique de confidentialité</a>.</p>
+<h3>Qualiopi</h3>
+<p>Tralon aide à organiser le suivi des apprenants et à produire les preuves. Il ne se substitue pas à l'audit de certification. La conformité au référentiel national qualité relève de l'appréciation de l'organisme certificateur.</p><p class="lg-date">Version du 2 décembre 2026</p></template>
+<template id="lg-confidentialite" data-title="Confidentialité"><h3>Qui est responsable de vos données</h3>
+<p>Grégor Van Dijk, entrepreneur individuel, nom commercial Tralon, SIREN 991 231 432. Contact : vdijk.gregor@gmail.com.</p>
+<h3>Les données que nous recueillons</h3>
+<div class="lg-table"><table><thead><tr><th>Quand</th><th>Quelles données</th><th>Pourquoi</th><th>Base légale</th></tr></thead><tbody><tr><td>Vous prenez rendez-vous</td><td>Nom, e-mail, nom de l'organisme, outil utilisé, nombre de formateurs, créneau choisi</td><td>Organiser l'échange en visio et le préparer</td><td>Mesures précontractuelles prises à votre demande</td></tr><tr><td>Vous nous écrivez</td><td>E-mail et contenu du message</td><td>Vous répondre</td><td>Intérêt légitime à répondre aux demandes</td></tr><tr><td>Vous devenez client</td><td>Coordonnées de facturation et des utilisateurs</td><td>Exécuter le contrat, facturer</td><td>Contrat et obligations comptables</td></tr></tbody></table></div>
+<p>Le site ne dépose aucun cookie de mesure d'audience ni de publicité. Les polices de caractères sont hébergées sur le serveur de Tralon : aucune donnée n'est envoyée à un service de polices.</p>
+<h3>Combien de temps nous les gardons</h3>
+<ul><li>Prospects : 3 ans après le dernier échange.</li><li>Clients : la durée du contrat, puis 5 ans pour la preuve du contrat.</li><li>Factures : 10 ans, comme l'exige le code de commerce.</li></ul>
+<h3>Qui y a accès</h3>
+<p>Ces données ne sont ni vendues ni louées. Y ont accès :</p>
+<ul><li>l'équipe Tralon ;</li><li><strong>Cal.com, Inc.</strong>, qui gère la prise de rendez-vous. Cette société américaine est certifiée au cadre de protection des données UE-États-Unis (Data Privacy Framework), qui encadre le transfert ;</li><li><strong>GitHub, Inc.</strong>, hébergeur du site, aux États-Unis. GitHub reçoit les données techniques de connexion (adresse IP) nécessaires à l'affichage du site. Le transfert est encadré par le cadre de protection des données UE-États-Unis ;</li><li><strong>OVH SAS</strong>, hébergeur de l'application, en France ;</li><li><strong>Google</strong> (messagerie Gmail), pour les e-mails échangés avec vous. Google est certifié au même cadre UE-États-Unis.</li></ul>
+<h3>L'agenda de rendez-vous</h3>
+<p>L'agenda s'affiche depuis Cal.com dans une fenêtre du site. Cal.com peut déposer les cookies nécessaires à son fonctionnement (connexion, sécurité, préférences). Selon sa politique de confidentialité, ses outils de mesure marketing ne portent pas sur les données de réservation.</p>
+<h3>Vos droits</h3>
+<p>Vous pouvez demander à accéder à vos données, les corriger, les effacer, en limiter l'usage, vous opposer à leur traitement ou les récupérer. Écrivez à vdijk.gregor@gmail.com. Nous répondons sous un mois.</p>
+<p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).</p><p class="lg-date">Version du 2 décembre 2026</p></template>
+<template id="lg-conditions" data-title="Conditions générales"><div class="lg-key"><p class="lg-key-t">L'essentiel</p>
+<ul><li>Abonnement mensuel, sans engagement, résiliable avec un mois de préavis.</li><li>Vos données vous appartiennent et vous sont rendues en fin de contrat.</li><li>Hébergement en France, une sauvegarde par jour.</li><li>Tralon aide à produire les preuves Qualiopi, sans garantir la certification.</li></ul>
+</div>
+<h3><span>1</span>Qui sont les parties</h3>
+<p><strong>L'éditeur</strong> : Grégor Van Dijk, entrepreneur individuel, nom commercial Tralon, SIREN 991 231 432, ci-après « Tralon ». Organisme de formation enregistré sous le numéro 11941374994. Cet enregistrement ne vaut pas agrément de l'État.</p>
+<p><strong>Le client</strong> : l'organisme de formation qui souscrit un abonnement, désigné dans le bon de commande.</p>
+<p>Tralon s'adresse <strong>exclusivement aux professionnels</strong>. Ces conditions ne s'appliquent pas aux consommateurs.</p>
+<h3><span>2</span>Définitions</h3>
+<ul><li><strong>Logiciel</strong> : l'application Tralon, accessible en ligne, et ses applications apprenant et formateur.</li><li><strong>Abonnement</strong> : le droit d'utiliser le logiciel pendant la durée souscrite.</li><li><strong>Utilisateur</strong> : une personne de l'équipe du client disposant d'un accès au logiciel. Les apprenants et les formateurs qui utilisent les applications ne sont pas comptés comme utilisateurs.</li><li><strong>Données du client</strong> : toutes les informations que le client ou ses utilisateurs saisissent ou déposent dans le logiciel.</li><li><strong>Bon de commande</strong> : le document signé qui précise l'offre, les options, le nombre d'utilisateurs, le prix et la date de démarrage.</li></ul>
+<h3><span>3</span>Documents qui s'appliquent</h3>
+<p>Le contrat est formé, par ordre de priorité, du bon de commande, des présentes conditions et de l'accord de traitement des données. La signature du bon de commande vaut acceptation de ces conditions. Les conditions générales d'achat du client ne s'appliquent pas, sauf accord écrit de Tralon.</p>
+<h3><span>4</span>Ce que comprend l'abonnement</h3>
+<ul><li>l'accès au logiciel selon l'offre et les options souscrites ;</li><li>l'hébergement en France et une sauvegarde par jour, conservée 30 jours ;</li><li>les mises à jour et la correction des anomalies ;</li><li>l'assistance, du lundi au vendredi hors jours fériés, avec une réponse sous 2 jours ouvrés.</li></ul>
+<p>Ne sont pas compris, sauf mention au bon de commande : la mise en place, les sessions de formation supplémentaires, les ajustements et les développements spécifiques. Ils sont facturés selon le tarif en vigueur ou sur devis accepté.</p>
+<h3><span>5</span>Mise en place</h3>
+<p>La mise en place comprend le paramétrage selon les formations et les financements du client, la reprise de ses données existantes dans un format exploitable, et deux sessions de formation de deux heures en visio. Le client fournit les informations et les fichiers nécessaires. Les délais annoncés courent à compter de leur réception complète.</p>
+<h3><span>6</span>Accès et identifiants</h3>
+<p>Chaque utilisateur dispose d'un accès personnel. Le client veille à ce que les identifiants restent confidentiels et prévient Tralon sans délai en cas de perte ou d'usage frauduleux. Les actions faites avec un identifiant sont réputées faites par son titulaire.</p>
+<h3><span>7</span>Durée et résiliation</h3>
+<ul><li>L'abonnement démarre à la date indiquée au bon de commande.</li><li>L'abonnement est <strong>mensuel et sans engagement</strong>. Il se reconduit chaque mois et peut être résilié à tout moment avec <strong>un mois de préavis</strong>.</li><li>La résiliation se fait par e-mail ou par lettre. Elle prend effet à la fin du préavis.</li><li>La mise en place n'est pas remboursable, y compris en cas de résiliation rapide.</li><li>Le mois en cours au moment de la résiliation reste dû ; aucun remboursement au prorata n'est fait.</li></ul>
+<p>En cas de manquement grave d'une partie, non corrigé dans les 30 jours suivant une mise en demeure, l'autre partie peut résilier le contrat par lettre recommandée.</p>
+<h3><span>8</span>Prix et paiement</h3>
+<ul><li>Les prix sont ceux du bon de commande. TVA non applicable, article 293 B du code général des impôts, tant que Tralon bénéficie de la franchise en base. Si Tralon devient redevable de la TVA, elle s'ajoutera aux prix hors taxes.</li><li>L'abonnement est facturé chaque mois, au début du mois. La mise en place est facturée 50 % à la commande et 50 % à la mise en service.</li><li>Les factures sont payables à 15 jours, par virement ou prélèvement.</li><li>Les prix peuvent être révisés une fois par an, à la date anniversaire du contrat, après un préavis de 60 jours. Le client peut alors résilier avant la date d'application.</li></ul>
+<p><strong>Retard de paiement.</strong> Tout retard entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal, et une indemnité forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du code de commerce). Après une relance restée sans effet pendant 15 jours, Tralon peut suspendre l'accès au logiciel. Les données ne sont pas supprimées pendant la suspension.</p>
+<h3><span>9</span>Disponibilité</h3>
+<p>Tralon fait ses meilleurs efforts pour que le logiciel soit accessible en permanence, mais ne garantit pas une disponibilité sans interruption. Les opérations de maintenance sont, autant que possible, faites en dehors des heures de bureau et annoncées à l'avance quand elles risquent de gêner l'utilisation.</p>
+<h3><span>10</span>Ce que le client s'engage à faire</h3>
+<ul><li>saisir des informations exactes et à jour ;</li><li>informer ses apprenants, ses formateurs et ses contacts du traitement de leurs données, comme l'exige le RGPD ;</li><li>n'utiliser le logiciel que pour son activité et dans le respect de la loi ;</li><li>ne pas tenter d'accéder aux données d'autres clients, ni de copier, modifier ou revendre le logiciel.</li></ul>
+<h3><span>11</span>Qualiopi</h3>
+<p>Tralon est un outil d'organisation et de suivi. Il aide à produire et à conserver les preuves de l'activité du client. <strong>Il ne garantit pas l'obtention ni le maintien de la certification Qualiopi</strong>, qui dépend de l'appréciation de l'organisme certificateur et des pratiques du client. Les informations sur le référentiel données par Tralon le sont à titre indicatif.</p>
+<h3><span>12</span>Données personnelles</h3>
+<p>Pour les données des apprenants, formateurs et contacts du client, le client est responsable du traitement et Tralon est son sous-traitant. Leurs obligations respectives figurent dans l'accord de traitement des données, qui fait partie du contrat.</p>
+<h3><span>13</span>Propriété</h3>
+<ul><li>Le logiciel, son code, sa marque et sa documentation restent la propriété de Grégor Van Dijk. Le client reçoit un droit d'utilisation non exclusif, non transférable, pour la durée de l'abonnement.</li><li><strong>Les données du client restent sa propriété.</strong> Tralon ne les utilise que pour fournir le service.</li><li>Les ajustements et développements faits à la demande du client sont intégrés au logiciel et restent la propriété de Tralon, sauf accord écrit contraire au devis.</li></ul>
+<h3><span>14</span>Récupération des données en fin de contrat</h3>
+<p>À la fin du contrat, quelle qu'en soit la cause, le client peut demander l'export complet de ses données dans un format courant (CSV ou tableur, et les documents déposés dans leur format d'origine) dans les 30 jours. Passé ce délai, les données sont supprimées des serveurs, sauvegardes comprises, au plus tard 30 jours après. Un export supplémentaire ou une reprise vers un autre logiciel peut être facturé sur devis.</p>
+<h3><span>15</span>Responsabilité</h3>
+<ul><li>Tralon est tenu d'une obligation de moyens.</li><li>Tralon n'est pas responsable des dommages indirects : perte de chiffre d'affaires, perte de financement, perte de chance, atteinte à l'image, ni des conséquences d'une décision de l'organisme certificateur.</li><li>Tralon n'est pas responsable des informations saisies par le client ni de l'usage qu'il en fait.</li><li><strong>La responsabilité totale de Tralon, toutes causes confondues, est limitée aux sommes payées par le client au titre du contrat pendant les 12 mois précédant le fait générateur.</strong></li><li>Ces limites ne s'appliquent pas en cas de faute lourde ou intentionnelle.</li></ul>
+<h3><span>16</span>Force majeure</h3>
+<p>Aucune partie n'est responsable d'un manquement causé par un événement de force majeure au sens de l'article 1218 du code civil, notamment une panne générale de l'hébergeur ou des réseaux. Si l'empêchement dure plus de 30 jours, chaque partie peut résilier le contrat sans indemnité.</p>
+<h3><span>17</span>Confidentialité</h3>
+<p>Chaque partie garde confidentielles les informations de l'autre dont elle a connaissance pendant le contrat, et pendant les 3 ans qui suivent sa fin.</p>
+<h3><span>18</span>Référence commerciale</h3>
+<p>Tralon peut citer le nom et le logo du client comme référence, sauf refus écrit du client. Aucune donnée du client n'est jamais montrée.</p>
+<h3><span>19</span>Modification des conditions</h3>
+<p>Tralon peut faire évoluer ces conditions. Les nouvelles conditions sont communiquées au client au moins 30 jours avant leur entrée en vigueur. S'il les refuse, le client peut résilier avant cette date.</p>
+<h3><span>20</span>Droit applicable et litiges</h3>
+<p>Le contrat est soumis au droit français. En cas de désaccord, les parties cherchent d'abord une solution amiable pendant 30 jours. À défaut, le litige est porté devant les tribunaux du ressort de la cour d'appel de Paris.</p>
+<p>Version 1.0 du 2 décembre 2026.</p><p class="lg-date">Version du 2 décembre 2026</p></template>
+
+<div class="rdv-modal" id="rdv-modal" role="dialog" aria-modal="true" aria-labelledby="rdv-title" hidden>
+  <div class="rdv-box">
+    <div class="rdv-head"><p id="rdv-title">Choisir un créneau</p><button class="rdv-close" type="button" id="rdv-close" aria-label="Fermer">×</button></div>
+    <iframe id="rdv-frame" title="Agenda de prise de rendez-vous" loading="lazy"></iframe>
+    <p class="rdv-foot">L'agenda ne s'affiche pas ? <a href="https://cal.com/tralon/premier-echange" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('js');
+
+  /* Apparition au défilement */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* Barre de lecture et lien actif */
+  var bar = document.getElementById('progress');
+  var links = document.querySelectorAll('.top nav a.link');
+  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    var current = -1;
+    sections.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top < 120) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  /* Parcours : étapes cliquables, défilement automatique tant que la section est visible et que personne n'a cliqué */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.stepper [role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var current = 0, timer = null, start = 0, DURATION = 9000, auto = !reduce, visible = false;
+  function select(i, focus) {
+    current = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      t.classList.toggle('done', k < i);
+      t.querySelector('.bar i').style.width = k < i ? '100%' : '0';
+      panels[k].hidden = !on;
+      panels[k].classList.toggle('show', on);
+    });
+    if (focus) tabs[i].focus();
+    start = performance.now();
+  }
+  function stopAuto() { auto = false; tabs.forEach(function (t, k) { t.querySelector('.bar i').style.width = k <= current ? '100%' : '0'; }); }
+  function tick(now) {
+    if (auto && visible) {
+      var p = Math.min(1, (now - start) / DURATION);
+      tabs[current].querySelector('.bar i').style.width = (p * 100) + '%';
+      if (p >= 1) select((current + 1) % tabs.length);
+    } else if (auto) { start = now - (parseFloat(tabs[current].querySelector('.bar i').style.width) || 0) / 100 * DURATION; }
+    if (auto) requestAnimationFrame(tick);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { stopAuto(); select(i); stopAuto(); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { e.preventDefault(); stopAuto(); select((i + k + tabs.length) % tabs.length, true); stopAuto(); }
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.35 }).observe(document.getElementById('parcours'));
+  }
+  select(0);
+  if (auto) requestAnimationFrame(tick); else stopAuto();
+
+  /* Qualiopi : filtres et décompte */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#criteria details'));
+  var crits = document.querySelectorAll('#criteria .crit');
+  var counts = { ok: 0, part: 0, dev: 0, no: 0 };
+  rows.forEach(function (d) { counts[d.getAttribute('data-s')]++; });
+  document.getElementById('tally').innerHTML =
+    '<span><b>' + (counts.ok + counts.part) + '</b>déjà couverts</span>' +
+    '<span><b>' + counts.dev + '</b>prévus début 2027</span>' +
+    '<span><b>' + counts.no + '</b>selon votre activité</span>';
+  var fbtn = document.querySelectorAll('.filters button');
+  fbtn.forEach(function (b) {
+    b.addEventListener('click', function () {
+      fbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.getAttribute('data-f');
+      rows.forEach(function (d) { d.hidden = !(f === 'all' || d.getAttribute('data-s') === f); });
+      crits.forEach(function (c) { c.hidden = !c.querySelector('details:not([hidden])'); });
+    });
+  });
+
+  /* Estimation */
+  var form = document.getElementById('sim');
+  function fmt(n) { return n.toLocaleString('fr-FR') + ' €'; }
+  function calc() {
+    var offre = form.querySelector('input[name="offre"]:checked').value;
+    var users = form.querySelector('input[name="users"]:checked').value;
+    var apps = 0;
+    form.querySelectorAll('input[name="app"]:checked').forEach(function (c) { apps += Number(c.value); });
+    document.getElementById('users-set').style.display = offre === 't' ? 'none' : '';
+    var month = (offre === 't' ? 199 : (users === '20' ? 149 : 99)) + apps;
+    var prefix = offre === 't' ? '<small>à partir de </small>' : '';
+    document.getElementById('sim-month').innerHTML = prefix + fmt(month) + '<small> HT</small>';
+    document.getElementById('sim-year').textContent = (offre === 't' ? 'à partir de ' : '') + fmt(890 + 12 * month) + ' HT';
+    document.getElementById('sim-note').textContent = offre === 't' ? 'Offre en développement : prix indicatif, confirmé au lancement.' : 'Estimation indicative, hors taxes.';
+  }
+  form.addEventListener('change', calc);
+  calc();
+
+  /* Informations légales dans une fenêtre */
+  var lgModal = document.getElementById('lg-modal'), lgBody = document.getElementById('lg-body'), lgTitle = document.getElementById('lg-title'), lgLast = null;
+  function openLegal(key) {
+    var t = document.getElementById('lg-' + key); if (!t) return;
+    if (lgModal.hidden) lgLast = document.activeElement;
+    lgTitle.textContent = t.getAttribute('data-title');
+    lgBody.innerHTML = t.innerHTML; lgBody.scrollTop = 0;
+    lgModal.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('lg-close').focus();
+  }
+  function closeLegal() { lgModal.hidden = true; document.body.style.overflow = ''; if (lgLast) lgLast.focus(); }
+  document.querySelectorAll('[data-legal]').forEach(function (b) { b.addEventListener('click', function () { openLegal(b.getAttribute('data-legal')); }); });
+  lgBody.addEventListener('click', function (e) { var a = e.target.closest('[data-legal-link]'); if (a) { e.preventDefault(); openLegal(a.getAttribute('href').slice(1)); } });
+  document.getElementById('lg-close').addEventListener('click', closeLegal);
+  lgModal.addEventListener('click', function (e) { if (e.target === lgModal) closeLegal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lgModal.hidden) closeLegal(); });
+
+  /* Prise de rendez-vous dans une fenêtre sur la page */
+  var modal = document.getElementById('rdv-modal');
+  var frame = document.getElementById('rdv-frame');
+  var lastFocus = null;
+  function openRdv() {
+    lastFocus = document.activeElement;
+    if (!frame.src) frame.src = 'https://cal.com/tralon/premier-echange?embed=true&layout=month_view&theme=light';
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('rdv-close').focus();
+  }
+  function closeRdv() { modal.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('[data-rdv]').forEach(function (b) { b.addEventListener('click', openRdv); });
+  document.getElementById('rdv-close').addEventListener('click', closeRdv);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeRdv(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeRdv(); });
+
+  /* Copie de l'adresse */
+  document.getElementById('copy').addEventListener('click', function () {
+    var msg = document.getElementById('copy-msg');
+    var el = document.getElementById('email');
+    function fallback() {
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg);
+      msg.textContent = 'Adresse sélectionnée, copiez-la avec Cmd+C.';
+    }
+    try { navigator.clipboard.writeText(el.textContent).then(function () { msg.textContent = 'Adresse copiée.'; }, fallback); }
+    catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
