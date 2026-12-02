@@ -1221,7 +1221,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     v.addEventListener('timeupdate', function () {
       if (k !== current || !v.duration) return;
       if (auto) {
-        var limit = Math.min(v.duration, STEP_MAX * RATE_PANEL);
+        var limit = (v.duration - 0.3);
         if (v.currentTime + 0.3 < last || v.currentTime >= limit) { last = 0; select((current + 1) % tabs.length); return; }
       }
       last = v.currentTime;
@@ -1230,7 +1230,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   (function smooth() {
     if (!auto) return;
     var v = panels[current] && panels[current].querySelector('video');
-    if (v && v.duration) { var limit = Math.min(v.duration, STEP_MAX * RATE_PANEL); tabBar(current).style.width = Math.min(100, v.currentTime / limit * 100) + '%'; }
+    if (v && v.duration) { var limit = (v.duration - 0.3); tabBar(current).style.width = Math.min(100, v.currentTime / limit * 100) + '%'; }
     requestAnimationFrame(smooth);
   })();
   tabs.forEach(function (t, i) {
