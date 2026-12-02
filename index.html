@@ -134,9 +134,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 
 .video { position: relative; margin: 0; aspect-ratio: 16 / 10; width: 100%; border-radius: 12px; background: var(--video); display: grid; place-items: center; overflow: hidden; }
-.video .play { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; animation: pulse 2.6s ease-out infinite; }
+.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--video); }
+.video .play { all: unset; box-sizing: border-box; position: relative; z-index: 1; cursor: pointer; width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; animation: pulse 2.6s ease-out infinite; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.video .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.video .play[hidden], .video [data-hide] { display: none; }
+.video[data-panel] .play { display: none; }
+.reduce .video[data-panel] .play { display: grid; }
 .video .play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--video-fg); }
-.video figcaption { position: absolute; left: var(--s-2); bottom: 14px; right: var(--s-2); font-size: 15px; color: var(--video-fg); font-weight: 600; }
+.video figcaption { position: absolute; z-index: 1; left: var(--s-2); bottom: 14px; font-size: 14px; font-weight: 600; color: #FFFFFF; background: rgba(15, 31, 26, .72); padding: 4px 10px; border-radius: 6px; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 22px transparent; } }
 
 /* Accroche */
@@ -409,9 +414,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <a class="btn btn-secondary" href="#parcours">Voir comment ça marche</a>
         </div>
       </div>
-      <figure class="video reveal" aria-label="Emplacement de la vidéo de présentation">
-        <span class="play" aria-hidden="true"></span>
-        <figcaption>Présentation de Tralon · vidéo à venir</figcaption>
+      <figure class="video reveal" data-hero>
+        <video preload="none" muted playsinline data-poster="videos/01-presentation.jpg" aria-label="présentation de Tralon en une minute"><source data-src="videos/01-presentation.webm" type="video/webm"><source data-src="videos/01-presentation.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : présentation de Tralon en une minute"></button>
+        <figcaption>Présentation de Tralon · 1 min</figcaption>
       </figure>
     </div>
   </section>
@@ -469,7 +474,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>La preuve</h4><ul><li>L'historique des échanges avec chaque prospect, daté.</li></ul></div>
             <div class="chips"><span class="chip">Suivi commercial</span></div>
           </div>
-          <figure class="video" aria-label="Emplacement de vidéo : suivi des prospects"><span class="play" aria-hidden="true"></span><figcaption>Le suivi des prospects · vidéo à venir</figcaption></figure>
+          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/02-prospects.jpg" aria-label="le suivi des prospects"><source data-src="videos/02-prospects.webm" type="video/webm"><source data-src="videos/02-prospects.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le suivi des prospects"></button></figure>
         </section>
 
         <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -483,7 +488,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>La preuve</h4><ul><li>La fiche de positionnement et la liste des documents remis, avec leur date.</li></ul></div>
             <div class="chips"><span class="chip">Indicateur 4</span><span class="chip">Indicateur 9</span><span class="chip">8, 17 et 26 en partie</span></div>
           </div>
-          <figure class="video" aria-label="Emplacement de vidéo : début du parcours"><span class="play" aria-hidden="true"></span><figcaption>La fiche apprenant · vidéo à venir</figcaption></figure>
+          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.jpg" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
         </section>
 
         <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
@@ -491,14 +496,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div class="m-head"><span class="num">3</span><h3>Pendant la formation</h3></div>
             <div><h4>Dans Tralon</h4><ul>
               <li>Planning, heures et présences se remplissent séance après séance.</li>
-              <li>Absences répétées, leçons à distance délaissées : vous êtes prévenu à temps pour relancer et éviter l'abandon.</li>
-              <li>Pour les leçons à distance, le temps passé, les vidéos vues et les réponses sont enregistrés.</li>
+              <li>Les absences se voient au planning, et le suivi par centre montre qui ne produit rien ou approche de la fin sans dossier. Vous savez qui relancer avant l'abandon.</li>
+              <li>Pour les leçons à distance, le temps passé, les vidéos vues et les réponses sont enregistrés. Une leçon déclarée trop vite est signalée.</li>
               <li>Le formateur suit ses journées et ses apprenants sur son téléphone.</li>
             </ul></div>
-            <div><h4>La preuve</h4><ul><li>Les feuilles d'émargement, le relevé du suivi à distance, les relances faites.</li></ul></div>
+            <div><h4>La preuve</h4><ul><li>Le relevé des présences, les feuilles d'émargement signées déposées dans le dossier, le relevé du suivi à distance.</li></ul></div>
             <div class="chips"><span class="chip">Indicateur 12</span><span class="chip">Indicateur 18</span><span class="chip">Indicateur 19</span></div>
           </div>
-          <figure class="video" aria-label="Emplacement de vidéo : pendant la formation"><span class="play" aria-hidden="true"></span><figcaption>Émargement et engagement · vidéo à venir</figcaption></figure>
+          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.jpg" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
         </section>
 
         <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
@@ -512,7 +517,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>La preuve</h4><ul><li>Le livret de compétences et les appréciations.</li></ul></div>
             <div class="chips"><span class="chip">Indicateur 7</span><span class="chip">Indicateur 11</span><span class="chip">Indicateur 16</span><span class="chip">30 et 33 en partie</span></div>
           </div>
-          <figure class="video" aria-label="Emplacement de vidéo : fin du parcours"><span class="play" aria-hidden="true"></span><figcaption>Livret et appréciations · vidéo à venir</figcaption></figure>
+          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.jpg" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
         </section>
 
         <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
@@ -525,7 +530,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </ul></div>
             <p class="aside-note muted">Vous démarrez ? Pour les indicateurs 2, 3, 11, 13, 14, 19, 24, 25 et 26, l'audit initial vérifie le processus écrit, l'audit de surveillance son application. Entre les deux, Tralon garde la trace.</p>
           </div>
-          <figure class="video" aria-label="Emplacement de vidéo : préparer l'audit"><span class="play" aria-hidden="true"></span><figcaption>Préparer l'audit · vidéo à venir</figcaption></figure>
+          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/06-audit.jpg" aria-label="le parcours complet d'une apprenante, prêt pour l'audit"><source data-src="videos/06-audit.webm" type="video/webm"><source data-src="videos/06-audit.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le parcours complet d'une apprenante, prêt pour l'audit"></button></figure>
         </section>
       </div>
     </div>
@@ -569,7 +574,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <details data-s="ok"><summary><span class="n">9</span><span class="fn">Information sur le déroulement de la prestation</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les bénéficiaires des conditions de déroulement de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Programme, règlement intérieur, planning et documents sont consultables par l'apprenant dans son espace.</p></div></div></details>
           <details data-s="part"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">11</span><span class="fn">Évaluation de l'atteinte des objectifs</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Évaluer l'atteinte par les bénéficiaires des objectifs de la prestation.</p></div><div><h4>Dans Tralon</h4><p>L'apprenant évalue ses compétences, le formateur positionne son niveau à côté et donne son avis sur chaque module.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Alertes sur les absences répétées et les leçons délaissées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Absences visibles au planning, suivi par centre des apprenants qui ne produisent rien, leçons à distance déclarées trop vite signalées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
           <details data-s="no"><summary><span class="n">13</span><span class="fn">Alternance : coordination centre et entreprise</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Pour l'alternance, anticiper avec l'apprenant les missions confiées et coordonner les apprentissages en centre et en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Concerne les formations en alternance. Si c'est votre cas, un livret de liaison avec le tuteur peut être mis en place.</p></div></div></details>
           <details data-s="no"><summary><span class="n">14</span><span class="fn">Accompagnement socio-professionnel</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Accompagnement socio-professionnel, éducatif et citoyen, et traitement sans délai des ruptures liées à des difficultés ou des violences.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
           <details data-s="no"><summary><span class="n">15</span><span class="fn">Information des apprentis sur leurs droits</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les apprentis de leurs droits et devoirs, des règles de santé et de sécurité et des dispositifs de signalement.</p></div><div><h4>Dans Tralon</h4><p>Concerne les apprentis. Les documents d'information peuvent être remis dans l'espace apprenant.</p></div></div></details>
@@ -639,7 +644,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <thead><tr><th scope="col">Ce qui est inclus</th><th scope="col">Complément</th><th scope="col">Tout-en-un<small>en développement</small></th></tr></thead>
         <tbody>
           <tr><td>Suivi des prospects et relances</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
-          <tr><td>Planning, présences, émargement</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
+          <tr><td>Planning, présences, feuilles d'émargement déposées</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
           <tr><td>Suivi de l'engagement et preuves du parcours</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
           <tr><td>Référentiels, livret et appréciations</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
           <tr><td>Conventions, convocations, attestations</td><td><span class="nope" aria-label="Non inclus">–</span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
@@ -889,10 +894,52 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 
-  /* Parcours : étapes cliquables, défilement automatique tant que la section est visible et que personne n'a cliqué */
+  if (reduce) root.classList.add('reduce');
+
+  /* Vidéos : rien n'est téléchargé avant que la vidéo approche de l'écran.
+     L'affiche se charge à l'approche, la vidéo seulement au moment de la lire. */
+  function sources(v) {
+    if (v.dataset.ready) return;
+    v.querySelectorAll('source[data-src]').forEach(function (src) { src.src = src.getAttribute('data-src'); });
+    v.dataset.ready = '1'; v.load();
+  }
+  function playVideo(v) { sources(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var allVideos = Array.prototype.slice.call(document.querySelectorAll('.video video'));
+  var near = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) { var v = e.target; if (!v.poster) v.poster = v.getAttribute('data-poster'); near.unobserve(v); } });
+  }, { rootMargin: '300px 0px' }) : null;
+  allVideos.forEach(function (v) { if (near) near.observe(v); else v.poster = v.getAttribute('data-poster'); });
+  /* Bouton de lecture : vidéo de présentation, et vidéos des étapes si les animations sont réduites */
+  document.querySelectorAll('.video .play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fig = b.closest('.video'), v = fig.querySelector('video');
+      v.controls = true; b.hidden = true;
+      var cap = fig.querySelector('figcaption'); if (cap) cap.setAttribute('data-hide', '');
+      playVideo(v);
+    });
+  });
+
+  /* Parcours : étapes cliquables. Chaque étape joue sa vidéo une fois puis passe à la suivante,
+     tant que personne n'a cliqué ; ensuite la vidéo de l'étape choisie tourne en boucle. */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.stepper [role="tab"]'));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-  var current = 0, timer = null, start = 0, DURATION = 9000, auto = !reduce, visible = false;
+  var current = 0, auto = !reduce;
+  var seen = new Map();
+  function shown(v) { return v.getClientRects().length > 0; }
+  function syncVideos() {
+    panels.forEach(function (p) {
+      var v = p.querySelector('video'); if (!v) return;
+      var want = !reduce && shown(v) && seen.get(v) === true;
+      if (want && v.paused) playVideo(v);
+      if (!want && !v.paused && !v.controls) v.pause();
+    });
+  }
+  var watch = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+    syncVideos();
+  }, { threshold: 0.4 }) : null;
+  panels.forEach(function (p) { var v = p.querySelector('video'); if (v && watch) watch.observe(v); });
+  function tabBar(k) { return tabs[k].querySelector('.bar i'); }
   function select(i, focus) {
     current = i;
     tabs.forEach(function (t, k) {
@@ -900,22 +947,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
       t.classList.toggle('done', k < i);
-      t.querySelector('.bar i').style.width = k < i ? '100%' : '0';
+      tabBar(k).style.width = k < i ? '100%' : '0';
       panels[k].hidden = !on;
       panels[k].classList.toggle('show', on);
+      var v = panels[k].querySelector('video');
+      if (v && !on && getComputedStyle(panels[k]).display === 'none') { v.pause(); if (v.dataset.ready) v.currentTime = 0; }
     });
     if (focus) tabs[i].focus();
-    start = performance.now();
+    syncVideos();
   }
-  function stopAuto() { auto = false; tabs.forEach(function (t, k) { t.querySelector('.bar i').style.width = k <= current ? '100%' : '0'; }); }
-  function tick(now) {
-    if (auto && visible) {
-      var p = Math.min(1, (now - start) / DURATION);
-      tabs[current].querySelector('.bar i').style.width = (p * 100) + '%';
-      if (p >= 1) select((current + 1) % tabs.length);
-    } else if (auto) { start = now - (parseFloat(tabs[current].querySelector('.bar i').style.width) || 0) / 100 * DURATION; }
-    if (auto) requestAnimationFrame(tick);
-  }
+  function stopAuto() { auto = false; tabs.forEach(function (t, k) { tabBar(k).style.width = k <= current ? '100%' : '0'; }); }
+  panels.forEach(function (p, k) {
+    var v = p.querySelector('video'); if (!v) return;
+    var last = 0;
+    v.addEventListener('timeupdate', function () {
+      if (k !== current || !v.duration) return;
+      if (auto) {
+        if (v.currentTime + 0.3 < last) { last = 0; select((current + 1) % tabs.length); return; }
+        tabBar(k).style.width = (v.currentTime / v.duration * 100) + '%';
+      }
+      last = v.currentTime;
+    });
+  });
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { stopAuto(); select(i); stopAuto(); });
     t.addEventListener('keydown', function (e) {
@@ -923,11 +976,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       if (k) { e.preventDefault(); stopAuto(); select((i + k + tabs.length) % tabs.length, true); stopAuto(); }
     });
   });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.35 }).observe(document.getElementById('parcours'));
-  }
   select(0);
-  if (auto) requestAnimationFrame(tick); else stopAuto();
+  if (!auto) stopAuto();
 
   /* Qualiopi : filtres et décompte */
   var rows = Array.prototype.slice.call(document.querySelectorAll('#criteria details'));
