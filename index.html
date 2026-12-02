@@ -191,11 +191,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Parcours : étapes cliquables */
 .stepper { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
-.stepper::before { content: ""; position: absolute; left: 16px; right: 16px; top: 15px; height: 2px; background: var(--gold); opacity: .3; }
-.stepper button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: 32px 22px 3px; gap: 10px; justify-items: start; padding-right: var(--s-2); position: relative; width: 100%; }
+.stepper::before { content: ""; position: absolute; left: 32px; right: 42px; top: 29px; height: 2px; background: var(--gold); opacity: .3; }
+.stepper button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: 32px 22px 4px; gap: 10px; justify-items: start; padding: 14px 16px 16px; margin-right: 10px; border-radius: 12px; position: relative; width: calc(100% - 10px); transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.stepper button:hover { background: var(--surface); box-shadow: 0 8px 24px -14px rgba(15, 40, 32, .35); transform: translateY(-2px); }
+.stepper button[aria-selected="true"] { background: var(--surface); box-shadow: 0 10px 28px -14px rgba(15, 40, 32, .4); }
+.stepper button:hover .num { transform: scale(1.08); }
 .stepper .num { width: 32px; height: 32px; border-radius: 6px; background: var(--tint); border: 2px solid var(--gold); color: var(--chip-fg); font: 800 15px/28px var(--font-display); text-align: center; transition: background-color .3s ease, color .3s ease, transform .3s ease; }
 .stepper .lbl { font: 700 17px/1.3 var(--font-display); color: var(--muted); transition: color .2s ease; white-space: nowrap; }
-.stepper .bar { height: 3px; width: 100%; background: var(--line); border-radius: 2px; overflow: hidden; }
+.stepper .bar { height: 4px; width: 100%; background: var(--line); border-radius: 2px; overflow: hidden; }
 .stepper .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
 .stepper button:hover .lbl { color: var(--title); }
 .stepper button[aria-selected="true"] .num { background: var(--gold); color: #2B2208; transform: scale(1.1); }
@@ -315,16 +318,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lines-list div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .lines-list div span:last-child { font-weight: 600; color: var(--title); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-/* Comparatif dépliable */
-.incl { margin-top: var(--s-5); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-.incl summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); padding: var(--s-3) 0; font: 700 clamp(19px, 1.4vw + 12px, 22px)/1.3 var(--font-display); color: var(--title); }
-.incl summary::-webkit-details-marker { display: none; }
-.incl .plus { width: 24px; height: 24px; position: relative; flex: none; }
-.incl .plus::before, .incl .plus::after { content: ""; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: var(--gold); transition: transform .25s ease; }
-.incl .plus::after { transform: rotate(90deg); }
-.incl[open] .plus::after { transform: rotate(0); }
-.incl .compare { margin: 0 0 var(--s-3); }
-.incl[open] .compare { animation: fade .3s ease; }
+@media (min-width: 700px) { .nobr { white-space: nowrap; } }
+
+.step-hint { display: flex; align-items: center; gap: 8px; margin: calc(-1 * var(--s-4)) 0 var(--s-2); font-size: 15px; font-weight: 600; color: var(--chip-fg); }
+.step-hint svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .step-hint { display: none; } }
+
+/* Bas de la section prix */
+.detail-toggle { margin-top: var(--s-4); }
+.detail-toggle .btn { gap: 10px; }
+.chev { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.detail { margin-top: var(--s-3); background: var(--surface); border-radius: 12px; padding: var(--s-2) var(--s-4) var(--s-1); animation: fade .3s ease; }
+.detail .compare { margin: 0; }
+.detail .compare tr:last-child td { border-bottom: 0; }
+.price-grid { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.pcard { background: var(--surface); border-radius: 12px; padding: var(--s-4); }
+.pcard-sub { font-size: 16px; margin-top: 4px; }
+.plist { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.plist li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: 14px 0; border-top: 1px solid var(--line); }
+.pl-n { font-weight: 700; color: var(--ink); }
+.pl-d { font-size: 15px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.pl-p { font: 800 20px/1.2 var(--font-display); color: var(--title); white-space: nowrap; }
+.pl-p span { font: 600 14px/1 var(--font-sans); color: var(--muted); }
+.sim-card { margin-top: var(--s-3); background: var(--surface); border-radius: 12px; padding: var(--s-4); }
+.sim-card .sim { margin-top: 0; }
+@media (max-width: 860px) { .price-grid { grid-template-columns: minmax(0, 1fr); } .detail { padding: var(--s-1) var(--s-2); } .pcard, .sim-card { padding: var(--s-3); } }
 
 
 /* Fenêtre de prise de rendez-vous */
@@ -461,7 +480,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Le constat</p>
-        <h2>Vous formez bien. <em>Le prouver prend du temps.</em></h2>
+        <h2>Vous formez bien. <em class="nobr">Le prouver prend du temps.</em></h2>
         <p class="lead">Le travail est fait. Ce qui manque, c'est le temps de tout ranger au fur et à mesure.</p>
       </div>
       <div class="cols3 pains">
@@ -480,6 +499,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <p class="lead">Ce qui est fait est enregistré, daté et rattaché à l'apprenant. Les pastilles dorées renvoient aux indicateurs Qualiopi.</p>
       </div>
 
+      <p class="step-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5L9 14"/></svg>Cliquez sur une étape pour la voir en vidéo</p>
       <ol class="stepper" role="tablist" aria-label="Étapes du parcours">
         <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="num">1</span><span class="lbl">Avant</span><span class="bar"><i></i></span></button></li>
         <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="num">2</span><span class="lbl">Au début</span><span class="bar"><i></i></span></button></li>
@@ -565,9 +585,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   <section class="band band-white" id="qualiopi">
     <div class="wrap">
       <div class="head reveal">
-        <p class="eyebrow">Qualiopi V10</p>
+        <p class="eyebrow">Qualiopi</p>
         <h2>Les 33 indicateurs, <em>un par un</em></h2>
-        <p class="lead">Ce que Tralon couvre déjà, ce qui arrive début 2027 et ce qui dépend de votre activité. Selon le guide de lecture V10.</p>
+        <p class="lead">Ce que Tralon couvre déjà, ce qui arrive début 2027 et ce qui dépend de votre activité. Tralon suit chaque nouvelle version du référentiel : quand le guide évolue, l'outil évolue avec lui.</p>
       </div>
 
       <div class="qtools">
@@ -664,8 +684,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div>
       </div>
 
-      <details class="incl reveal"><summary><span>Ce qui est inclus dans chaque offre</span><span class="plus" aria-hidden="true"></span></summary>
-      <table class="compare">
+      <div class="detail-toggle">
+        <button type="button" class="btn btn-secondary" id="detail-btn" aria-expanded="false" aria-controls="detail">Comparer les deux offres<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="detail" id="detail" hidden>
+        <table class="compare">
         <thead><tr><th scope="col">Ce qui est inclus</th><th scope="col">Complément</th><th scope="col">Tout-en-un<small>en développement</small></th></tr></thead>
         <tbody>
           <tr><td>Suivi des prospects et relances</td><td><span class="yes" aria-label="Inclus"></span></td><td><span class="yes" aria-label="Inclus"></span></td></tr>
@@ -677,14 +700,31 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <tr><td>Applications apprenant et formateur</td><td><span class="opt">En option</span></td><td><span class="opt">En option</span></td></tr>
         </tbody>
       </table>
-      </details>
-
-      <div class="addons">
-        <div class="addon reveal"><span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><p class="eyebrow">Option</p><div class="row"><h3>Application apprenant</h3><span class="amount">29 € HT / mois</span></div><p class="muted">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant. <span class="badge ok">Disponible</span></p></div></div>
-        <div class="addon reveal"><span class="sign" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><div><p class="eyebrow">Option</p><div class="row"><h3>Application formateur</h3><span class="amount">19 € HT / mois</span></div><p class="muted">Planning, journées et apprenants, sur le téléphone du formateur, sans mot de passe. <span class="badge ok">Disponible</span></p></div></div>
       </div>
 
-      <form class="sim reveal" id="sim" aria-label="Estimer votre abonnement" onsubmit="return false">
+      <div class="price-grid">
+        <section class="pcard reveal" aria-labelledby="opt-t">
+          <h3 id="opt-t">Options</h3>
+          <p class="muted pcard-sub">À ajouter à l'une ou l'autre offre. Disponibles aujourd'hui.</p>
+          <ul class="plist">
+            <li><div><p class="pl-n">Application apprenant</p><p class="pl-d">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant.</p></div><p class="pl-p">29 €<span> HT / mois</span></p></li>
+            <li><div><p class="pl-n">Application formateur</p><p class="pl-d">Planning, journées et apprenants, sur le téléphone du formateur.</p></div><p class="pl-p">19 €<span> HT / mois</span></p></li>
+          </ul>
+        </section>
+        <section class="pcard reveal" aria-labelledby="srv-t">
+          <h3 id="srv-t">Mise en place et services</h3>
+          <p class="muted pcard-sub">Une seule fois au démarrage, puis à la demande.</p>
+          <ul class="plist">
+            <li><div><p class="pl-n">Mise en place</p><p class="pl-d">Paramétrage, reprise de vos données, 2 sessions de formation de 2 h en visio.</p></div><p class="pl-p">890 €<span> HT</span></p></li>
+            <li><div><p class="pl-n">Session de formation</p><p class="pl-d">2 h en visio, pour une nouvelle personne ou un rappel.</p></div><p class="pl-p">150 €<span> HT</span></p></li>
+            <li><div><p class="pl-n">Ajustement</p><p class="pl-d">Un champ, une étape, un modèle de document, sur devis préalable.</p></div><p class="pl-p">70 €<span> HT / h</span></p></li>
+            <li><div><p class="pl-n">Développement spécifique</p><p class="pl-d">Une fonction propre à votre organisme.</p></div><p class="pl-p">Sur devis</p></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="sim-card reveal">
+        <form class="sim" id="sim" aria-label="Estimer votre abonnement" onsubmit="return false">
         <div>
           <h3 style="margin-bottom:var(--s-3)">Estimez votre abonnement</h3>
           <fieldset><legend>Offre</legend><div class="seg">
@@ -710,18 +750,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <p class="muted" id="sim-note" style="font-size:16px">Estimation indicative, hors taxes.</p>
         </div>
       </form>
-
-      <div class="extras">
-        <div class="lines-list reveal">
-          <h3>Mise en place</h3>
-          <div><span>Paramétrage selon vos formations et vos financements, reprise de vos données, 2 sessions de formation de 2 h en visio</span><span>890 € HT</span></div>
-        </div>
-        <div class="lines-list reveal">
-          <h3>À la demande</h3>
-          <div><span>Session de formation supplémentaire, 2 h en visio</span><span>150 € HT</span></div>
-          <div><span>Ajustement : un champ, une étape, un modèle de document, sur devis préalable</span><span>70 € HT / h</span></div>
-          <div><span>Développement spécifique</span><span>Sur devis</span></div>
-        </div>
       </div>
       <p class="note">Tarifs indicatifs, hors taxes.</p>
     </div>
@@ -932,7 +960,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     v.querySelectorAll('source[data-src]').forEach(function (src) { src.src = src.getAttribute('data-src'); });
     v.dataset.ready = '1'; v.load();
   }
-  function playVideo(v) { sources(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var RATE_PANEL = 1.5, RATE_HERO = 1.25, STEP_MAX = 18;
+  function rate(v) { return v.closest('[data-hero]') ? RATE_HERO : RATE_PANEL; }
+  function playVideo(v) { sources(v); v.defaultPlaybackRate = rate(v); v.playbackRate = rate(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var allVideos = Array.prototype.slice.call(document.querySelectorAll('.video video'));
   var near = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
     en.forEach(function (e) { if (e.isIntersecting) { var v = e.target; if (!v.poster) v.poster = v.getAttribute('data-poster'); near.unobserve(v); } });
@@ -1037,8 +1067,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     v.addEventListener('timeupdate', function () {
       if (k !== current || !v.duration) return;
       if (auto) {
-        if (v.currentTime + 0.3 < last) { last = 0; select((current + 1) % tabs.length); return; }
-        tabBar(k).style.width = (v.currentTime / v.duration * 100) + '%';
+        var limit = Math.min(v.duration, STEP_MAX * RATE_PANEL);
+        if (v.currentTime + 0.3 < last || v.currentTime >= limit) { last = 0; select((current + 1) % tabs.length); return; }
+        tabBar(k).style.width = (v.currentTime / limit * 100) + '%';
       }
       last = v.currentTime;
     });
@@ -1071,6 +1102,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       crits.forEach(function (c) { c.hidden = !c.querySelector('details:not([hidden])'); });
     });
   });
+
+  /* Comparatif des offres */
+  var dBtn = document.getElementById('detail-btn'), dBox = document.getElementById('detail');
+  dBtn.addEventListener('click', function () { var open = dBox.hidden; dBox.hidden = !open; dBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); dBtn.firstChild.textContent = open ? 'Masquer la comparaison' : 'Comparer les deux offres'; });
 
   /* Estimation */
   var form = document.getElementById('sim');
