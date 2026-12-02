@@ -420,6 +420,8 @@ a.chip:hover { background: var(--gold); color: #2B2208; }
   .crit .qlist { padding-left: 0; }
 }
 
+.csum .cnt { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); padding: 2px 8px; }
+
 /* Bas de la section prix */
 .detail-toggle { margin-top: var(--s-4); }
 .detail-toggle .btn { gap: 10px; }
@@ -1265,7 +1267,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   crits.forEach(function (c) {
     var n = { ok: 0, dev: 0, no: 0 };
     c.querySelectorAll('details').forEach(function (d) { n[d.getAttribute('data-s')]++; });
-    c.querySelector('.csum').innerHTML =
+    var total = n.ok + n.dev + n.no;
+    c.querySelector('.csum').innerHTML = '<span class="badge cnt">' + total + ' indicateur' + (total > 1 ? 's' : '') + '</span>' +
       (n.ok ? '<span class="badge ok">' + n.ok + ' disponible' + (n.ok > 1 ? 's' : '') + '</span>' : '') +
       
       (n.no ? '<span class="badge no">' + n.no + ' selon activité</span>' : '');
