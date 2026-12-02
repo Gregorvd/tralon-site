@@ -301,13 +301,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pbar { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: end; margin: 0 0 var(--s-4); }
 .pbar fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
 .pbar legend { font: 600 14px/18px var(--font-sans); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-bottom: var(--s-1); padding: 0; }
-.gift { font: 600 12px/16px var(--font-sans); color: var(--chip-fg); background: var(--chip-bg); border: 1px solid var(--gold); border-radius: 4px; padding: 2px 6px; }
+.seg.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 320px; max-width: 100%; margin-top: 6px; }
+.seg.duo label { justify-content: center; position: relative; }
+.gift { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font: 700 11px/14px var(--font-sans); color: var(--chip-fg); background: var(--chip-bg); border: 1px solid var(--gold); border-radius: 999px; padding: 2px 8px; white-space: nowrap; pointer-events: none; }
 .ocost { margin: var(--s-2) 0 0; padding-top: var(--s-2); border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 16px; }
 .ocost div { display: flex; justify-content: space-between; gap: var(--s-2); }
 .ocost dt, .ocost dd { margin: 0; }
 .ocost dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .offer.now .ocost { border-top-color: rgba(255, 255, 255, .22); color: var(--on-deep); }
-.optnote { margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-left: 4px solid var(--gold); background: var(--tint); border-radius: 12px; font-size: 16px; display: grid; gap: 6px; }
+.optnote { margin-top: var(--s-3); padding: 12px var(--s-3); border-left: 4px solid var(--gold); background: var(--tint); border-radius: 12px; font-size: 15px; display: grid; gap: 6px; }
+.optnote summary { cursor: pointer; font-weight: 600; color: var(--main); width: fit-content; }
+.optnote details ul { margin-top: 6px; }
 .optnote p { margin: 0; }
 .optnote[hidden] { display: none; }
 .optnote ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
@@ -850,8 +854,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       </div>
 
       <form class="pbar reveal" id="pbar" aria-label="Affichage des prix" onsubmit="return false">
-        <fieldset><legend>Paiement</legend><div class="seg">
-          <label><input type="radio" name="rythme" value="an" checked> À l'année <span class="gift">2 mois offerts</span></label>
+        <fieldset><legend>Paiement</legend><div class="seg duo">
+          <label><input type="radio" name="rythme" value="an" checked> À l'année<span class="gift">2 mois offerts</span></label>
           <label><input type="radio" name="rythme" value="mois"> Au mois</label>
         </div></fieldset>
         <fieldset><legend>Option</legend><div class="seg">
@@ -910,15 +914,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       <p class="note">La mise en place comprend le paramétrage, la reprise de vos données, vos modèles de documents et deux sessions de formation de 2 h en visio (trois pour Structure). Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
 
       <div class="optnote" id="opt-note" hidden>
-        <p><strong>Paiement en ligne des apprenants</strong> <span class="chip">En option, 29 € HT par mois</span></p>
+        <p><strong>Paiement en ligne des apprenants, + 29 € HT par mois.</strong> Carte ou prélèvement sur le compte Stripe de votre organisme, rien n'est encaissé pendant 14 jours après la signature. Frais de paiement facturés par Stripe à votre organisme, sans commission Tralon.</p>
+        <details><summary>Tout le détail de l'option</summary>
         <ul>
-          <li>Paiement par carte bancaire ou par prélèvement SEPA, sur le compte Stripe de votre organisme : l'argent arrive directement sur votre compte bancaire.</li>
+          <li>Paiement par carte bancaire ou par prélèvement SEPA : l'argent arrive directement sur votre compte bancaire.</li>
           <li>Lien de paiement joint à la facture, envoyé par e-mail ou affiché dans l'espace de l'apprenant.</li>
-          <li>Échéancier conforme au code du travail : rien n'est encaissé pendant 14 jours après la signature, délai de rétractation le plus long prévu par la loi, puis 30 % au plus, le solde au fil de la formation (articles L6353-5 et L6353-6).</li>
+          <li>Échéancier conforme au code du travail : 14 jours sans encaissement après la signature, délai de rétractation le plus long prévu par la loi, puis 30 % au plus, le solde au fil de la formation (articles L6353-5 et L6353-6).</li>
           <li>Paiements partiels, échéances prélevées automatiquement, remboursements.</li>
           <li>Facture marquée payée dès l'encaissement, relance des échéances impayées, export pour votre comptabilité.</li>
-          <li>Frais de paiement facturés par Stripe directement à votre organisme, selon ses tarifs (en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA). Tralon ne prend aucune commission.</li>
+          <li>Tarifs Stripe en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA.</li>
         </ul>
+        </details>
       </div>
 
       <div class="srv reveal">
