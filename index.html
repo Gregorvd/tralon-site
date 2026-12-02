@@ -440,8 +440,9 @@ a.chip:hover { background: var(--gold); color: #2B2208; }
 .band-white .seg label { background: var(--surface); }
 .band-white .stepper button:hover, .band-white .stepper button[aria-selected="true"] { background: var(--tint); }
 
-/* Standard des sections du menu : 28px au-dessus de l'en-tête de section, comme le parcours */
-.band[id] { padding-top: 28px; scroll-margin-top: 0; }
+/* Standard des sections du menu : l'espace au-dessus reste large à la lecture, mais un clic
+   dans le menu arrive avec le titre à 28px sous l'en-tête (le blanc au-dessus est sauté). */
+.band[id] { scroll-margin-top: calc(28px - var(--section)); }
 
 /* Parcours : tout tient dans l'écran */
 .phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px var(--s-4); margin-bottom: 16px; }
