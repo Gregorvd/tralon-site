@@ -58,7 +58,7 @@
   --video: #22322C; --video-fg: #8CC3AD; color-scheme: dark; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: clamp(17px, 1.1vw + 12px, 18px); line-height: 1.6; }
 .wrap { max-width: 1360px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); color: var(--title); text-wrap: balance; margin: 0; }
@@ -232,7 +232,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tally { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: 16px; color: var(--muted); }
 .tally b { font: 800 22px/1 var(--font-display); color: var(--title); margin-right: 6px; }
 .tally span + span::before { content: "·"; margin-right: var(--s-3); color: var(--line-strong); }
-.crit { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding-block: var(--s-4); border-top: 2px solid var(--line-strong); }
+.crit-old { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s-2) var(--s-5); padding-block: var(--s-4); border-top: 2px solid var(--line-strong); }
 .crit[hidden] { display: none; }
 .crit > header { display: grid; gap: 6px; align-content: start; position: sticky; top: 90px; }
 .crit .cn { font: 800 14px/18px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--chip-fg); }
@@ -324,6 +324,102 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .step-hint svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .step-hint { display: none; } }
 
+/* Fonctionnalités */
+.feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+.feat { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; align-content: start; background: var(--surface); border-radius: 14px; padding: var(--s-3); box-shadow: 0 1px 0 var(--line); transition: transform .2s ease, box-shadow .2s ease; }
+.feat:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(15, 40, 32, .4); }
+.feat:focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
+.f-ico { width: 44px; height: 44px; border-radius: 10px; background: var(--tint); display: grid; place-items: center; }
+.f-ico svg { width: 22px; height: 22px; stroke: var(--main); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.f-t { font: 700 19px/1.25 var(--font-display); color: var(--title); }
+.f-d { font-size: 16px; line-height: 1.5; color: var(--muted); }
+.f-l { font-weight: 600; font-size: 15px; color: var(--main); margin-top: 4px; }
+.f-l::after { content: " →"; transition: margin-left .2s ease; }
+.feat:hover .f-l::after { margin-left: 4px; }
+@media (max-width: 1100px) { .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .feats { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pastilles cliquables */
+a.chip { text-decoration: none; transition: background-color .15s ease; }
+a.chip:hover { background: var(--gold); color: #2B2208; }
+.qlist details.flash > summary { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 60% { background: color-mix(in srgb, var(--gold) 22%, transparent); } 100% { background: transparent; } }
+
+/* Barre de synthèse Qualiopi */
+.qbar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin: calc(-1 * var(--s-2)) 0 var(--s-4); background: var(--line); }
+.qbar i { display: block; height: 100%; }
+.qbar .q-ok { background: var(--main); } .qbar .q-dev { background: var(--gold); } .qbar .q-no { background: var(--line-strong); }
+.tally span::before { }
+
+/* Questions fréquentes */
+.faq-wrap { max-width: 980px; }
+.faq { border-top: 1px solid var(--line); }
+.faq-i { border-bottom: 1px solid var(--line); }
+.faq-i summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: 20px 0; font: 700 clamp(17px, 1.3vw + 10px, 20px)/1.35 var(--font-display); color: var(--title); }
+.faq-i summary::-webkit-details-marker { display: none; }
+.faq-i summary:hover { color: var(--main); }
+.faq-i .plus { flex: none; width: 24px; height: 24px; position: relative; }
+.faq-i .plus::before, .faq-i .plus::after { content: ""; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: var(--gold); transition: transform .25s ease; }
+.faq-i .plus::after { transform: rotate(90deg); }
+.faq-i[open] .plus::after { transform: rotate(0); }
+.faq-i p { padding: 0 48px 22px 0; color: var(--muted); animation: fade .3s ease; }
+@media (max-width: 600px) { .faq-i p { padding-right: 0; } }
+.reassure { font-size: 15px; font-weight: 600; color: var(--gold); }
+
+/* Menu sur téléphone */
+.menu-btn { all: unset; display: none; cursor: pointer; width: 44px; height: 44px; border-radius: 10px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.menu-btn span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--title); transition: transform .2s ease, opacity .2s ease; }
+.menu-btn { position: relative; }
+.menu-btn[aria-expanded="true"] span { display: none; }
+.menu-btn[aria-expanded="true"]::after { content: "×"; font: 400 34px/1 var(--font-sans); color: var(--title); margin-top: -4px; }
+.menu-btn:focus-visible { outline: 2px solid var(--main); }
+.menu { border-top: 1px solid var(--line); background: var(--page); padding: 8px max(var(--gutter), env(safe-area-inset-left, 0px)) 16px; display: grid; }
+.menu[hidden] { display: none; }
+.menu a { padding: 12px 0; font: 600 18px/1.3 var(--font-display); color: var(--title); text-decoration: none; border-bottom: 1px solid var(--line); }
+@media (max-width: 960px) { .menu-btn { display: flex; } }
+@media (min-width: 961px) { .menu { display: none !important; } }
+@media (max-width: 420px) { .top nav .btn-small { padding: 9px 12px; font-size: 14px; } }
+
+/* Cartes posées sur une bande blanche */
+.band-white .pcard, .band-white .sim-card, .band-white .detail { background: var(--tint); }
+.band-white .offer.later { background: var(--page); }
+.band-white .seg label { background: var(--surface); }
+.band-white .stepper button:hover, .band-white .stepper button[aria-selected="true"] { background: var(--tint); }
+
+/* Parcours : tout tient dans l'écran */
+#parcours { padding-top: 28px; scroll-margin-top: 0; }
+.phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px var(--s-4); margin-bottom: 16px; }
+.phead h2 { font-size: clamp(26px, 2.6vw, 38px); margin-top: 6px; }
+.phead .step-hint { margin: 0 0 6px; }
+#parcours .stepper { margin-bottom: 18px; }
+#parcours .panel { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
+#parcours .panel .video { width: min(62vw, calc((100svh - 372px) * 1.6)); min-width: 520px; }
+#parcours .panel .text { gap: var(--s-2); }
+@media (max-width: 860px) { #parcours .panel { grid-template-columns: minmax(0, 1fr); } #parcours .panel .video { width: 100%; min-width: 0; } #parcours { padding-top: var(--section); } }
+
+/* Qualiopi allégé : un critère par ligne, déplié à la demande */
+#criteria { border-top: 2px solid var(--line-strong); }
+.crit { border-bottom: 1px solid var(--line); }
+.crit[hidden] { display: none; }
+.crit-h { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 110px minmax(0, 1fr) auto 24px; gap: var(--s-2); align-items: center; padding: 18px 0; }
+.crit-h:hover .ct { color: var(--main); }
+.crit-h:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.crit-h .cn { font: 800 13px/18px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--chip-fg); }
+.crit-h .ct { font: 700 clamp(17px, 1.3vw + 10px, 20px)/1.3 var(--font-display); color: var(--title); transition: color .15s ease; }
+.csum { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.csum .badge { font-size: 12px; padding: 3px 8px; }
+.crit-h .plus { width: 24px; height: 24px; position: relative; }
+.crit-h .plus::before, .crit-h .plus::after { content: ""; position: absolute; left: 5px; right: 5px; top: 11px; height: 2px; background: var(--gold); transition: transform .25s ease; }
+.crit-h .plus::after { transform: rotate(90deg); }
+.crit-h[aria-expanded="true"] .plus::after { transform: rotate(0); }
+.crit .qlist { padding: 0 0 var(--s-2) 126px; animation: fade .3s ease; }
+@media (max-width: 760px) {
+  .crit-h { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px 12px; }
+  .crit-h .cn { grid-column: 1; } .crit-h .ct { grid-column: 1; } .csum { grid-column: 1; justify-content: flex-start; }
+  .crit-h .plus { grid-column: 2; grid-row: 1 / span 3; }
+  .crit .qlist { padding-left: 0; }
+}
+
 /* Bas de la section prix */
 .detail-toggle { margin-top: var(--s-4); }
 .detail-toggle .btn { gap: 10px; }
@@ -332,7 +428,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .detail { margin-top: var(--s-3); background: var(--surface); border-radius: 12px; padding: var(--s-2) var(--s-4) var(--s-1); animation: fade .3s ease; }
 .detail .compare { margin: 0; }
 .detail .compare tr:last-child td { border-bottom: 0; }
-.price-grid { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.price-grid { margin-top: var(--s-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.pcard .plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); }
+@media (max-width: 860px) { .pcard .plist { grid-template-columns: minmax(0, 1fr); } }
 .pcard { background: var(--surface); border-radius: 12px; padding: var(--s-4); }
 .pcard-sub { font-size: 16px; margin-top: 4px; }
 .plist { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
@@ -341,7 +439,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pl-d { font-size: 15px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
 .pl-p { font: 800 20px/1.2 var(--font-display); color: var(--title); white-space: nowrap; }
 .pl-p span { font: 600 14px/1 var(--font-sans); color: var(--muted); }
-.sim-card { margin-top: var(--s-3); background: var(--surface); border-radius: 12px; padding: var(--s-4); }
+.sim-card { margin-top: var(--s-5); background: var(--deep) !important; color: var(--on-deep); border-radius: 16px; padding: var(--s-5); }
+.sim-card h3, .sim-card .price { color: var(--on-deep); }
+.sim-card legend, .sim-card .muted, .sim-card .price small, .sim-card .eyebrow { color: var(--on-deep-muted); }
+.sim-card .seg label { background: color-mix(in srgb, var(--on-deep) 8%, transparent) !important; border-color: color-mix(in srgb, var(--on-deep) 30%, transparent); color: var(--on-deep); }
+.sim-card .seg label:has(input:checked) { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.sim-card .seg input { accent-color: var(--gold); }
+.sim-card .total { border-top-color: var(--gold); }
+.sim-card .total .lines div { border-bottom-color: color-mix(in srgb, var(--on-deep) 18%, transparent); }
 .sim-card .sim { margin-top: 0; }
 @media (max-width: 860px) { .price-grid { grid-template-columns: minmax(0, 1fr); } .detail { padding: var(--s-1) var(--s-2); } .pcard, .sim-card { padding: var(--s-3); } }
 
@@ -439,14 +544,24 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 <header class="top" lang="fr">
   <div class="wrap">
     <a class="wordmark" href="#haut" aria-label="Tralon, retour en haut">Tralon</a>
-    <nav aria-label="Navigation principale">
-      <a class="link" href="#parcours">Comment ça marche</a>
+    <nav aria-label="Navigation principale" id="nav">
+      <a class="link" href="#fonctionnalites">Fonctionnalités</a>
+      <a class="link" href="#parcours">En vidéo</a>
       <a class="link" href="#qualiopi">Qualiopi</a>
       <a class="link" href="#prix">Prix</a>
-      <a class="link" href="#donnees">Vos données</a>
-      <a class="link" href="#origine">Origine</a>
+      <a class="link" href="#questions">Questions</a>
       <button type="button" class="btn btn-primary btn-small" data-rdv>Prendre rendez-vous</button>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </nav>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a href="#fonctionnalites">Fonctionnalités</a>
+    <a href="#parcours">Le parcours en vidéo</a>
+    <a href="#qualiopi">Qualiopi</a>
+    <a href="#prix">Prix</a>
+    <a href="#donnees">Vos données</a>
+    <a href="#questions">Questions fréquentes</a>
+    <a href="#contact">Contact</a>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
@@ -459,7 +574,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <p class="lead">Le CRM des organismes de formation. Vous suivez vos apprenants, Tralon garde la trace de tout.</p>
         <div class="actions">
           <button type="button" class="btn btn-primary" data-rdv>Prendre rendez-vous</button>
-          <a class="btn btn-secondary" href="#parcours">Voir comment ça marche</a>
+          <a class="btn btn-secondary" href="#fonctionnalites">Voir ce que fait Tralon</a>
         </div>
       </div>
       <figure class="video tilt" data-hero><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button>
@@ -491,15 +606,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     </div>
   </section>
 
-  <section class="band band-tint" id="parcours">
+  <section class="band band-tint" id="fonctionnalites">
     <div class="wrap">
       <div class="head reveal">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2>Le parcours de l'apprenant, <em>étape par étape</em></h2>
-        <p class="lead">Ce qui est fait est enregistré, daté et rattaché à l'apprenant. Les pastilles dorées renvoient aux indicateurs Qualiopi.</p>
+        <p class="eyebrow">Ce que fait Tralon</p>
+        <h2>Tout le suivi de vos apprenants, <em>au même endroit</em></h2>
+        <p class="lead">De la première demande jusqu'à l'audit. Cliquez sur une fonction pour la voir en action.</p>
       </div>
+      <div class="feats">
+<button type="button" class="feat reveal" data-step="1"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span><span class="f-t">Prospects et relances</span><span class="f-d">Un tableau par étape et des relances au bon moment, pour ne perdre aucune demande.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="2"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="f-t">Fiche apprenant</span><span class="f-d">Projet, situation, financement et besoins d'adaptation, datés dès l'entrée.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="f-t">Planning et présences</span><span class="f-d">Séances, heures et présences tenues au fil des journées de formation.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="f-t">Suivi de l'engagement</span><span class="f-d">Qui ne produit rien, qui approche de la fin sans dossier : vous savez qui relancer.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="2"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><span class="f-t">Espace apprenant</span><span class="f-d">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="3"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="f-t">Espace formateur</span><span class="f-d">Planning, journées et apprenants, sur téléphone et sans mot de passe à retenir.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="4"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg></span><span class="f-t">Livret et compétences</span><span class="f-d">Réalisations, dossier professionnel et auto-évaluation, rattachés au référentiel.</span><span class="f-l">Voir en vidéo</span></button>
+<button type="button" class="feat reveal" data-step="5"><span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="f-t">Preuves pour l'audit</span><span class="f-d">Chaque document, présence et avis est daté et rattaché à son apprenant.</span><span class="f-l">Voir en vidéo</span></button>
+      </div>
+    </div>
+  </section>
 
-      <p class="step-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5L9 14"/></svg>Cliquez sur une étape pour la voir en vidéo</p>
+  <section class="band band-white" id="parcours">
+    <div class="wrap">
+      <div class="phead">
+        <div>
+          <p class="eyebrow">Comment ça marche</p>
+          <h2>Le parcours de l'apprenant, <em>étape par étape</em></h2>
+        </div>
+        <p class="step-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v2"/><path d="M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.5L9 14"/></svg>Cliquez sur une étape pour la voir en vidéo</p>
+      </div>
       <ol class="stepper" role="tablist" aria-label="Étapes du parcours">
         <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="num">1</span><span class="lbl">Avant</span><span class="bar"><i></i></span></button></li>
         <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="num">2</span><span class="lbl">Au début</span><span class="bar"><i></i></span></button></li>
@@ -532,7 +667,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
               <li>Les consignes de sécurité y sont aussi.</li>
             </ul></div>
             <div><h4>La preuve</h4><ul><li>La fiche de positionnement et la liste des documents remis, avec leur date.</li></ul></div>
-            <div class="chips"><span class="chip">Indicateur 4</span><span class="chip">Indicateur 9</span><span class="chip">Indicateur 8</span><span class="chip">Indicateur 17</span><span class="chip">Indicateur 26</span></div>
+            <div class="chips"><a class="chip" href="#ind-4" data-ind="4">Indicateur 4</a><a class="chip" href="#ind-9" data-ind="9">Indicateur 9</a><a class="chip" href="#ind-8" data-ind="8">Indicateur 8</a><a class="chip" href="#ind-17" data-ind="17">Indicateur 17</a><a class="chip" href="#ind-26" data-ind="26">Indicateur 26</a></div>
           </div>
           <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.jpg" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
         </section>
@@ -547,7 +682,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
               <li>Le formateur suit ses journées et ses apprenants sur son téléphone.</li>
             </ul></div>
             <div><h4>La preuve</h4><ul><li>Le relevé des présences, les feuilles d'émargement signées déposées dans le dossier, le relevé du suivi à distance.</li></ul></div>
-            <div class="chips"><span class="chip">Indicateur 12</span><span class="chip">Indicateur 18</span><span class="chip">Indicateur 19</span></div>
+            <div class="chips"><a class="chip" href="#ind-12" data-ind="12">Indicateur 12</a><a class="chip" href="#ind-18" data-ind="18">Indicateur 18</a><a class="chip" href="#ind-19" data-ind="19">Indicateur 19</a></div>
           </div>
           <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.jpg" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
         </section>
@@ -561,7 +696,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
               <li>En fin de formation, l'apprenant note le formateur, le contenu, le matériel et l'organisation.</li>
             </ul></div>
             <div><h4>La preuve</h4><ul><li>Le livret de compétences et les appréciations.</li></ul></div>
-            <div class="chips"><span class="chip">Indicateur 7</span><span class="chip">Indicateur 11</span><span class="chip">Indicateur 16</span><span class="chip">Indicateur 30</span><span class="chip">Indicateur 33</span></div>
+            <div class="chips"><a class="chip" href="#ind-7" data-ind="7">Indicateur 7</a><a class="chip" href="#ind-11" data-ind="11">Indicateur 11</a><a class="chip" href="#ind-16" data-ind="16">Indicateur 16</a><a class="chip" href="#ind-30" data-ind="30">Indicateur 30</a><a class="chip" href="#ind-33" data-ind="33">Indicateur 33</a></div>
           </div>
           <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.jpg" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
         </section>
@@ -582,7 +717,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     </div>
   </section>
 
-  <section class="band band-white" id="qualiopi">
+  <section class="band band-tint" id="qualiopi">
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Qualiopi</p>
@@ -599,67 +734,68 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div>
         <p class="tally" id="tally" aria-live="polite"></p>
       </div>
+      <div class="qbar" id="qbar" aria-hidden="true"></div>
 
       <div id="criteria" class="prose">
-        <section class="crit"><header><p class="cn">Critère 1</p><h3>Informer le public</h3></header><div class="qlist">
-          <details data-s="dev"><summary><span class="n">1</span><span class="fn">Information détaillée et vérifiable sur les prestations</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser une information accessible : prérequis, objectifs, durée, modalités, délais d'accès, tarifs, contacts, méthodes, évaluation, accessibilité.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par formation avec tous ces éléments. Tralon en tire un PDF toujours à jour, que vous mettez sur votre site ou envoyez à vos prospects.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">2</span><span class="fn">Indicateurs de résultats et leur mode de calcul</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser des indicateurs de résultats adaptés aux prestations, en précisant leur mode de calcul.</p></div><div><h4>Dans Tralon</h4><p>Le résultat de chaque apprenant se saisit sur sa fiche. Le tableau de bord calcule les taux par formation et par année, avec leur mode de calcul.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">3</span><span class="fn">Taux d'obtention des certifications</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer sur les taux d'obtention, les blocs de compétences, les équivalences, passerelles, suites de parcours et débouchés.</p></div><div><h4>Dans Tralon</h4><p>Les taux d'obtention, totaux ou par bloc, sont calculés à partir des résultats et repris dans la fiche formation.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 1</span><span class="ct">Informer le public</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="dev" id="ind-1"><summary><span class="n">1</span><span class="fn">Information détaillée et vérifiable sur les prestations</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser une information accessible : prérequis, objectifs, durée, modalités, délais d'accès, tarifs, contacts, méthodes, évaluation, accessibilité.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par formation avec tous ces éléments. Tralon en tire un PDF toujours à jour, que vous mettez sur votre site ou envoyez à vos prospects.</p></div></div></details>
+          <details data-s="dev" id="ind-2"><summary><span class="n">2</span><span class="fn">Indicateurs de résultats et leur mode de calcul</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Diffuser des indicateurs de résultats adaptés aux prestations, en précisant leur mode de calcul.</p></div><div><h4>Dans Tralon</h4><p>Le résultat de chaque apprenant se saisit sur sa fiche. Le tableau de bord calcule les taux par formation et par année, avec leur mode de calcul.</p></div></div></details>
+          <details data-s="dev" id="ind-3"><summary><span class="n">3</span><span class="fn">Taux d'obtention des certifications</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer sur les taux d'obtention, les blocs de compétences, les équivalences, passerelles, suites de parcours et débouchés.</p></div><div><h4>Dans Tralon</h4><p>Les taux d'obtention, totaux ou par bloc, sont calculés à partir des résultats et repris dans la fiche formation.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 2</p><h3>Concevoir la prestation</h3></header><div class="qlist">
-          <details data-s="ok"><summary><span class="n">4</span><span class="fn">Analyse du besoin du bénéficiaire</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Analyser le besoin du bénéficiaire en lien avec l'entreprise ou le financeur.</p></div><div><h4>Dans Tralon</h4><p>La fiche de chaque apprenant réunit son projet, sa situation, son financement et les notes d'entretien, datées.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">5</span><span class="fn">Objectifs opérationnels et évaluables</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Définir les objectifs opérationnels et évaluables de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Les compétences du référentiel sont paramétrées et évaluées. Les objectifs propres à chaque formation rejoindront la fiche formation.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">6</span><span class="fn">Contenus et modalités adaptés</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Établir les contenus et les modalités de mise en œuvre, adaptés aux objectifs et aux publics.</p></div><div><h4>Dans Tralon</h4><p>Le programme est remis à chaque apprenant dans son espace. La conception pédagogique reste le travail de vos équipes.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">7</span><span class="fn">Adéquation aux exigences de la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que les contenus correspondent aux exigences de la certification visée.</p></div><div><h4>Dans Tralon</h4><p>Les blocs et compétences du référentiel de certification sont paramétrés, et chaque réalisation y est rattachée.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">8</span><span class="fn">Positionnement et évaluation des acquis à l'entrée</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer les procédures de positionnement et d'évaluation des acquis à l'entrée.</p></div><div><h4>Dans Tralon</h4><p>Les notes de positionnement sont saisies sur la fiche et l'apprenant s'auto-évalue sur les compétences. La procédure elle-même vous appartient.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 2</span><span class="ct">Concevoir la prestation</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="ok" id="ind-4"><summary><span class="n">4</span><span class="fn">Analyse du besoin du bénéficiaire</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Analyser le besoin du bénéficiaire en lien avec l'entreprise ou le financeur.</p></div><div><h4>Dans Tralon</h4><p>La fiche de chaque apprenant réunit son projet, sa situation, son financement et les notes d'entretien, datées.</p></div></div></details>
+          <details data-s="ok" id="ind-5"><summary><span class="n">5</span><span class="fn">Objectifs opérationnels et évaluables</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Définir les objectifs opérationnels et évaluables de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Les compétences du référentiel sont paramétrées et évaluées. Les objectifs propres à chaque formation rejoindront la fiche formation.</p></div></div></details>
+          <details data-s="ok" id="ind-6"><summary><span class="n">6</span><span class="fn">Contenus et modalités adaptés</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Établir les contenus et les modalités de mise en œuvre, adaptés aux objectifs et aux publics.</p></div><div><h4>Dans Tralon</h4><p>Le programme est remis à chaque apprenant dans son espace. La conception pédagogique reste le travail de vos équipes.</p></div></div></details>
+          <details data-s="ok" id="ind-7"><summary><span class="n">7</span><span class="fn">Adéquation aux exigences de la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que les contenus correspondent aux exigences de la certification visée.</p></div><div><h4>Dans Tralon</h4><p>Les blocs et compétences du référentiel de certification sont paramétrés, et chaque réalisation y est rattachée.</p></div></div></details>
+          <details data-s="ok" id="ind-8"><summary><span class="n">8</span><span class="fn">Positionnement et évaluation des acquis à l'entrée</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer les procédures de positionnement et d'évaluation des acquis à l'entrée.</p></div><div><h4>Dans Tralon</h4><p>Les notes de positionnement sont saisies sur la fiche et l'apprenant s'auto-évalue sur les compétences. La procédure elle-même vous appartient.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 3</p><h3>Accompagner et suivre</h3></header><div class="qlist">
-          <details data-s="ok"><summary><span class="n">9</span><span class="fn">Information sur le déroulement de la prestation</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les bénéficiaires des conditions de déroulement de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Programme, règlement intérieur, planning et documents sont consultables par l'apprenant dans son espace.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">11</span><span class="fn">Évaluation de l'atteinte des objectifs</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Évaluer l'atteinte par les bénéficiaires des objectifs de la prestation.</p></div><div><h4>Dans Tralon</h4><p>L'apprenant évalue ses compétences, le formateur positionne son niveau à côté et donne son avis sur chaque module.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Absences visibles au planning, suivi par centre des apprenants qui ne produisent rien, leçons à distance déclarées trop vite signalées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
-          <details data-s="no"><summary><span class="n">13</span><span class="fn">Alternance : coordination centre et entreprise</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Pour l'alternance, anticiper avec l'apprenant les missions confiées et coordonner les apprentissages en centre et en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Concerne les formations en alternance. Si c'est votre cas, un livret de liaison avec le tuteur peut être mis en place.</p></div></div></details>
-          <details data-s="no"><summary><span class="n">14</span><span class="fn">Accompagnement socio-professionnel</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Accompagnement socio-professionnel, éducatif et citoyen, et traitement sans délai des ruptures liées à des difficultés ou des violences.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
-          <details data-s="no"><summary><span class="n">15</span><span class="fn">Information des apprentis sur leurs droits</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les apprentis de leurs droits et devoirs, des règles de santé et de sécurité et des dispositifs de signalement.</p></div><div><h4>Dans Tralon</h4><p>Concerne les apprentis. Les documents d'information peuvent être remis dans l'espace apprenant.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">16</span><span class="fn">Présentation à la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que la présentation des bénéficiaires à la certification respecte les exigences de l'autorité de certification.</p></div><div><h4>Dans Tralon</h4><p>Le dossier professionnel et les réalisations sont constitués au fil du parcours, prêts pour la présentation.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 3</span><span class="ct">Accompagner et suivre</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="ok" id="ind-9"><summary><span class="n">9</span><span class="fn">Information sur le déroulement de la prestation</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les bénéficiaires des conditions de déroulement de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Programme, règlement intérieur, planning et documents sont consultables par l'apprenant dans son espace.</p></div></div></details>
+          <details data-s="ok" id="ind-10"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
+          <details data-s="ok" id="ind-11"><summary><span class="n">11</span><span class="fn">Évaluation de l'atteinte des objectifs</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Évaluer l'atteinte par les bénéficiaires des objectifs de la prestation.</p></div><div><h4>Dans Tralon</h4><p>L'apprenant évalue ses compétences, le formateur positionne son niveau à côté et donne son avis sur chaque module.</p></div></div></details>
+          <details data-s="ok" id="ind-12"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Absences visibles au planning, suivi par centre des apprenants qui ne produisent rien, leçons à distance déclarées trop vite signalées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
+          <details data-s="no" id="ind-13"><summary><span class="n">13</span><span class="fn">Alternance : coordination centre et entreprise</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Pour l'alternance, anticiper avec l'apprenant les missions confiées et coordonner les apprentissages en centre et en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Concerne les formations en alternance. Si c'est votre cas, un livret de liaison avec le tuteur peut être mis en place.</p></div></div></details>
+          <details data-s="no" id="ind-14"><summary><span class="n">14</span><span class="fn">Accompagnement socio-professionnel</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Accompagnement socio-professionnel, éducatif et citoyen, et traitement sans délai des ruptures liées à des difficultés ou des violences.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
+          <details data-s="no" id="ind-15"><summary><span class="n">15</span><span class="fn">Information des apprentis sur leurs droits</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les apprentis de leurs droits et devoirs, des règles de santé et de sécurité et des dispositifs de signalement.</p></div><div><h4>Dans Tralon</h4><p>Concerne les apprentis. Les documents d'information peuvent être remis dans l'espace apprenant.</p></div></div></details>
+          <details data-s="ok" id="ind-16"><summary><span class="n">16</span><span class="fn">Présentation à la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que la présentation des bénéficiaires à la certification respecte les exigences de l'autorité de certification.</p></div><div><h4>Dans Tralon</h4><p>Le dossier professionnel et les réalisations sont constitués au fil du parcours, prêts pour la présentation.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 4</p><h3>Moyens et encadrement</h3></header><div class="qlist">
-          <details data-s="ok"><summary><span class="n">17</span><span class="fn">Moyens humains, techniques et environnement</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre à disposition des moyens humains et techniques adaptés et un environnement approprié.</p></div><div><h4>Dans Tralon</h4><p>Les consignes de sécurité sont remises dans l'espace apprenant. Les locaux et équipements restent hors de l'outil.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">18</span><span class="fn">Coordination des intervenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser et coordonner les intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Le planning affecte chaque séance à un formateur, qui suit ses journées et ses apprenants depuis son téléphone.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">19</span><span class="fn">Ressources pédagogiques et suivi à distance</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre des ressources à disposition et, pour les modules à distance, vérifier l'effectivité de leur suivi.</p></div><div><h4>Dans Tralon</h4><p>Leçons en ligne avec temps passé, vidéos vues et réponses aux questions enregistrés pour chaque apprenant.</p></div></div></details>
-          <details data-s="no"><summary><span class="n">20</span><span class="fn">Référents et conseil de perfectionnement</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Personnel dédié à la mobilité, référent handicap, conseil de perfectionnement et participation à la gouvernance.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 4</span><span class="ct">Moyens et encadrement</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="ok" id="ind-17"><summary><span class="n">17</span><span class="fn">Moyens humains, techniques et environnement</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre à disposition des moyens humains et techniques adaptés et un environnement approprié.</p></div><div><h4>Dans Tralon</h4><p>Les consignes de sécurité sont remises dans l'espace apprenant. Les locaux et équipements restent hors de l'outil.</p></div></div></details>
+          <details data-s="ok" id="ind-18"><summary><span class="n">18</span><span class="fn">Coordination des intervenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser et coordonner les intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Le planning affecte chaque séance à un formateur, qui suit ses journées et ses apprenants depuis son téléphone.</p></div></div></details>
+          <details data-s="ok" id="ind-19"><summary><span class="n">19</span><span class="fn">Ressources pédagogiques et suivi à distance</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre des ressources à disposition et, pour les modules à distance, vérifier l'effectivité de leur suivi.</p></div><div><h4>Dans Tralon</h4><p>Leçons en ligne avec temps passé, vidéos vues et réponses aux questions enregistrés pour chaque apprenant.</p></div></div></details>
+          <details data-s="no" id="ind-20"><summary><span class="n">20</span><span class="fn">Référents et conseil de perfectionnement</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Personnel dédié à la mobilité, référent handicap, conseil de perfectionnement et participation à la gouvernance.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 5</p><h3>Compétences des équipes</h3></header><div class="qlist">
-          <details data-s="dev"><summary><span class="n">21</span><span class="fn">Compétences des intervenants</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer, mobiliser et évaluer les compétences des intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par intervenant : CV, diplômes, habilitations avec échéance, compétences requises et évaluation annuelle.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">22</span><span class="fn">Développement des compétences des salariés</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Entretenir et développer les compétences des salariés.</p></div><div><h4>Dans Tralon</h4><p>Formations suivies et entretiens consignés sur la fiche de chaque salarié, avec une alerte avant chaque échéance.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 5</span><span class="ct">Compétences des équipes</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="dev" id="ind-21"><summary><span class="n">21</span><span class="fn">Compétences des intervenants</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer, mobiliser et évaluer les compétences des intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par intervenant : CV, diplômes, habilitations avec échéance, compétences requises et évaluation annuelle.</p></div></div></details>
+          <details data-s="dev" id="ind-22"><summary><span class="n">22</span><span class="fn">Développement des compétences des salariés</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Entretenir et développer les compétences des salariés.</p></div><div><h4>Dans Tralon</h4><p>Formations suivies et entretiens consignés sur la fiche de chaque salarié, avec une alerte avant chaque échéance.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 6</p><h3>Environnement professionnel</h3></header><div class="qlist">
-          <details data-s="dev"><summary><span class="n">23</span><span class="fn">Veille légale et réglementaire</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur le champ de la formation professionnelle et en exploiter les enseignements.</p></div><div><h4>Dans Tralon</h4><p>Un journal de veille : la source, la date, ce que vous en retenez et l'action décidée.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">24</span><span class="fn">Veille sur les compétences, métiers et emplois</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur l'évolution des compétences, des métiers et des emplois de ses secteurs.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les métiers de vos formations.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">25</span><span class="fn">Veille pédagogique et technologique</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur les innovations pédagogiques et technologiques.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les méthodes et les outils pédagogiques.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">26</span><span class="fn">Accueil des personnes en situation de handicap</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser les expertises, outils et réseaux pour accueillir, accompagner ou orienter les publics en situation de handicap.</p></div><div><h4>Dans Tralon</h4><p>La RQTH et les besoins d'adaptation sont notés sur la fiche. Le réseau de partenaires reste à votre charge.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">27</span><span class="fn">Sous-traitance et portage salarial</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer du respect du référentiel par les sous-traitants et en assurer la traçabilité dans les contrats.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par sous-traitant, avec le contrat, les missions confiées et les justificatifs.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">28</span><span class="fn">Partenaires et formation en situation de travail</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser son réseau de partenaires pour coconstruire l'ingénierie et favoriser l'accueil en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Un répertoire des entreprises partenaires, avec les échanges et les accueils réalisés.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">29</span><span class="fn">Insertion professionnelle et poursuite d'études</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Développer des actions qui concourent à l'insertion professionnelle ou à la poursuite d'études.</p></div><div><h4>Dans Tralon</h4><p>L'évaluation à froid indique ce que deviennent les apprenants après la formation : emploi, poursuite d'études.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 6</span><span class="ct">Environnement professionnel</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="dev" id="ind-23"><summary><span class="n">23</span><span class="fn">Veille légale et réglementaire</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur le champ de la formation professionnelle et en exploiter les enseignements.</p></div><div><h4>Dans Tralon</h4><p>Un journal de veille : la source, la date, ce que vous en retenez et l'action décidée.</p></div></div></details>
+          <details data-s="dev" id="ind-24"><summary><span class="n">24</span><span class="fn">Veille sur les compétences, métiers et emplois</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur l'évolution des compétences, des métiers et des emplois de ses secteurs.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les métiers de vos formations.</p></div></div></details>
+          <details data-s="dev" id="ind-25"><summary><span class="n">25</span><span class="fn">Veille pédagogique et technologique</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur les innovations pédagogiques et technologiques.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les méthodes et les outils pédagogiques.</p></div></div></details>
+          <details data-s="ok" id="ind-26"><summary><span class="n">26</span><span class="fn">Accueil des personnes en situation de handicap</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser les expertises, outils et réseaux pour accueillir, accompagner ou orienter les publics en situation de handicap.</p></div><div><h4>Dans Tralon</h4><p>La RQTH et les besoins d'adaptation sont notés sur la fiche. Le réseau de partenaires reste à votre charge.</p></div></div></details>
+          <details data-s="dev" id="ind-27"><summary><span class="n">27</span><span class="fn">Sous-traitance et portage salarial</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer du respect du référentiel par les sous-traitants et en assurer la traçabilité dans les contrats.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par sous-traitant, avec le contrat, les missions confiées et les justificatifs.</p></div></div></details>
+          <details data-s="dev" id="ind-28"><summary><span class="n">28</span><span class="fn">Partenaires et formation en situation de travail</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser son réseau de partenaires pour coconstruire l'ingénierie et favoriser l'accueil en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Un répertoire des entreprises partenaires, avec les échanges et les accueils réalisés.</p></div></div></details>
+          <details data-s="dev" id="ind-29"><summary><span class="n">29</span><span class="fn">Insertion professionnelle et poursuite d'études</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Développer des actions qui concourent à l'insertion professionnelle ou à la poursuite d'études.</p></div><div><h4>Dans Tralon</h4><p>L'évaluation à froid indique ce que deviennent les apprenants après la formation : emploi, poursuite d'études.</p></div></div></details>
         </div></section>
 
-        <section class="crit"><header><p class="cn">Critère 7</p><h3>Appréciations et amélioration</h3></header><div class="qlist">
-          <details data-s="ok"><summary><span class="n">30</span><span class="fn">Appréciations des parties prenantes</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Recueillir les appréciations des bénéficiaires, des financeurs, des équipes pédagogiques et des entreprises.</p></div><div><h4>Dans Tralon</h4><p>L'appréciation de fin de formation des apprenants est disponible. L'évaluation à froid et les questionnaires aux autres parties prenantes arrivent début 2027.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">31</span><span class="fn">Réclamations, difficultés et aléas</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Traiter les difficultés, les réclamations des parties prenantes et les aléas survenus en cours de prestation.</p></div><div><h4>Dans Tralon</h4><p>Un registre unique : qui, quand, quoi, la réponse apportée et la clôture. Les signalements de violence y sont tracés avec un accès restreint.</p></div></div></details>
-          <details data-s="dev"><summary><span class="n">32</span><span class="fn">Amélioration continue et analyse des risques</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre des mesures d'amélioration à partir des appréciations et des réclamations, et analyser les risques sur la qualité.</p></div><div><h4>Dans Tralon</h4><p>Chaque appréciation ou réclamation peut donner une action datée, avec responsable et résultat. Une liste des risques précise la parade prévue.</p></div></div></details>
-          <details data-s="ok"><summary><span class="n">33</span><span class="fn">Évaluation des contenus par les apprenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Un dispositif d'évaluation des contenus, distinct de la satisfaction, partagé avec les équipes et suivi d'une démarche d'amélioration.</p></div><div><h4>Dans Tralon</h4><p>Le contenu est noté dans l'appréciation de fin. Un questionnaire par module, séparé de la satisfaction et visible des formateurs, arrive début 2027.</p></div></div></details>
+        <section class="crit"><button type="button" class="crit-h" aria-expanded="false"><span class="cn">Critère 7</span><span class="ct">Appréciations et amélioration</span><span class="csum"></span><span class="plus" aria-hidden="true"></span></button><div class="qlist" hidden>
+          <details data-s="ok" id="ind-30"><summary><span class="n">30</span><span class="fn">Appréciations des parties prenantes</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Recueillir les appréciations des bénéficiaires, des financeurs, des équipes pédagogiques et des entreprises.</p></div><div><h4>Dans Tralon</h4><p>L'appréciation de fin de formation des apprenants est disponible. L'évaluation à froid et les questionnaires aux autres parties prenantes arrivent début 2027.</p></div></div></details>
+          <details data-s="dev" id="ind-31"><summary><span class="n">31</span><span class="fn">Réclamations, difficultés et aléas</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Traiter les difficultés, les réclamations des parties prenantes et les aléas survenus en cours de prestation.</p></div><div><h4>Dans Tralon</h4><p>Un registre unique : qui, quand, quoi, la réponse apportée et la clôture. Les signalements de violence y sont tracés avec un accès restreint.</p></div></div></details>
+          <details data-s="dev" id="ind-32"><summary><span class="n">32</span><span class="fn">Amélioration continue et analyse des risques</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre des mesures d'amélioration à partir des appréciations et des réclamations, et analyser les risques sur la qualité.</p></div><div><h4>Dans Tralon</h4><p>Chaque appréciation ou réclamation peut donner une action datée, avec responsable et résultat. Une liste des risques précise la parade prévue.</p></div></div></details>
+          <details data-s="ok" id="ind-33"><summary><span class="n">33</span><span class="fn">Évaluation des contenus par les apprenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Un dispositif d'évaluation des contenus, distinct de la satisfaction, partagé avec les équipes et suivi d'une démarche d'amélioration.</p></div><div><h4>Dans Tralon</h4><p>Le contenu est noté dans l'appréciation de fin. Un questionnaire par module, séparé de la satisfaction et visible des formateurs, arrive début 2027.</p></div></div></details>
         </div></section>
       </div>
       <p class="note">Tralon aide à produire les preuves. La conformité relève de l'auditeur, comme le rappelle le préambule du guide.</p>
     </div>
   </section>
 
-  <section class="band band-tint" id="prix">
+  <section class="band band-white" id="prix">
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Prix</p>
@@ -703,14 +839,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       </div>
 
       <div class="price-grid">
-        <section class="pcard reveal" aria-labelledby="opt-t">
-          <h3 id="opt-t">Options</h3>
-          <p class="muted pcard-sub">À ajouter à l'une ou l'autre offre. Disponibles aujourd'hui.</p>
-          <ul class="plist">
-            <li><div><p class="pl-n">Application apprenant</p><p class="pl-d">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant.</p></div><p class="pl-p">29 €<span> HT / mois</span></p></li>
-            <li><div><p class="pl-n">Application formateur</p><p class="pl-d">Planning, journées et apprenants, sur le téléphone du formateur.</p></div><p class="pl-p">19 €<span> HT / mois</span></p></li>
-          </ul>
-        </section>
         <section class="pcard reveal" aria-labelledby="srv-t">
           <h3 id="srv-t">Mise en place et services</h3>
           <p class="muted pcard-sub">Une seule fois au démarrage, puis à la demande.</p>
@@ -719,6 +847,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <li><div><p class="pl-n">Session de formation</p><p class="pl-d">2 h en visio, pour une nouvelle personne ou un rappel.</p></div><p class="pl-p">150 €<span> HT</span></p></li>
             <li><div><p class="pl-n">Ajustement</p><p class="pl-d">Un champ, une étape, un modèle de document, sur devis préalable.</p></div><p class="pl-p">70 €<span> HT / h</span></p></li>
             <li><div><p class="pl-n">Développement spécifique</p><p class="pl-d">Une fonction propre à votre organisme.</p></div><p class="pl-p">Sur devis</p></li>
+          </ul>
+        </section>
+        <section class="pcard reveal" aria-labelledby="opt-t">
+          <h3 id="opt-t">Options</h3>
+          <p class="muted pcard-sub">À ajouter à l'une ou l'autre offre. Disponibles aujourd'hui.</p>
+          <ul class="plist">
+            <li><div><p class="pl-n">Application apprenant</p><p class="pl-d">Programme, documents, leçons à distance et livret, sur le téléphone de l'apprenant.</p></div><p class="pl-p">29 €<span> HT / mois</span></p></li>
+            <li><div><p class="pl-n">Application formateur</p><p class="pl-d">Planning, journées et apprenants, sur le téléphone du formateur.</p></div><p class="pl-p">19 €<span> HT / mois</span></p></li>
           </ul>
         </section>
       </div>
@@ -755,7 +891,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     </div>
   </section>
 
-  <section class="band band-white" id="donnees">
+  <section class="band band-tint" id="donnees">
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">Fonctionnement et vos données</p>
@@ -773,7 +909,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     </div>
   </section>
 
-  <section class="band band-tint" id="origine">
+  <section class="band band-white" id="origine">
     <div class="wrap">
       <div class="origin">
         <div class="reveal" style="display:grid;gap:var(--s-3)">
@@ -792,12 +928,32 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     </div>
   </section>
 
+  <section class="band band-tint" id="questions">
+    <div class="wrap faq-wrap">
+      <div class="head solo reveal">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Ce qu'on nous demande <em>le plus souvent</em></h2>
+      </div>
+      <div class="faq prose">
+<details class="faq-i"><summary><span>Faut-il quitter Digiforma ou Dendreo ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non. Avec l'offre Complément, vous gardez votre logiciel pour les conventions, la facturation et le BPF. Tralon prend en charge le suivi des apprenants, les preuves et les prospects.</p></details>
+<details class="faq-i"><summary><span>Tralon garantit-il la certification Qualiopi ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non, et aucun outil ne le peut. Tralon organise le suivi et range les preuves, datées et rattachées à chaque apprenant. La décision revient à l'auditeur.</p></details>
+<details class="faq-i"><summary><span>Comment se passe le démarrage ?</span><span class="plus" aria-hidden="true"></span></summary><p>La mise en place comprend le paramétrage selon vos formations et vos financements, la reprise de vos données et deux sessions de formation de 2 h en visio. Le calendrier se fixe ensemble lors du premier échange, selon le volume de données.</p></details>
+<details class="faq-i"><summary><span>Que deviennent mes fichiers actuels ?</span><span class="plus" aria-hidden="true"></span></summary><p>Vos contacts et apprenants sont repris à partir de vos tableurs ou de l'export de votre logiciel actuel, dans le cadre de la mise en place.</p></details>
+<details class="faq-i"><summary><span>Apprenants et formateurs doivent-ils installer quelque chose ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non. Leur espace s'ouvre dans le navigateur du téléphone et s'ajoute à l'écran d'accueil comme une application. Le formateur reçoit un lien de connexion, sans mot de passe à retenir.</p></details>
+<details class="faq-i"><summary><span>Puis-je arrêter quand je veux ?</span><span class="plus" aria-hidden="true"></span></summary><p>Oui. L'abonnement est mensuel et sans engagement, avec un mois de préavis. En fin de contrat, vos données vous sont remises, puis effacées de nos serveurs.</p></details>
+<details class="faq-i"><summary><span>Où sont stockées mes données ?</span><span class="plus" aria-hidden="true"></span></summary><p>En France, chez OVHcloud, à Gravelines. Elles sont séparées de celles des autres organismes et sauvegardées chaque jour.</p></details>
+<details class="faq-i"><summary><span>Et si j'ai besoin d'une fonction particulière ?</span><span class="plus" aria-hidden="true"></span></summary><p>Les petits ajustements (un champ, une étape, un modèle de document) sont faits sur devis préalable, à 70 € HT de l'heure. Les développements plus importants font l'objet d'un devis.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="band band-deep" id="contact">
     <div class="wrap contact reveal">
       <div style="display:grid;gap:var(--s-2)">
         <p class="eyebrow">Contact</p>
         <h2>Échangeons en visio</h2>
         <p class="lead">Parlez-nous de vos formations. On regarde ensemble si Tralon vous convient.</p>
+        <p class="reassure">30 minutes en visio · Sans engagement · Aucune préparation nécessaire</p>
       </div>
       <div class="act">
         <button type="button" class="btn btn-gold" id="rdv" data-rdv>Choisir un créneau</button>
@@ -960,7 +1116,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     v.querySelectorAll('source[data-src]').forEach(function (src) { src.src = src.getAttribute('data-src'); });
     v.dataset.ready = '1'; v.load();
   }
-  var RATE_PANEL = 1.5, RATE_HERO = 1.25, STEP_MAX = 18;
+  var RATE_PANEL = 1.5, RATE_HERO = 1.25, STEP_MAX = 10;
   function rate(v) { return v.closest('[data-hero]') ? RATE_HERO : RATE_PANEL; }
   function playVideo(v) { sources(v); v.defaultPlaybackRate = rate(v); v.playbackRate = rate(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var allVideos = Array.prototype.slice.call(document.querySelectorAll('.video video'));
@@ -1084,6 +1240,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   select(0);
   if (!auto) stopAuto();
 
+  /* Cartes « fonctionnalités » : elles ouvrent l'étape correspondante du parcours */
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = Number(b.getAttribute('data-step')) - 1;
+      stopAuto(); select(i); stopAuto();
+      var target = window.innerWidth <= 860 ? panels[i] : document.getElementById('parcours');
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
   /* Qualiopi : filtres et décompte */
   var rows = Array.prototype.slice.call(document.querySelectorAll('#criteria details'));
   var crits = document.querySelectorAll('#criteria .crit');
@@ -1093,19 +1259,49 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     '<span><b>' + counts.ok + '</b>disponibles</span>' +
     '<span><b>' + counts.dev + '</b>prévus début 2027</span>' +
     '<span><b>' + counts.no + '</b>selon votre activité</span>';
+  var tot = counts.ok + counts.dev + counts.no;
+  document.getElementById('qbar').innerHTML = '<i class="q-ok" style="width:' + (counts.ok / tot * 100) + '%"></i><i class="q-dev" style="width:' + (counts.dev / tot * 100) + '%"></i><i class="q-no" style="width:' + (counts.no / tot * 100) + '%"></i>';
+  function setCrit(c, open) { var h = c.querySelector('.crit-h'); h.setAttribute('aria-expanded', open ? 'true' : 'false'); c.querySelector('.qlist').hidden = !open; }
+  crits.forEach(function (c) {
+    var n = { ok: 0, dev: 0, no: 0 };
+    c.querySelectorAll('details').forEach(function (d) { n[d.getAttribute('data-s')]++; });
+    c.querySelector('.csum').innerHTML =
+      (n.ok ? '<span class="badge ok">' + n.ok + ' disponible' + (n.ok > 1 ? 's' : '') + '</span>' : '') +
+      (n.dev ? '<span class="badge soon">' + n.dev + ' début 2027</span>' : '') +
+      (n.no ? '<span class="badge no">' + n.no + ' selon activité</span>' : '');
+    c.querySelector('.crit-h').addEventListener('click', function () { setCrit(c, c.querySelector('.qlist').hidden); });
+  });
   var fbtn = document.querySelectorAll('.filters button');
   fbtn.forEach(function (b) {
     b.addEventListener('click', function () {
       fbtn.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       var f = b.getAttribute('data-f');
       rows.forEach(function (d) { d.hidden = !(f === 'all' || d.getAttribute('data-s') === f); });
-      crits.forEach(function (c) { c.hidden = !c.querySelector('details:not([hidden])'); });
+      crits.forEach(function (c) { c.hidden = !c.querySelector('details:not([hidden])'); setCrit(c, f !== 'all' && !c.hidden); });
     });
   });
 
   /* Comparatif des offres */
   var dBtn = document.getElementById('detail-btn'), dBox = document.getElementById('detail');
   dBtn.addEventListener('click', function () { var open = dBox.hidden; dBox.hidden = !open; dBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); dBtn.firstChild.textContent = open ? 'Masquer la comparaison' : 'Comparer les deux offres'; });
+
+  /* Pastilles d'indicateurs : ouvrent l'indicateur dans la section Qualiopi */
+  document.querySelectorAll('a.chip[data-ind]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var d = document.getElementById('ind-' + a.getAttribute('data-ind')); if (!d) return;
+      var all = document.querySelector('.filters [data-f="all"]'); if (all && d.hidden) all.click();
+      setCrit(d.closest('.crit'), true);
+      d.open = true; d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+      d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+
+  /* Menu sur téléphone */
+  var mBtn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+  function closeMenu() { menu.hidden = true; mBtn.setAttribute('aria-expanded', 'false'); mBtn.setAttribute('aria-label', 'Ouvrir le menu'); }
+  mBtn.addEventListener('click', function () { var open = menu.hidden; menu.hidden = !open; mBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); mBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 
   /* Estimation */
   var form = document.getElementById('sim');
