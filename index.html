@@ -1267,11 +1267,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   crits.forEach(function (c) {
     var n = { ok: 0, dev: 0, no: 0 };
     c.querySelectorAll('details').forEach(function (d) { n[d.getAttribute('data-s')]++; });
-    var total = n.ok + n.dev + n.no;
-    c.querySelector('.csum').innerHTML = '<span class="badge cnt">' + total + ' indicateur' + (total > 1 ? 's' : '') + '</span>' +
-      (n.ok ? '<span class="badge ok">' + n.ok + ' disponible' + (n.ok > 1 ? 's' : '') + '</span>' : '') +
-      
-      (n.no ? '<span class="badge no">' + n.no + ' selon activité</span>' : '');
+    c.querySelector('.csum').innerHTML = '';
     c.querySelector('.crit-h').addEventListener('click', function () { setCrit(c, c.querySelector('.qlist').hidden); });
   });
   var fbtn = document.querySelectorAll('.filters button');
