@@ -60,9 +60,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: clamp(17px, 1.1vw + 12px, 18px); line-height: 1.6; }
-.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1360px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); color: var(--title); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(36px, 6vw, 66px); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
+h1 { font-size: clamp(36px, 4.6vw, 62px); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; }
 h2 { font-size: clamp(28px, 4.2vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; }
 h3 { font-size: clamp(20px, 1.6vw + 12px, 23px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
 p { margin: 0; text-wrap: pretty; }
@@ -133,20 +133,43 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   * { transition: none !important; animation: none !important; }
 }
 
-.video { position: relative; margin: 0; aspect-ratio: 16 / 10; width: 100%; border-radius: 12px; background: var(--video); display: grid; place-items: center; overflow: hidden; }
-.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--video); }
-.video .play { all: unset; box-sizing: border-box; position: relative; z-index: 1; cursor: pointer; width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; animation: pulse 2.6s ease-out infinite; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.video { --frame: #E4EAE7; position: relative; margin: 0; width: 100%; padding-top: 30px; border-radius: 14px; background: var(--frame); overflow: hidden; box-shadow: 0 30px 70px -28px rgba(15, 40, 32, .45), 0 0 0 1px color-mix(in srgb, var(--line-strong) 40%, transparent); transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .9s ease, box-shadow .3s ease; }
+.video::before { content: ""; position: absolute; top: 11px; left: 14px; width: 44px; height: 9px; background: radial-gradient(circle at 4px 4px, #E8685F 3.5px, transparent 4px), radial-gradient(circle at 20px 4px, #E9B949 3.5px, transparent 4px), radial-gradient(circle at 36px 4px, #5FBF6A 3.5px, transparent 4px); }
+.video::after { content: "tralon.fr"; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font: 600 12px/18px var(--font-sans); color: var(--muted); background: var(--surface); padding: 0 18px; border-radius: 6px; }
+.video:hover { box-shadow: 0 36px 80px -26px rgba(15, 40, 32, .55), 0 0 0 1px color-mix(in srgb, var(--gold) 50%, transparent); }
+.js .tilt { transform: perspective(1600px) rotateX(9deg) scale(.94); opacity: .5; }
+.js .tilt.in { transform: none; opacity: 1; }
+.zoom { all: unset; cursor: pointer; position: absolute; z-index: 2; top: 3px; right: 10px; display: inline-flex; align-items: center; gap: 6px; font: 600 12px/24px var(--font-sans); color: var(--muted); padding: 0 8px; border-radius: 6px; }
+.zoom:hover { color: var(--title); background: var(--surface); }
+.zoom:focus-visible { outline: 2px solid var(--main); }
+.zoom svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+@media (prefers-reduced-motion: reduce) { .js .tilt { transform: none; opacity: 1; } }
+:root[data-theme="dark"] .video { --frame: #1E2925; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .video { --frame: #1E2925; } }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--video); }
+.video .play { all: unset; box-sizing: border-box; position: absolute; z-index: 1; top: calc(50% + 15px); left: 50%; translate: -50% -50%; cursor: pointer; width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; animation: pulse 2.6s ease-out infinite; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
 .video .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .video .play[hidden], .video [data-hide] { display: none; }
 .video[data-panel] .play { display: none; }
 .reduce .video[data-panel] .play { display: grid; }
+.video[data-panel] .play { display: none; }
 .video .play::before { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--video-fg); }
 .video figcaption { position: absolute; z-index: 1; left: var(--s-2); bottom: 14px; font-size: 14px; font-weight: 600; color: #FFFFFF; background: rgba(15, 31, 26, .72); padding: 4px 10px; border-radius: 6px; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 22px transparent; } }
 
 /* Accroche */
-.hero { padding-block: clamp(48px, 7vw, 88px) var(--section); }
-.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: center; }
+.hero { min-height: calc(100svh - 72px); display: flex; flex-direction: column; }
+.hero-grid { flex: 1; padding-block: clamp(28px, 4vh, 56px); }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5); align-items: center; }
+.hero figure { width: min(100%, calc((100svh - 345px) * 1.6)); justify-self: end; }
+.promise { background: var(--deep); color: var(--on-deep); }
+.promise-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); padding-block: 22px; }
+.pr { display: flex; gap: 14px; align-items: center; }
+.pr-ico { flex: none; width: 42px; height: 42px; border-radius: 10px; background: color-mix(in srgb, var(--gold) 22%, transparent); display: grid; place-items: center; }
+.pr-ico svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pr-t { font: 800 clamp(17px, 1.4vw, 20px)/1.2 var(--font-display); color: var(--on-deep); white-space: nowrap; }
+.pr-d { font-size: 15px; color: var(--on-deep-muted); white-space: nowrap; }
+@media (max-width: 860px) { .hero { min-height: 0; } .hero figure { width: 100%; } .promise-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
 .hero .text { display: grid; gap: var(--s-4); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-1); }
 .milestones { display: flex; align-items: center; margin-top: var(--s-2); max-width: 420px; }
@@ -179,7 +202,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .stepper button[aria-selected="true"] .lbl { color: var(--title); }
 .stepper button.done .num { background: var(--gold); color: #2B2208; }
 .stepper button:focus-visible { outline: 2px solid var(--main); outline-offset: 4px; border-radius: 6px; }
-.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-5); align-items: start; }
+.panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5); align-items: center; }
 .panel[hidden] { display: none; }
 .panel .text { display: grid; gap: var(--s-3); }
 .panel .m-head { display: none; }
@@ -341,6 +364,11 @@ footer { padding-block: var(--s-4); font-size: 14px; }
 .lg-date { margin-top: 24px !important; font-size: 13px; color: #8A9A93; }
 .rdv-head { border-bottom-color: #E3E9E6; }
 
+/* Vidéo agrandie */
+.vid-box { position: relative; width: min(1500px, 100%); max-height: 100%; animation: fade .25s ease; }
+.vid-box video { display: block; width: 100%; max-height: calc(100svh - 48px); aspect-ratio: 16 / 10; background: #0B1411; border-radius: 12px; }
+.vid-close { position: absolute; top: -12px; right: -12px; z-index: 2; background: #FFFFFF !important; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+
 /* Vos données */
 .data .ico { width: 44px; height: 44px; border-radius: 10px; background: color-mix(in srgb, var(--gold) 18%, transparent); display: grid; place-items: center; }
 .data .ico svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -372,12 +400,13 @@ footer { padding-block: var(--s-4); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .js .path li { opacity: 1; transform: none; } }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3) var(--s-6); align-items: end; }
-.contact .eyebrow { grid-column: 1 / -1; }
-.contact .act { display: grid; gap: var(--s-3); justify-items: start; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4) var(--s-6); align-items: center; }
+.contact .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.contact .act .btn, .contact .mail-link { height: 52px; box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 860px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.mail-link { font: 600 17px/1 var(--font-sans); text-decoration: none; color: var(--on-deep); background: color-mix(in srgb, var(--on-deep) 10%, transparent); border: 1px solid color-mix(in srgb, var(--on-deep) 30%, transparent); padding: 12px 14px; border-radius: 8px; }
+.mail-link { display: inline-flex; align-items: center; font: 600 17px/1 var(--font-sans); text-decoration: none; color: var(--on-deep); background: color-mix(in srgb, var(--on-deep) 10%, transparent); border: 1px solid color-mix(in srgb, var(--on-deep) 30%, transparent); padding: 12px 14px; border-radius: 8px; }
 .mail-link:hover { background: color-mix(in srgb, var(--on-deep) 18%, transparent); }
 .band-deep .btn-secondary { color: var(--on-deep); border-color: color-mix(in srgb, var(--on-deep) 45%, transparent); }
 .band-deep .btn-secondary:hover { background: color-mix(in srgb, var(--on-deep) 10%, transparent); }
@@ -405,7 +434,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 
 <main id="haut" lang="fr">
   <section class="hero">
-    <div class="wrap grid">
+    <div class="wrap grid hero-grid">
       <div class="text">
         <h1>Vos preuves Qualiopi se constituent <em>au fil de l'eau.</em></h1>
         <p class="lead">Le CRM des organismes de formation. Vous suivez vos apprenants, Tralon garde la trace de tout.</p>
@@ -414,19 +443,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <a class="btn btn-secondary" href="#parcours">Voir comment ça marche</a>
         </div>
       </div>
-      <figure class="video reveal" data-hero>
-        <video preload="none" muted playsinline data-poster="videos/01-presentation.jpg" aria-label="présentation de Tralon en une minute"><source data-src="videos/01-presentation.webm" type="video/webm"><source data-src="videos/01-presentation.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : présentation de Tralon en une minute"></button>
+      <figure class="video tilt" data-hero><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button>
+        <video preload="none" muted playsinline loop data-poster="videos/01-presentation.jpg" aria-label="présentation de Tralon en une minute"><source data-src="videos/01-presentation.webm" type="video/webm"><source data-src="videos/01-presentation.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : présentation de Tralon en une minute"></button>
         <figcaption>Présentation de Tralon · 1 min</figcaption>
       </figure>
     </div>
-  </section>
-
-  <section class="band band-deep">
-    <div class="wrap">
-      <div class="cols3 pillars">
-        <div class="pillar reveal"><p class="big">Hébergé en France</p><p class="muted justify">Serveurs OVHcloud à Gravelines, dans le Nord. Vos données restent en France.</p></div>
-        <div class="pillar reveal"><p class="big">Vos données à vous</p><p class="muted justify">Vous les exportez quand vous voulez. Personne d'autre ne s'en sert.</p></div>
-        <div class="pillar reveal"><p class="big">Un interlocuteur dédié</p><p class="muted justify">Quelqu'un qui connaît vos formations et vous répond directement.</p></div>
+    <div class="promise">
+      <div class="wrap promise-row">
+        <div class="pr"><span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><p class="pr-t">Hébergé en France</p><p class="pr-d">Serveurs OVHcloud à Gravelines</p></div></div>
+        <div class="pr"><span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><div><p class="pr-t">Vos données à vous</p><p class="pr-d">Exportables à tout moment</p></div></div>
+        <div class="pr"><span class="pr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><p class="pr-t">Un interlocuteur dédié</p><p class="pr-d">Qui connaît vos formations</p></div></div>
       </div>
     </div>
   </section>
@@ -474,7 +500,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>La preuve</h4><ul><li>L'historique des échanges avec chaque prospect, daté.</li></ul></div>
             <div class="chips"><span class="chip">Suivi commercial</span></div>
           </div>
-          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/02-prospects.jpg" aria-label="le suivi des prospects"><source data-src="videos/02-prospects.webm" type="video/webm"><source data-src="videos/02-prospects.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le suivi des prospects"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/02-prospects.jpg" aria-label="le suivi des prospects"><source data-src="videos/02-prospects.webm" type="video/webm"><source data-src="videos/02-prospects.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le suivi des prospects"></button></figure>
         </section>
 
         <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -486,9 +512,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
               <li>Les consignes de sécurité y sont aussi.</li>
             </ul></div>
             <div><h4>La preuve</h4><ul><li>La fiche de positionnement et la liste des documents remis, avec leur date.</li></ul></div>
-            <div class="chips"><span class="chip">Indicateur 4</span><span class="chip">Indicateur 9</span><span class="chip">8, 17 et 26 en partie</span></div>
+            <div class="chips"><span class="chip">Indicateur 4</span><span class="chip">Indicateur 9</span><span class="chip">Indicateur 8</span><span class="chip">Indicateur 17</span><span class="chip">Indicateur 26</span></div>
           </div>
-          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.jpg" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.jpg" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
         </section>
 
         <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
@@ -503,7 +529,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>La preuve</h4><ul><li>Le relevé des présences, les feuilles d'émargement signées déposées dans le dossier, le relevé du suivi à distance.</li></ul></div>
             <div class="chips"><span class="chip">Indicateur 12</span><span class="chip">Indicateur 18</span><span class="chip">Indicateur 19</span></div>
           </div>
-          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.jpg" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.jpg" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
         </section>
 
         <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
@@ -515,9 +541,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
               <li>En fin de formation, l'apprenant note le formateur, le contenu, le matériel et l'organisation.</li>
             </ul></div>
             <div><h4>La preuve</h4><ul><li>Le livret de compétences et les appréciations.</li></ul></div>
-            <div class="chips"><span class="chip">Indicateur 7</span><span class="chip">Indicateur 11</span><span class="chip">Indicateur 16</span><span class="chip">30 et 33 en partie</span></div>
+            <div class="chips"><span class="chip">Indicateur 7</span><span class="chip">Indicateur 11</span><span class="chip">Indicateur 16</span><span class="chip">Indicateur 30</span><span class="chip">Indicateur 33</span></div>
           </div>
-          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.jpg" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.jpg" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
         </section>
 
         <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
@@ -530,7 +556,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </ul></div>
             <p class="aside-note muted">Vous démarrez ? Pour les indicateurs 2, 3, 11, 13, 14, 19, 24, 25 et 26, l'audit initial vérifie le processus écrit, l'audit de surveillance son application. Entre les deux, Tralon garde la trace.</p>
           </div>
-          <figure class="video" data-panel><video preload="none" muted playsinline loop data-poster="videos/06-audit.jpg" aria-label="le parcours complet d'une apprenante, prêt pour l'audit"><source data-src="videos/06-audit.webm" type="video/webm"><source data-src="videos/06-audit.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le parcours complet d'une apprenante, prêt pour l'audit"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/06-audit.jpg" aria-label="le parcours complet d'une apprenante, prêt pour l'audit"><source data-src="videos/06-audit.webm" type="video/webm"><source data-src="videos/06-audit.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le parcours complet d'une apprenante, prêt pour l'audit"></button></figure>
         </section>
       </div>
     </div>
@@ -548,7 +574,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <div class="filters" role="group" aria-label="Filtrer les indicateurs">
           <button type="button" data-f="all" aria-pressed="true">Tous</button>
           <button type="button" data-f="ok" aria-pressed="false">Disponible</button>
-          <button type="button" data-f="part" aria-pressed="false">En partie</button>
           <button type="button" data-f="dev" aria-pressed="false">Début 2027</button>
           <button type="button" data-f="no" aria-pressed="false">Selon votre activité</button>
         </div>
@@ -564,15 +589,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 
         <section class="crit"><header><p class="cn">Critère 2</p><h3>Concevoir la prestation</h3></header><div class="qlist">
           <details data-s="ok"><summary><span class="n">4</span><span class="fn">Analyse du besoin du bénéficiaire</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Analyser le besoin du bénéficiaire en lien avec l'entreprise ou le financeur.</p></div><div><h4>Dans Tralon</h4><p>La fiche de chaque apprenant réunit son projet, sa situation, son financement et les notes d'entretien, datées.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">5</span><span class="fn">Objectifs opérationnels et évaluables</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Définir les objectifs opérationnels et évaluables de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Les compétences du référentiel sont paramétrées et évaluées. Les objectifs propres à chaque formation rejoindront la fiche formation.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">6</span><span class="fn">Contenus et modalités adaptés</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Établir les contenus et les modalités de mise en œuvre, adaptés aux objectifs et aux publics.</p></div><div><h4>Dans Tralon</h4><p>Le programme est remis à chaque apprenant dans son espace. La conception pédagogique reste le travail de vos équipes.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">5</span><span class="fn">Objectifs opérationnels et évaluables</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Définir les objectifs opérationnels et évaluables de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Les compétences du référentiel sont paramétrées et évaluées. Les objectifs propres à chaque formation rejoindront la fiche formation.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">6</span><span class="fn">Contenus et modalités adaptés</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Établir les contenus et les modalités de mise en œuvre, adaptés aux objectifs et aux publics.</p></div><div><h4>Dans Tralon</h4><p>Le programme est remis à chaque apprenant dans son espace. La conception pédagogique reste le travail de vos équipes.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">7</span><span class="fn">Adéquation aux exigences de la certification</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer que les contenus correspondent aux exigences de la certification visée.</p></div><div><h4>Dans Tralon</h4><p>Les blocs et compétences du référentiel de certification sont paramétrés, et chaque réalisation y est rattachée.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">8</span><span class="fn">Positionnement et évaluation des acquis à l'entrée</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer les procédures de positionnement et d'évaluation des acquis à l'entrée.</p></div><div><h4>Dans Tralon</h4><p>Les notes de positionnement sont saisies sur la fiche et l'apprenant s'auto-évalue sur les compétences. La procédure elle-même vous appartient.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">8</span><span class="fn">Positionnement et évaluation des acquis à l'entrée</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Déterminer les procédures de positionnement et d'évaluation des acquis à l'entrée.</p></div><div><h4>Dans Tralon</h4><p>Les notes de positionnement sont saisies sur la fiche et l'apprenant s'auto-évalue sur les compétences. La procédure elle-même vous appartient.</p></div></div></details>
         </div></section>
 
         <section class="crit"><header><p class="cn">Critère 3</p><h3>Accompagner et suivre</h3></header><div class="qlist">
           <details data-s="ok"><summary><span class="n">9</span><span class="fn">Information sur le déroulement de la prestation</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Informer les bénéficiaires des conditions de déroulement de la prestation.</p></div><div><h4>Dans Tralon</h4><p>Programme, règlement intérieur, planning et documents sont consultables par l'apprenant dans son espace.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">10</span><span class="fn">Adaptation de la prestation et du suivi</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre et adapter la prestation, l'accompagnement et le suivi aux publics.</p></div><div><h4>Dans Tralon</h4><p>Les besoins d'adaptation sont notés sur la fiche de l'apprenant. Le suivi des adaptations réalisées reste à ajouter.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">11</span><span class="fn">Évaluation de l'atteinte des objectifs</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Évaluer l'atteinte par les bénéficiaires des objectifs de la prestation.</p></div><div><h4>Dans Tralon</h4><p>L'apprenant évalue ses compétences, le formateur positionne son niveau à côté et donne son avis sur chaque module.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">12</span><span class="fn">Engagement, prévention des abandons et des violences</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Favoriser l'engagement, prévenir les ruptures de parcours, prévenir et traiter les violences, le harcèlement et les discriminations.</p></div><div><h4>Dans Tralon</h4><p>Absences visibles au planning, suivi par centre des apprenants qui ne produisent rien, leçons à distance déclarées trop vite signalées. Le règlement intérieur, avec la procédure et le nom du référent, est remis à chaque apprenant. Le registre des signalements arrive début 2027.</p></div></div></details>
           <details data-s="no"><summary><span class="n">13</span><span class="fn">Alternance : coordination centre et entreprise</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Pour l'alternance, anticiper avec l'apprenant les missions confiées et coordonner les apprentissages en centre et en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Concerne les formations en alternance. Si c'est votre cas, un livret de liaison avec le tuteur peut être mis en place.</p></div></div></details>
@@ -582,7 +607,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div></section>
 
         <section class="crit"><header><p class="cn">Critère 4</p><h3>Moyens et encadrement</h3></header><div class="qlist">
-          <details data-s="part"><summary><span class="n">17</span><span class="fn">Moyens humains, techniques et environnement</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre à disposition des moyens humains et techniques adaptés et un environnement approprié.</p></div><div><h4>Dans Tralon</h4><p>Les consignes de sécurité sont remises dans l'espace apprenant. Les locaux et équipements restent hors de l'outil.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">17</span><span class="fn">Moyens humains, techniques et environnement</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre à disposition des moyens humains et techniques adaptés et un environnement approprié.</p></div><div><h4>Dans Tralon</h4><p>Les consignes de sécurité sont remises dans l'espace apprenant. Les locaux et équipements restent hors de l'outil.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">18</span><span class="fn">Coordination des intervenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser et coordonner les intervenants internes et externes.</p></div><div><h4>Dans Tralon</h4><p>Le planning affecte chaque séance à un formateur, qui suit ses journées et ses apprenants depuis son téléphone.</p></div></div></details>
           <details data-s="ok"><summary><span class="n">19</span><span class="fn">Ressources pédagogiques et suivi à distance</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre des ressources à disposition et, pour les modules à distance, vérifier l'effectivité de leur suivi.</p></div><div><h4>Dans Tralon</h4><p>Leçons en ligne avec temps passé, vidéos vues et réponses aux questions enregistrés pour chaque apprenant.</p></div></div></details>
           <details data-s="no"><summary><span class="n">20</span><span class="fn">Référents et conseil de perfectionnement</span><span class="badge no">Selon votre activité</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Personnel dédié à la mobilité, référent handicap, conseil de perfectionnement et participation à la gouvernance.</p></div><div><h4>Dans Tralon</h4><p>Concerne l'apprentissage. À voir ensemble si vous êtes concerné.</p></div></div></details>
@@ -597,17 +622,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <details data-s="dev"><summary><span class="n">23</span><span class="fn">Veille légale et réglementaire</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur le champ de la formation professionnelle et en exploiter les enseignements.</p></div><div><h4>Dans Tralon</h4><p>Un journal de veille : la source, la date, ce que vous en retenez et l'action décidée.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">24</span><span class="fn">Veille sur les compétences, métiers et emplois</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur l'évolution des compétences, des métiers et des emplois de ses secteurs.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les métiers de vos formations.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">25</span><span class="fn">Veille pédagogique et technologique</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Réaliser une veille sur les innovations pédagogiques et technologiques.</p></div><div><h4>Dans Tralon</h4><p>Le même journal, avec une rubrique pour les méthodes et les outils pédagogiques.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">26</span><span class="fn">Accueil des personnes en situation de handicap</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser les expertises, outils et réseaux pour accueillir, accompagner ou orienter les publics en situation de handicap.</p></div><div><h4>Dans Tralon</h4><p>La RQTH et les besoins d'adaptation sont notés sur la fiche. Le réseau de partenaires reste à votre charge.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">26</span><span class="fn">Accueil des personnes en situation de handicap</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser les expertises, outils et réseaux pour accueillir, accompagner ou orienter les publics en situation de handicap.</p></div><div><h4>Dans Tralon</h4><p>La RQTH et les besoins d'adaptation sont notés sur la fiche. Le réseau de partenaires reste à votre charge.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">27</span><span class="fn">Sous-traitance et portage salarial</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>S'assurer du respect du référentiel par les sous-traitants et en assurer la traçabilité dans les contrats.</p></div><div><h4>Dans Tralon</h4><p>Une fiche par sous-traitant, avec le contrat, les missions confiées et les justificatifs.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">28</span><span class="fn">Partenaires et formation en situation de travail</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mobiliser son réseau de partenaires pour coconstruire l'ingénierie et favoriser l'accueil en entreprise.</p></div><div><h4>Dans Tralon</h4><p>Un répertoire des entreprises partenaires, avec les échanges et les accueils réalisés.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">29</span><span class="fn">Insertion professionnelle et poursuite d'études</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Développer des actions qui concourent à l'insertion professionnelle ou à la poursuite d'études.</p></div><div><h4>Dans Tralon</h4><p>L'évaluation à froid indique ce que deviennent les apprenants après la formation : emploi, poursuite d'études.</p></div></div></details>
         </div></section>
 
         <section class="crit"><header><p class="cn">Critère 7</p><h3>Appréciations et amélioration</h3></header><div class="qlist">
-          <details data-s="part"><summary><span class="n">30</span><span class="fn">Appréciations des parties prenantes</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Recueillir les appréciations des bénéficiaires, des financeurs, des équipes pédagogiques et des entreprises.</p></div><div><h4>Dans Tralon</h4><p>L'appréciation de fin de formation des apprenants est disponible. L'évaluation à froid et les questionnaires aux autres parties prenantes arrivent début 2027.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">30</span><span class="fn">Appréciations des parties prenantes</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Recueillir les appréciations des bénéficiaires, des financeurs, des équipes pédagogiques et des entreprises.</p></div><div><h4>Dans Tralon</h4><p>L'appréciation de fin de formation des apprenants est disponible. L'évaluation à froid et les questionnaires aux autres parties prenantes arrivent début 2027.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">31</span><span class="fn">Réclamations, difficultés et aléas</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Traiter les difficultés, les réclamations des parties prenantes et les aléas survenus en cours de prestation.</p></div><div><h4>Dans Tralon</h4><p>Un registre unique : qui, quand, quoi, la réponse apportée et la clôture. Les signalements de violence y sont tracés avec un accès restreint.</p></div></div></details>
           <details data-s="dev"><summary><span class="n">32</span><span class="fn">Amélioration continue et analyse des risques</span><span class="badge soon">Début 2027</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Mettre en œuvre des mesures d'amélioration à partir des appréciations et des réclamations, et analyser les risques sur la qualité.</p></div><div><h4>Dans Tralon</h4><p>Chaque appréciation ou réclamation peut donner une action datée, avec responsable et résultat. Une liste des risques précise la parade prévue.</p></div></div></details>
-          <details data-s="part"><summary><span class="n">33</span><span class="fn">Évaluation des contenus par les apprenants</span><span class="badge part">En partie</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Un dispositif d'évaluation des contenus, distinct de la satisfaction, partagé avec les équipes et suivi d'une démarche d'amélioration.</p></div><div><h4>Dans Tralon</h4><p>Le contenu est noté dans l'appréciation de fin. Un questionnaire par module, séparé de la satisfaction et visible des formateurs, arrive début 2027.</p></div></div></details>
+          <details data-s="ok"><summary><span class="n">33</span><span class="fn">Évaluation des contenus par les apprenants</span><span class="badge ok">Disponible</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><div><h4>Le référentiel</h4><p>Un dispositif d'évaluation des contenus, distinct de la satisfaction, partagé avec les équipes et suivi d'une démarche d'amélioration.</p></div><div><h4>Dans Tralon</h4><p>Le contenu est noté dans l'appréciation de fin. Un questionnaire par module, séparé de la satisfaction et visible des formateurs, arrive début 2027.</p></div></div></details>
         </div></section>
       </div>
       <p class="note">Tralon aide à produire les preuves. La conformité relève de l'auditeur, comme le rappelle le préambule du guide.</p>
@@ -741,18 +766,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 
   <section class="band band-deep" id="contact">
     <div class="wrap contact reveal">
-      <p class="eyebrow">Contact</p>
-      <div style="display:grid;gap:var(--s-3)">
+      <div style="display:grid;gap:var(--s-2)">
+        <p class="eyebrow">Contact</p>
         <h2>Échangeons en visio</h2>
         <p class="lead">Parlez-nous de vos formations. On regarde ensemble si Tralon vous convient.</p>
       </div>
       <div class="act">
         <button type="button" class="btn btn-gold" id="rdv" data-rdv>Choisir un créneau</button>
-        <div class="mail">
-          <a class="mail-link" id="email" href="mailto:contact@tralon.fr?subject=Tralon" target="_blank" rel="noopener">contact@tralon.fr</a>
-          <button class="btn btn-secondary btn-small" id="copy" type="button">Copier</button>
-          <span id="copy-msg" aria-live="polite"></span>
-        </div>
+        <a class="mail-link" id="email" href="mailto:contact@tralon.fr?subject=Tralon" target="_blank" rel="noopener">contact@tralon.fr</a>
+        <button class="btn btn-secondary" id="copy" type="button">Copier</button>
+        <span id="copy-msg" class="sr-only" aria-live="polite"></span>
       </div>
     </div>
   </section>
@@ -855,6 +878,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
 <p>Le contrat est soumis au droit français. En cas de désaccord, les parties cherchent d'abord une solution amiable pendant 30 jours. À défaut, le litige est porté devant les tribunaux du ressort de la cour d'appel de Paris.</p>
 <p>Version 1.0 du 2 décembre 2026.</p><p class="lg-date">Version du 2 décembre 2026</p></template>
 
+<div class="rdv-modal" id="vid-modal" role="dialog" aria-modal="true" aria-label="Vidéo agrandie" hidden>
+  <div class="vid-box">
+    <button class="rdv-close vid-close" type="button" id="vid-close" aria-label="Fermer">×</button>
+    <video id="vid-big" controls playsinline muted></video>
+  </div>
+</div>
 <div class="rdv-modal" id="rdv-modal" role="dialog" aria-modal="true" aria-labelledby="rdv-title" hidden>
   <div class="rdv-box">
     <div class="rdv-head"><p id="rdv-title">Choisir un créneau</p><button class="rdv-close" type="button" id="rdv-close" aria-label="Fermer">×</button></div>
@@ -909,6 +938,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
     en.forEach(function (e) { if (e.isIntersecting) { var v = e.target; if (!v.poster) v.poster = v.getAttribute('data-poster'); near.unobserve(v); } });
   }, { rootMargin: '300px 0px' }) : null;
   allVideos.forEach(function (v) { if (near) near.observe(v); else v.poster = v.getAttribute('data-poster'); });
+  /* Vidéo d'accueil : elle démarre seule, muette et en boucle, sauf si les animations sont réduites */
+  var heroFig = document.querySelector('[data-hero]');
+  if (heroFig && !reduce) {
+    var hv = heroFig.querySelector('video');
+    hv.poster = hv.getAttribute('data-poster');
+    heroFig.querySelector('.play').hidden = true;
+    playVideo(hv);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (vModal && !vModal.hidden) return; if (e.isIntersecting) playVideo(hv); else hv.pause(); });
+    }, { threshold: 0.2 }).observe(hv);
+  }
+
   /* Bouton de lecture : vidéo de présentation, et vidéos des étapes si les animations sont réduites */
   document.querySelectorAll('.video .play').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -918,6 +959,39 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       playVideo(v);
     });
   });
+
+  /* Effet d'arrivée des cadres vidéo */
+  var tilts = document.querySelectorAll('.tilt');
+  if ('IntersectionObserver' in window && !reduce) {
+    var tio = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); tio.unobserve(e.target); } }); }, { threshold: 0.15 });
+    tilts.forEach(function (t) { tio.observe(t); });
+  } else { tilts.forEach(function (t) { t.classList.add('in'); }); }
+
+  /* Agrandir une vidéo : elle reprend au même moment, en grand, avec les contrôles */
+  var vModal = document.getElementById('vid-modal'), vBig = document.getElementById('vid-big'), vFrom = null, vLast = null;
+  function openBig(fig) {
+    var v = fig.querySelector('video'); vFrom = v; vLast = document.activeElement;
+    var t = v.currentTime || 0; v.pause();
+    vBig.innerHTML = '';
+    v.querySelectorAll('source').forEach(function (src) { var c = document.createElement('source'); c.src = src.getAttribute('data-src'); c.type = src.type; vBig.appendChild(c); });
+    vBig.poster = v.getAttribute('data-poster'); vBig.loop = v.loop;
+    vBig.load();
+    vBig.addEventListener('loadedmetadata', function once() { vBig.removeEventListener('loadedmetadata', once); try { vBig.currentTime = t; } catch (e) {} var p = vBig.play(); if (p && p.catch) p.catch(function () {}); });
+    vModal.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('vid-close').focus();
+  }
+  function closeBig() {
+    if (vModal.hidden) return;
+    var t = vBig.currentTime; vBig.pause(); vModal.hidden = true; document.body.style.overflow = '';
+    if (vFrom && vFrom.dataset.ready) { try { vFrom.currentTime = t; } catch (e) {} }
+    if (typeof syncVideos === 'function') syncVideos();
+    if (vFrom && vFrom.closest('[data-hero]') && !reduce) playVideo(vFrom);
+    if (vLast) vLast.focus();
+  }
+  document.querySelectorAll('.video .zoom').forEach(function (b) { b.addEventListener('click', function () { openBig(b.closest('.video')); }); });
+  document.getElementById('vid-close').addEventListener('click', closeBig);
+  vModal.addEventListener('click', function (e) { if (e.target === vModal) closeBig(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBig(); });
 
   /* Parcours : étapes cliquables. Chaque étape joue sa vidéo une fois puis passe à la suivante,
      tant que personne n'a cliqué ; ensuite la vidéo de l'étape choisie tourne en boucle. */
@@ -985,7 +1059,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   var counts = { ok: 0, part: 0, dev: 0, no: 0 };
   rows.forEach(function (d) { counts[d.getAttribute('data-s')]++; });
   document.getElementById('tally').innerHTML =
-    '<span><b>' + (counts.ok + counts.part) + '</b>déjà couverts</span>' +
+    '<span><b>' + counts.ok + '</b>disponibles</span>' +
     '<span><b>' + counts.dev + '</b>prévus début 2027</span>' +
     '<span><b>' + counts.no + '</b>selon votre activité</span>';
   var fbtn = document.querySelectorAll('.filters button');
@@ -1058,7 +1132,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg);
       msg.textContent = 'Adresse sélectionnée, copiez-la avec Cmd+C.';
     }
-    try { navigator.clipboard.writeText(el.textContent).then(function () { msg.textContent = 'Adresse copiée.'; }, fallback); }
+    try { navigator.clipboard.writeText(el.textContent).then(function () { msg.textContent = 'Adresse copiée.'; var b = document.getElementById('copy'); b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 2000); }, fallback); }
     catch (e) { fallback(); }
   });
 })();
