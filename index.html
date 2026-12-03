@@ -21,7 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tralon, logiciel de gestion pour organismes de formation">
 <meta name="twitter:description" content="Vos justificatifs Qualiopi se constituent au fil de l'eau.">
-<link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/videos/01-presentation.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -310,8 +311,8 @@
 <title>Logiciel de gestion pour organismes de formation | Tralon</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-@font-face { font-family: "Manrope"; src: url("/fonts/manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Source Sans 3"; src: url("/fonts/sourcesans3.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/sourcesans3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 /* Tralon, site vitrine. Une seule échelle d'espacement, des textes de longueur égale d'une colonne à l'autre, le texte occupe toute la largeur de sa colonne. */
 :root {
   --page: #F6F8F7; --surface: #FFFFFF; --tint: #EEF3F0;
@@ -932,7 +933,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div>
       </div>
       <figure class="video tilt" data-hero><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button>
-        <video preload="none" muted playsinline loop data-poster="videos/01-presentation.jpg" aria-label="présentation de Tralon en une minute"><source data-src="videos/01-presentation.webm" type="video/webm"><source data-src="videos/01-presentation.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : présentation de Tralon en une minute"></button>
+        <video preload="none" muted playsinline loop poster="/videos/01-presentation.webp" data-poster="videos/01-presentation.webp" aria-label="présentation de Tralon en une minute"><source data-src="videos/01-presentation.webm" type="video/webm"><source data-src="videos/01-presentation.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : présentation de Tralon en une minute"></button>
         <figcaption>Présentation de Tralon · 1 min</figcaption>
       </figure>
     </div>
@@ -1009,7 +1010,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>Ce qui est conservé</h4><ul><li>L'historique des échanges avec chaque prospect, daté.</li></ul></div>
             <div class="chips"><span class="chip">Suivi commercial</span></div>
           </div>
-          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/02-prospects.jpg" aria-label="le suivi des prospects"><source data-src="videos/02-prospects.webm" type="video/webm"><source data-src="videos/02-prospects.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le suivi des prospects"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/02-prospects.webp" aria-label="le suivi des prospects"><source data-src="videos/02-prospects.webm" type="video/webm"><source data-src="videos/02-prospects.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le suivi des prospects"></button></figure>
         </section>
 
         <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -1023,7 +1024,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>Ce qui est conservé</h4><ul><li>La fiche de positionnement et la liste des documents remis, avec leur date.</li></ul></div>
             <div class="chips"><a class="chip" href="#ind-4" data-ind="4">Indicateur 4</a><a class="chip" href="#ind-9" data-ind="9">Indicateur 9</a><a class="chip" href="#ind-8" data-ind="8">Indicateur 8</a><a class="chip" href="#ind-17" data-ind="17">Indicateur 17</a><a class="chip" href="#ind-26" data-ind="26">Indicateur 26</a></div>
           </div>
-          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.jpg" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/03-fiche-apprenant.webp" aria-label="la fiche de positionnement et l'espace apprenant"><source data-src="videos/03-fiche-apprenant.webm" type="video/webm"><source data-src="videos/03-fiche-apprenant.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : la fiche de positionnement et l'espace apprenant"></button></figure>
         </section>
 
         <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
@@ -1038,7 +1039,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>Ce qui est conservé</h4><ul><li>Le relevé des présences, les feuilles d'émargement signées déposées dans le dossier.</li></ul></div>
             <div class="chips"><a class="chip" href="#ind-12" data-ind="12">Indicateur 12</a><a class="chip" href="#ind-18" data-ind="18">Indicateur 18</a><a class="chip" href="#ind-19" data-ind="19">Indicateur 19</a></div>
           </div>
-          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.jpg" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/04-emargement-alertes.webp" aria-label="le planning, les présences et le suivi des apprenants"><source data-src="videos/04-emargement-alertes.webm" type="video/webm"><source data-src="videos/04-emargement-alertes.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le planning, les présences et le suivi des apprenants"></button></figure>
         </section>
 
         <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
@@ -1052,7 +1053,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             <div><h4>Ce qui est conservé</h4><ul><li>Le livret de compétences et les appréciations.</li></ul></div>
             <div class="chips"><a class="chip" href="#ind-7" data-ind="7">Indicateur 7</a><a class="chip" href="#ind-11" data-ind="11">Indicateur 11</a><a class="chip" href="#ind-16" data-ind="16">Indicateur 16</a><a class="chip" href="#ind-30" data-ind="30">Indicateur 30</a><a class="chip" href="#ind-33" data-ind="33">Indicateur 33</a></div>
           </div>
-          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.jpg" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/05-livret-appreciations.webp" aria-label="le livret, l'auto-évaluation et les appréciations"><source data-src="videos/05-livret-appreciations.webm" type="video/webm"><source data-src="videos/05-livret-appreciations.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le livret, l'auto-évaluation et les appréciations"></button></figure>
         </section>
 
         <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
@@ -1065,7 +1066,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </ul></div>
             <p class="aside-note muted">Vous démarrez ? Pour les indicateurs 2, 3, 11, 13, 14, 19, 24, 25 et 26, l'audit initial vérifie le processus écrit, l'audit de surveillance son application. Entre les deux, Tralon garde la trace.</p>
           </div>
-          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/06-audit.jpg" aria-label="le parcours complet d'une apprenante, prêt pour l'audit"><source data-src="videos/06-audit.webm" type="video/webm"><source data-src="videos/06-audit.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le parcours complet d'une apprenante, prêt pour l'audit"></button></figure>
+          <figure class="video tilt" data-panel><button type="button" class="zoom" aria-label="Agrandir la vidéo"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Agrandir</button><video preload="none" muted playsinline loop data-poster="videos/06-audit.webp" aria-label="le parcours complet d'une apprenante, prêt pour l'audit"><source data-src="videos/06-audit.webm" type="video/webm"><source data-src="videos/06-audit.mp4" type="video/mp4"></video><button type="button" class="play" aria-label="Lire la vidéo : le parcours complet d'une apprenante, prêt pour l'audit"></button></figure>
         </section>
       </div>
     </div>
