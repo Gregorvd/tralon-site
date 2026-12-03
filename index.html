@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Tralon, le CRM des organismes de formation : suivi des apprenants, émargement, justificatifs Qualiopi rangés au fil de l'eau. Hébergé en France.">
+<meta name="description" content="Logiciel de gestion pour organismes de formation : CRM, suivi des apprenants, émargement, justificatifs Qualiopi rangés au fil de l'eau. Hébergé en France.">
 <link rel="canonical" href="https://tralon.fr/">
 <meta name="theme-color" content="#1F4D3F">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -11,13 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Tralon">
-<meta property="og:title" content="Tralon, le CRM des organismes de formation">
+<meta property="og:title" content="Tralon, logiciel de gestion pour organismes de formation">
 <meta property="og:description" content="Vos justificatifs Qualiopi se constituent au fil de l'eau.">
 <meta property="og:url" content="https://tralon.fr/">
 <meta property="og:image" content="https://tralon.fr/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tralon, logiciel pour organismes de formation">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tralon, logiciel de gestion pour organismes de formation">
+<meta name="twitter:description" content="Vos justificatifs Qualiopi se constituent au fil de l'eau.">
 <link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">
 {
@@ -229,6 +232,14 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "À qui s'adresse Tralon ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Aux organismes de formation, certifiés Qualiopi ou en voie de l'être, des plus petits aux plus importants. Les offres se distinguent par le nombre d'apprenants suivis. Une offre pour les CFA est en développement."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Tralon remplace-t-il notre logiciel de gestion de la formation ?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -296,7 +307,7 @@
  ]
 }
 </script>
-<title>Tralon, le CRM des organismes de formation</title>
+<title>Logiciel de gestion pour organismes de formation | Tralon</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 @font-face { font-family: "Manrope"; src: url("/fonts/manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
@@ -345,6 +356,7 @@ h3 { font-size: clamp(20px, 1.6vw + 12px, 23px); line-height: 1.3; font-weight: 
 p { margin: 0; text-wrap: pretty; }
 .muted { color: var(--muted); }
 a { color: var(--main); text-underline-offset: 3px; }
+h1 .eyebrow { display: flex; margin-bottom: var(--s-2); }
 h1 em, h2 em { font-style: normal; background: linear-gradient(transparent 72%, color-mix(in srgb, var(--gold) 55%, transparent) 72%); }
 
 /* Justifié avec césure là où la colonne est assez large, aligné à gauche ailleurs */
@@ -912,8 +924,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   <section class="hero">
     <div class="wrap grid hero-grid">
       <div class="text">
-        <h1>Vos justificatifs Qualiopi se constituent <em>au fil de l'eau.</em></h1>
-        <p class="lead">Le CRM des organismes de formation. Vous suivez vos apprenants, Tralon garde la trace de tout.</p>
+        <h1><span class="eyebrow">Tralon, logiciel pour organismes de formation</span>Vos justificatifs Qualiopi se constituent <em>au fil de l'eau.</em></h1>
+        <p class="lead">Tralon est le logiciel de gestion des organismes de formation : prospects, apprenants, planning et émargement au même endroit. Vous suivez vos apprenants, Tralon garde la trace de tout.</p>
         <div class="actions">
           <button type="button" class="btn btn-primary" data-rdv>Prendre rendez-vous</button>
           <a class="btn btn-secondary" href="#fonctionnalites">Voir ce que fait Tralon</a>
@@ -1359,6 +1371,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         <h2>Ce qu'on nous demande <em>le plus souvent</em></h2>
       </div>
       <div class="faq prose">
+<details class="faq-i"><summary><span>À qui s'adresse Tralon ?</span><span class="plus" aria-hidden="true"></span></summary><p>Aux organismes de formation, certifiés Qualiopi ou en voie de l'être, des plus petits aux plus importants. Les offres se distinguent par le nombre d'apprenants suivis. Une offre pour les CFA est en développement.</p></details>
 <details class="faq-i"><summary><span>Tralon remplace-t-il notre logiciel de gestion de la formation ?</span><span class="plus" aria-hidden="true"></span></summary><p>Tralon est conçu pour remplacer votre logiciel de gestion de la formation. Nous faisons le point ensemble sur ce dont vous avez besoin, afin de nous assurer que Tralon vous correspond.</p></details>
 <details class="faq-i"><summary><span>Tralon garantit-il la certification Qualiopi ?</span><span class="plus" aria-hidden="true"></span></summary><p>Non, et aucun outil ne le peut. Tralon organise le suivi et range les justificatifs, datés et rattachés à chaque apprenant. La décision revient à l'auditeur.</p></details>
 <details class="faq-i"><summary><span>Comment se passe le démarrage ?</span><span class="plus" aria-hidden="true"></span></summary><p>La mise en place comprend le paramétrage selon vos formations et vos financements, la reprise de vos données et deux sessions de formation de 2 h en visio. Le calendrier se fixe ensemble lors du premier échange, selon le volume de données.</p></details>
