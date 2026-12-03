@@ -328,6 +328,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cfa details summary { cursor: pointer; font-weight: 600; color: var(--main); width: fit-content; }
 .cfa details ul { margin: var(--s-2) 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
 .cfa .note { margin: 0; }
+#prix [hidden] { display: none !important; }
+.cfa { margin-top: 0; }
+.seg.duo.who { width: auto; grid-template-columns: auto auto; }
+.seg.duo.who label { white-space: nowrap; }
 .compare.wide td:not(:first-child) { text-align: left; width: auto; font-size: 16px; color: var(--muted); }
 .compare.wide th:not(:first-child) { text-align: left; }
 .compare.wide td:first-child { width: 34%; font-weight: 600; }
@@ -869,6 +873,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       </div>
 
       <form class="pbar reveal" id="pbar" aria-label="Affichage des prix" onsubmit="return false">
+        <fieldset><legend>Vous êtes</legend><div class="seg duo who">
+          <label><input type="radio" name="public" value="of" checked> Organisme de formation</label>
+          <label><input type="radio" name="public" value="cfa"> CFA</label>
+        </div></fieldset>
         <fieldset><legend>Paiement</legend><div class="seg duo">
           <label><input type="radio" name="rythme" value="an" checked> À l'année<span class="gift">2 mois offerts</span></label>
           <label><input type="radio" name="rythme" value="mois"> Au mois</label>
@@ -878,7 +886,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div></fieldset>
       </form>
 
-      <div class="offers three">
+      <div class="offers three" id="offres-of">
         <div class="offer plain reveal" data-mois="99" data-an="990" data-mep="1190">
           <div class="name"><h3>Essentiel</h3></div>
           <p class="price"><span class="js-p">990 €</span><small class="js-u"> HT / an</small></p>
@@ -926,25 +934,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </div>
       </div>
 
-      <p class="note">La mise en place comprend le paramétrage, la reprise de vos données, vos modèles de documents et deux sessions de formation de 2 h en visio (trois pour Structure). Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
+      <p class="note" id="note-of">La mise en place comprend le paramétrage, la reprise de vos données, vos modèles de documents et deux sessions de formation de 2 h en visio (trois pour Structure). Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
 
-      <div class="optnote" id="opt-note" hidden>
-        <p><strong>Paiement en ligne des apprenants, + 29 € HT par mois.</strong> Carte ou prélèvement sur le compte Stripe de votre organisme, rien n'est encaissé pendant 14 jours après la signature. Frais de paiement facturés par Stripe à votre organisme, sans commission Tralon.</p>
-        <details><summary>Tout le détail de l'option</summary>
-        <ul>
-          <li>Paiement par carte bancaire ou par prélèvement SEPA : l'argent arrive directement sur votre compte bancaire.</li>
-          <li>Lien de paiement joint à la facture, envoyé par e-mail ou affiché dans l'espace de l'apprenant.</li>
-          <li>Échéancier conforme au code du travail : 14 jours sans encaissement après la signature, délai de rétractation le plus long prévu par la loi, puis 30 % au plus, le solde au fil de la formation (articles L6353-5 et L6353-6).</li>
-          <li>Paiements partiels, échéances prélevées automatiquement, remboursements.</li>
-          <li>Facture marquée payée dès l'encaissement, relance des échéances impayées, export pour votre comptabilité.</li>
-          <li>Tarifs Stripe en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA.</li>
-        </ul>
-        </details>
-      </div>
-
-      <div class="cfa reveal" id="cfa">
+      <div class="cfa" id="cfa" hidden>
         <div class="cfa-head"><h3>Pour les CFA</h3><span class="chip">En développement</span></div>
-        <p>Une offre à part, comptée en apprentis. Elle comprend tout ce que contiennent les trois offres, plus le suivi propre à l'apprentissage. Les apprentis ne sont comptés qu'ici.</p>
+        <p>Une seule offre à payer, comptée en apprentis. Elle comprend tout ce que contiennent les offres des organismes de formation, plus le suivi propre à l'apprentissage.</p>
         <div class="offers three">
           <div class="offer plain" data-mois="489" data-an="4890" data-mep="1590">
             <div class="name"><h3>CFA 100</h3></div>
@@ -1004,6 +998,20 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
         </ul>
         </details>
         <p class="note">Offre en cours de développement : démarrage à convenir ensemble. Au-delà de 350 apprentis, sur devis.</p>
+      </div>
+
+      <div class="optnote" id="opt-note" hidden>
+        <p><strong>Paiement en ligne des apprenants, + 29 € HT par mois.</strong> Carte ou prélèvement sur le compte Stripe de votre organisme, rien n'est encaissé pendant 14 jours après la signature. Frais de paiement facturés par Stripe à votre organisme, sans commission Tralon.</p>
+        <details><summary>Tout le détail de l'option</summary>
+        <ul>
+          <li>Paiement par carte bancaire ou par prélèvement SEPA : l'argent arrive directement sur votre compte bancaire.</li>
+          <li>Lien de paiement joint à la facture, envoyé par e-mail ou affiché dans l'espace de l'apprenant.</li>
+          <li>Échéancier conforme au code du travail : 14 jours sans encaissement après la signature, délai de rétractation le plus long prévu par la loi, puis 30 % au plus, le solde au fil de la formation (articles L6353-5 et L6353-6).</li>
+          <li>Paiements partiels, échéances prélevées automatiquement, remboursements.</li>
+          <li>Facture marquée payée dès l'encaissement, relance des échéances impayées, export pour votre comptabilité.</li>
+          <li>Tarifs Stripe en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA.</li>
+        </ul>
+        </details>
       </div>
 
       <div class="srv reveal">
@@ -1467,6 +1475,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       o.querySelector('.js-y').textContent = eur(Number(o.dataset.mep) + (an ? abo : 12 * abo)) + ' HT';
     });
     optNote.hidden = !opt;
+    var cfa = pbar.querySelector('input[name="public"]:checked').value === 'cfa';
+    document.getElementById('offres-of').hidden = cfa;
+    document.getElementById('note-of').hidden = cfa;
+    document.getElementById('cfa').hidden = !cfa;
   }
   pbar.addEventListener('change', prix);
   prix();
