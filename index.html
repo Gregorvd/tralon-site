@@ -320,16 +320,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .optnote p { margin: 0; }
 .optnote[hidden] { display: none; }
 .optnote ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
-.cfa { margin-top: var(--s-5); padding: var(--s-4); background: var(--tint); border-radius: 16px; display: grid; gap: var(--s-3); }
-.cfa-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cfa-head h3 { margin: 0; font-size: clamp(22px, 2.2vw, 26px); }
-.cfa > p { margin: 0; max-width: 62ch; }
-.cfa .offers.three { margin: 0; }
+#prix [hidden] { display: none !important; }
+.cfa details { margin-top: var(--s-3); }
 .cfa details summary { cursor: pointer; font-weight: 600; color: var(--main); width: fit-content; }
 .cfa details ul { margin: var(--s-2) 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
-.cfa .note { margin: 0; }
-#prix [hidden] { display: none !important; }
-.cfa { margin-top: 0; }
 .seg.duo.who { width: auto; grid-template-columns: auto auto; }
 .seg.duo.who label { white-space: nowrap; }
 .compare.wide td:not(:first-child) { text-align: left; width: auto; font-size: 16px; color: var(--muted); }
@@ -937,11 +931,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
       <p class="note" id="note-of">La mise en place comprend le paramétrage, la reprise de vos données, vos modèles de documents et deux sessions de formation de 2 h en visio (trois pour Structure). Un apprenant compte une seule fois sur 12 mois glissants, quel que soit le nombre de ses formations. Rien n'est bloqué en cas de dépassement : au-delà de deux mois, l'abonnement passe à l'offre supérieure. Au-delà de 1 200 apprenants ou de 40 comptes, sur devis.</p>
 
       <div class="cfa" id="cfa" hidden>
-        <div class="cfa-head"><h3>Pour les CFA</h3><span class="chip">En développement</span></div>
-        <p>Une seule offre à payer, comptée en apprentis. Elle comprend tout ce que contiennent les offres des organismes de formation, plus le suivi propre à l'apprentissage.</p>
         <div class="offers three">
           <div class="offer plain" data-mois="489" data-an="4890" data-mep="1590">
-            <div class="name"><h3>CFA 100</h3></div>
+            <div class="name"><h3>CFA 100</h3><span class="chip">En développement</span></div>
             <p class="price"><span class="js-p">4 890 €</span><small class="js-u"> HT / an</small></p>
             <p class="price-alt js-a">soit 407,50 € HT par mois</p>
             <ul class="olist">
@@ -956,7 +948,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </dl>
           </div>
           <div class="offer plain" data-mois="899" data-an="8990" data-mep="1590">
-            <div class="name"><h3>CFA 200</h3></div>
+            <div class="name"><h3>CFA 200</h3><span class="chip">En développement</span></div>
             <p class="price"><span class="js-p">8 990 €</span><small class="js-u"> HT / an</small></p>
             <p class="price-alt js-a">soit 749,17 € HT par mois</p>
             <ul class="olist">
@@ -971,7 +963,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </dl>
           </div>
           <div class="offer plain" data-mois="1290" data-an="12900" data-mep="1590">
-            <div class="name"><h3>CFA 350</h3></div>
+            <div class="name"><h3>CFA 350</h3><span class="chip">En développement</span></div>
             <p class="price"><span class="js-p">12 900 €</span><small class="js-u"> HT / an</small></p>
             <p class="price-alt js-a">soit 1 075 € HT par mois</p>
             <ul class="olist">
@@ -986,6 +978,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
             </dl>
           </div>
         </div>
+        <p class="note">Offre en cours de développement : démarrage à convenir ensemble. Au-delà de 350 apprentis, sur devis.</p>
         <details><summary>Ce que l'offre CFA ajoute</summary>
         <ul>
           <li>Dossier de contrat : Cerfa du contrat d'apprentissage, convention de formation, transmission à l'OPCO, contrôle du maître d'apprentissage.</li>
@@ -997,7 +990,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <li>Exports : enquête SIFA, comptabilité analytique pour France compétences, taux publiés chaque année.</li>
         </ul>
         </details>
-        <p class="note">Offre en cours de développement : démarrage à convenir ensemble. Au-delà de 350 apprentis, sur devis.</p>
       </div>
 
       <div class="optnote" id="opt-note" hidden>
