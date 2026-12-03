@@ -19,6 +19,283 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://tralon.fr/#organisation",
+   "name": "Tralon",
+   "url": "https://tralon.fr/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://tralon.fr/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+   },
+   "email": "contact@tralon.fr",
+   "founder": {
+    "@type": "Person",
+    "name": "Grégor Van Dijk"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "FR"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "contact@tralon.fr",
+    "availableLanguage": "fr"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://tralon.fr/#logiciel",
+   "name": "Tralon",
+   "url": "https://tralon.fr/",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Logiciel de gestion pour organismes de formation",
+   "operatingSystem": "Web",
+   "inLanguage": "fr",
+   "image": "https://tralon.fr/img/og-image.png",
+   "description": "Tralon est le logiciel de gestion des organismes de formation : CRM, suivi des apprenants, planning et émargement, espace apprenant et espace formateur sur téléphone, justificatifs Qualiopi rangés au fil de l'eau. Hébergé en France.",
+   "publisher": {
+    "@id": "https://tralon.fr/#organisation"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Essentiel",
+     "category": "Abonnement",
+     "price": "990",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/InStock",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "990",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "99",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "990 € HT par an ou 99 € HT par mois. 50 apprenants par an, 2 comptes, 200 Go de vidéos, formateurs illimités. Mise en place, une fois : 1 190 € HT."
+    },
+    {
+     "@type": "Offer",
+     "name": "Équipe",
+     "category": "Abonnement",
+     "price": "2390",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/InStock",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "2390",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "239",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "2 390 € HT par an ou 239 € HT par mois. 400 apprenants par an, 15 comptes, 1 To de vidéos, formateurs illimités. Mise en place, une fois : 1 190 € HT."
+    },
+    {
+     "@type": "Offer",
+     "name": "Structure",
+     "category": "Abonnement",
+     "price": "4990",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/InStock",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "4990",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "499",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "4 990 € HT par an ou 499 € HT par mois. 1 200 apprenants par an, 40 comptes, 3 To de vidéos, formateurs illimités. Mise en place, une fois : 1 690 € HT."
+    },
+    {
+     "@type": "Offer",
+     "name": "CFA 100 (en développement)",
+     "category": "Abonnement",
+     "price": "4890",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/PreOrder",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "4890",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "489",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "4 890 € HT par an ou 489 € HT par mois. Jusqu'à 100 apprentis, 400 autres apprenants par an, 15 comptes, 1 To de vidéos. Mise en place, une fois : 1 590 € HT. Offre en développement, démarrage à convenir."
+    },
+    {
+     "@type": "Offer",
+     "name": "CFA 200 (en développement)",
+     "category": "Abonnement",
+     "price": "8990",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/PreOrder",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "8990",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "899",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "8 990 € HT par an ou 899 € HT par mois. Jusqu'à 200 apprentis, 400 autres apprenants par an, 25 comptes, 2 To de vidéos. Mise en place, une fois : 1 590 € HT. Offre en développement, démarrage à convenir."
+    },
+    {
+     "@type": "Offer",
+     "name": "CFA 350 (en développement)",
+     "category": "Abonnement",
+     "price": "12900",
+     "priceCurrency": "EUR",
+     "url": "https://tralon.fr/#prix",
+     "availability": "https://schema.org/PreOrder",
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "12900",
+       "priceCurrency": "EUR",
+       "unitCode": "ANN",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "1290",
+       "priceCurrency": "EUR",
+       "unitCode": "MON",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "description": "12 900 € HT par an ou 1 290 € HT par mois. Jusqu'à 350 apprentis, 1 200 autres apprenants par an, 40 comptes, 3 To de vidéos. Mise en place, une fois : 1 590 € HT. Offre en développement, démarrage à convenir."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://tralon.fr/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Tralon remplace-t-il notre logiciel de gestion de la formation ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tralon est conçu pour remplacer votre logiciel de gestion de la formation. Nous faisons le point ensemble sur ce dont vous avez besoin, afin de nous assurer que Tralon vous correspond."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Tralon garantit-il la certification Qualiopi ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non, et aucun outil ne le peut. Tralon organise le suivi et range les justificatifs, datés et rattachés à chaque apprenant. La décision revient à l'auditeur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comment se passe le démarrage ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "La mise en place comprend le paramétrage selon vos formations et vos financements, la reprise de vos données et deux sessions de formation de 2 h en visio. Le calendrier se fixe ensemble lors du premier échange, selon le volume de données."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Que deviennent mes fichiers actuels ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vos contacts et apprenants sont repris à partir de vos tableurs ou de l'export de votre logiciel actuel, dans le cadre de la mise en place."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apprenants et formateurs doivent-ils installer quelque chose ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non. Leur espace s'ouvre dans le navigateur du téléphone et s'ajoute à l'écran d'accueil comme une application."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Puis-je arrêter quand je veux ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Oui. Au mois, l'abonnement est sans engagement, avec un mois de préavis. À l'année, il court jusqu'à la fin de l'année payée. En fin de contrat, vos données vous sont remises, puis effacées de nos serveurs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Où sont stockées mes données ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En France, chez OVHcloud, à Gravelines. Elles sont séparées de celles des autres organismes et sauvegardées chaque jour."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Et si j'ai besoin d'une fonction particulière ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Les petits ajustements (un champ, une étape, un modèle de document) sont faits sur devis préalable, à 70 € HT de l'heure. Les développements plus importants font l'objet d'un devis."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <title>Tralon, le CRM des organismes de formation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
