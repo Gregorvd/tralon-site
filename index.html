@@ -1569,11 +1569,20 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
   if (heroFig && !reduce) {
     var hv = heroFig.querySelector('video');
     hv.poster = hv.getAttribute('data-poster');
-    heroFig.querySelector('.play').hidden = true;
-    playVideo(hv);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (vModal && !vModal.hidden) return; if (e.isIntersecting) playVideo(hv); else hv.pause(); });
-    }, { threshold: 0.2 }).observe(hv);
+    /* Économie de données ou connexion lente : pas de lecture automatique, le bouton de lecture reste affiché */
+    var cnx = navigator.connection;
+    var light = cnx && (cnx.saveData || /2g|3g/.test(cnx.effectiveType || ''));
+    if (!light) {
+      heroFig.querySelector('.play').hidden = true;
+      /* La vidéo démarre une fois la page chargée, pour ne pas ralentir le premier affichage */
+      var startHero = function () {
+        playVideo(hv);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+          en.forEach(function (e) { if (vModal && !vModal.hidden) return; if (e.isIntersecting) playVideo(hv); else hv.pause(); });
+        }, { threshold: 0.2 }).observe(hv);
+      };
+      if (document.readyState === 'complete') startHero(); else window.addEventListener('load', startHero, { once: true });
+    }
   }
 
   /* Bouton de lecture : vidéo de présentation, et vidéos des étapes si les animations sont réduites */
