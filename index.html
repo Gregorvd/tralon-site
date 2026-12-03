@@ -320,6 +320,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .optnote p { margin: 0; }
 .optnote[hidden] { display: none; }
 .optnote ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.cfa { margin-top: var(--s-5); padding: var(--s-4); background: var(--tint); border-radius: 16px; display: grid; gap: var(--s-3); }
+.cfa-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cfa-head h3 { margin: 0; font-size: clamp(22px, 2.2vw, 26px); }
+.cfa > p { margin: 0; max-width: 62ch; }
+.cfa .offers.three { margin: 0; }
+.cfa details summary { cursor: pointer; font-weight: 600; color: var(--main); width: fit-content; }
+.cfa details ul { margin: var(--s-2) 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; }
+.cfa .note { margin: 0; }
 .compare.wide td:not(:first-child) { text-align: left; width: auto; font-size: 16px; color: var(--muted); }
 .compare.wide th:not(:first-child) { text-align: left; }
 .compare.wide td:first-child { width: 34%; font-weight: 600; }
@@ -932,6 +940,70 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align
           <li>Tarifs Stripe en France : 1,5 % + 0,25 € par carte européenne standard, 0,35 € par prélèvement SEPA.</li>
         </ul>
         </details>
+      </div>
+
+      <div class="cfa reveal" id="cfa">
+        <div class="cfa-head"><h3>Pour les CFA</h3><span class="chip">En développement</span></div>
+        <p>Une offre à part, comptée en apprentis. Elle comprend tout ce que contiennent les trois offres, plus le suivi propre à l'apprentissage. Les apprentis ne sont comptés qu'ici.</p>
+        <div class="offers three">
+          <div class="offer plain" data-mois="489" data-an="4890" data-mep="1590">
+            <div class="name"><h3>CFA 100</h3></div>
+            <p class="price"><span class="js-p">4 890 €</span><small class="js-u"> HT / an</small></p>
+            <p class="price-alt js-a">soit 407,50 € HT par mois</p>
+            <ul class="olist">
+              <li>Jusqu'à 100 apprentis</li>
+              <li>400 autres apprenants par an</li>
+              <li>15 comptes</li>
+              <li>1 To de vidéos</li>
+            </ul>
+            <dl class="ocost">
+              <div><dt>Mise en place, une fois</dt><dd class="js-m">1 590 € HT</dd></div>
+              <div><dt>Première année</dt><dd class="js-y">6 480 € HT</dd></div>
+            </dl>
+          </div>
+          <div class="offer plain" data-mois="899" data-an="8990" data-mep="1590">
+            <div class="name"><h3>CFA 200</h3></div>
+            <p class="price"><span class="js-p">8 990 €</span><small class="js-u"> HT / an</small></p>
+            <p class="price-alt js-a">soit 749,17 € HT par mois</p>
+            <ul class="olist">
+              <li>Jusqu'à 200 apprentis</li>
+              <li>400 autres apprenants par an</li>
+              <li>25 comptes</li>
+              <li>2 To de vidéos</li>
+            </ul>
+            <dl class="ocost">
+              <div><dt>Mise en place, une fois</dt><dd class="js-m">1 590 € HT</dd></div>
+              <div><dt>Première année</dt><dd class="js-y">10 580 € HT</dd></div>
+            </dl>
+          </div>
+          <div class="offer plain" data-mois="1290" data-an="12900" data-mep="1590">
+            <div class="name"><h3>CFA 350</h3></div>
+            <p class="price"><span class="js-p">12 900 €</span><small class="js-u"> HT / an</small></p>
+            <p class="price-alt js-a">soit 1 075 € HT par mois</p>
+            <ul class="olist">
+              <li>Jusqu'à 350 apprentis</li>
+              <li>1 200 autres apprenants par an</li>
+              <li>40 comptes</li>
+              <li>3 To de vidéos</li>
+            </ul>
+            <dl class="ocost">
+              <div><dt>Mise en place, une fois</dt><dd class="js-m">1 590 € HT</dd></div>
+              <div><dt>Première année</dt><dd class="js-y">14 490 € HT</dd></div>
+            </dl>
+          </div>
+        </div>
+        <details><summary>Ce que l'offre CFA ajoute</summary>
+        <ul>
+          <li>Dossier de contrat : Cerfa du contrat d'apprentissage, convention de formation, transmission à l'OPCO, contrôle du maître d'apprentissage.</li>
+          <li>Facturation de l'apprentissage aux OPCO selon les échéances de prise en charge, jusqu'au solde sur attestation de réalisation.</li>
+          <li>Frais annexes : hébergement, restauration, premier équipement, mobilité.</li>
+          <li>Calendrier d'alternance, absences partagées avec l'employeur, livret de suivi et visites en entreprise.</li>
+          <li>Ruptures de contrat et apprentis sans employeur suivis jusqu'à leur terme.</li>
+          <li>Référent handicap, mobilité, conseil de perfectionnement.</li>
+          <li>Exports : enquête SIFA, comptabilité analytique pour France compétences, taux publiés chaque année.</li>
+        </ul>
+        </details>
+        <p class="note">Offre en cours de développement : démarrage à convenir ensemble. Au-delà de 350 apprentis, sur devis.</p>
       </div>
 
       <div class="srv reveal">
