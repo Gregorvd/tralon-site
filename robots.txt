@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tralon.fr/sitemap.xml
+# Résumé pour les assistants d'IA : https://tralon.fr/llms.txt

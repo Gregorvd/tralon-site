@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page introuvable · Tralon</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { --page: #F6F8F7; --ink: #1C2421; --muted: #5B6862; --main: #2B5F4E; --main-hover: #1F4D3F; --title: #1F4D3F; --gold: #C9A227; }
+@media (prefers-color-scheme: dark) { :root { --page: #111816; --ink: #E6ECE9; --muted: #A3B1AA; --main: #8CC3AD; --main-hover: #A6D3C0; --title: #CFE5DB; color-scheme: dark; } }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--page); color: var(--ink); font: 18px/1.6 system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
+main { max-width: 480px; display: grid; gap: 16px; }
+.wordmark { font: 800 26px/1 Manrope, system-ui, sans-serif; letter-spacing: -.03em; color: var(--title); text-decoration: none; }
+.wordmark::after { content: ""; display: block; width: .9em; height: .1em; background: var(--gold); border-radius: 2px; margin-top: .1em; }
+h1 { font: 700 28px/1.2 Manrope, system-ui, sans-serif; margin: 16px 0 0; color: var(--title); }
+p { margin: 0; color: var(--muted); }
+.btn { justify-self: start; margin-top: 8px; background: var(--main); color: var(--page); font-weight: 600; text-decoration: none; padding: 14px 20px; border-radius: 8px; }
+.btn:hover { background: var(--main-hover); }
+</style>
+</head>
+<body>
+<main>
+  <a class="wordmark" href="/">Tralon</a>
+  <h1>Page introuvable</h1>
+  <p>Cette adresse n'existe pas ou n'existe plus. Tout Tralon tient sur une seule page.</p>
+  <a class="btn" href="/">Retour à l'accueil</a>
+</main>
+</body>
+</html>

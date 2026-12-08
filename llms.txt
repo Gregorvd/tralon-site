@@ -1,0 +1,34 @@
+# Tralon
+
+> Tralon est le logiciel de gestion des organismes de formation : prospects, apprenants, planning et émargement au même endroit, avec les justificatifs Qualiopi rangés au fil de l'eau. Logiciel web en français, hébergé en France (OVHcloud, Gravelines). Édité par Grégor Van Dijk, entrepreneur individuel, sous le nom commercial Tralon.
+
+## Pour qui
+- Organismes de formation, certifiés Qualiopi ou en voie de l'être, des plus petits aux plus importants.
+- CFA : offre en développement.
+
+## Ce que fait Tralon
+- Prospects et relances : un tableau par étape et des relances au bon moment.
+- Fiche apprenant : projet, situation, financement et besoins d'adaptation, datés dès l'entrée.
+- Planning et présences : séances, heures et émargements tenus au fil des journées.
+- Suivi de l'engagement : repérer les apprenants à relancer.
+- Espace apprenant et espace formateur, sur téléphone, sans installation.
+- Livret et compétences : réalisations, dossier professionnel, auto-évaluation.
+- Justificatifs : chaque document, présence et avis est daté et rattaché à son apprenant.
+
+## Qualiopi
+Tralon aide à organiser le suivi et à constituer les justificatifs. Il ne garantit pas la certification : la conformité relève de l'appréciation de l'auditeur. La section Qualiopi du site détaille, indicateur par indicateur, ce que Tralon couvre, ce qui est en développement et ce qui dépend de l'activité de l'organisme.
+
+## Offres (prix HT, TVA non applicable, article 293 B du CGI)
+- Essentiel : 990 € par an ou 99 € par mois. 50 apprenants par an, 2 comptes. Mise en place 1 190 €.
+- Équipe : 2 390 € par an ou 239 € par mois. 400 apprenants par an, 15 comptes. Mise en place 1 190 €.
+- Structure : 4 990 € par an ou 499 € par mois. 1 200 apprenants par an, 40 comptes. Mise en place 1 690 €.
+- CFA 100, 200 et 350 (en développement) : de 4 890 € à 12 900 € par an.
+- Option paiement en ligne des apprenants (Stripe) : 29 € par mois.
+
+## Liens
+- [Fonctionnalités](https://tralon.fr/#fonctionnalites)
+- [Qualiopi, indicateur par indicateur](https://tralon.fr/#qualiopi)
+- [Prix](https://tralon.fr/#prix)
+- [Hébergement et données](https://tralon.fr/#donnees)
+- [Questions fréquentes](https://tralon.fr/#questions)
+- Contact : contact@tralon.fr
